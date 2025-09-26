@@ -1,0 +1,40 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('conciliaciones', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('cuenta_bancaria_id')->constrained('cuentas_bancarias');
+            $table->date('fecha_inicio');
+            $table->date('fecha_fin');
+            $table->decimal('saldo_inicial', 15, 2);
+            $table->decimal('saldo_final', 15, 2);
+            $table->decimal('saldo_segun_banco', 15, 2);
+            $table->decimal('diferencia', 15, 2)->default(0);
+            $table->enum('estado', ['abierta', 'cerrada', 'revisando'])->default('abierta');
+            $table->foreignId('user_id')->constrained('users');
+            $table->text('observaciones')->nullable();
+            $table->dateTime('fecha_cierre')->nullable();
+            $table->timestamps();
+            
+            $table->index(['fecha_inicio', 'fecha_fin']);
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('conciliaciones');
+    }
+};
