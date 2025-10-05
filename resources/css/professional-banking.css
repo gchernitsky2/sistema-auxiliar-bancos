@@ -1,0 +1,424 @@
+/* Professional Banking System Theme */
+:root {
+    --primary-navy: #1e3a5f;
+    --primary-blue: #2563eb;
+    --accent-gold: #d4af37;
+    --success-green: #10b981;
+    --danger-red: #ef4444;
+    --warning-amber: #f59e0b;
+    
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-tertiary: #f1f5f9;
+    --bg-dark: #0f172a;
+    
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --text-light: #ffffff;
+    
+    --border-light: #e2e8f0;
+    --border-medium: #cbd5e1;
+    
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+}
+
+/* Professional Layout */
+.professional-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+}
+
+/* Executive Header */
+.executive-header {
+    background: linear-gradient(90deg, var(--primary-navy) 0%, var(--primary-blue) 100%);
+    color: var(--text-light);
+    padding: 1rem 2rem;
+    box-shadow: var(--shadow-lg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.executive-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.executive-header .logo-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--accent-gold);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Professional Sidebar */
+.professional-sidebar {
+    background: var(--bg-primary);
+    width: 280px;
+    height: calc(100vh - 72px);
+    border-right: 1px solid var(--border-light);
+    position: fixed;
+    left: 0;
+    top: 72px;
+    overflow-y: auto;
+    box-shadow: var(--shadow-md);
+}
+
+.professional-sidebar .nav-section {
+    padding: 1.5rem 1rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.professional-sidebar .nav-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+}
+
+.professional-sidebar .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    margin: 0.25rem 0;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.professional-sidebar .nav-item:hover {
+    background: var(--bg-secondary);
+    color: var(--primary-blue);
+}
+
+.professional-sidebar .nav-item.active {
+    background: linear-gradient(90deg, var(--primary-blue) 0%, rgba(37, 99, 235, 0.1) 100%);
+    color: var(--text-light);
+}
+
+.professional-sidebar .nav-item.active .nav-icon {
+    color: var(--text-light);
+}
+
+.professional-sidebar .nav-icon {
+    width: 20px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* Main Content Area */
+.professional-main {
+    margin-left: 280px;
+    padding: 2rem;
+    min-height: calc(100vh - 72px);
+}
+
+/* Professional Cards */
+.metric-card {
+    background: var(--bg-primary);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-light);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.metric-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--primary-blue);
+}
+
+.metric-card.success::before {
+    background: var(--success-green);
+}
+
+.metric-card.danger::before {
+    background: var(--danger-red);
+}
+
+.metric-card.warning::before {
+    background: var(--warning-amber);
+}
+
+.metric-card.gold::before {
+    background: var(--accent-gold);
+}
+
+.metric-card .metric-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.metric-card .metric-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.metric-card .metric-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    background: var(--bg-secondary);
+}
+
+.metric-card .metric-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.metric-card .metric-change {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.metric-card .metric-change.positive {
+    color: var(--success-green);
+}
+
+.metric-card .metric-change.negative {
+    color: var(--danger-red);
+}
+
+/* Professional Tables */
+.professional-table {
+    background: var(--bg-primary);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-light);
+}
+
+.professional-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.professional-table thead {
+    background: var(--bg-secondary);
+    border-bottom: 2px solid var(--border-light);
+}
+
+.professional-table th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.professional-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+}
+
+.professional-table tbody tr:hover {
+    background: var(--bg-tertiary);
+}
+
+.professional-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.status-badge.success {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success-green);
+}
+
+.status-badge.warning {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--warning-amber);
+}
+
+.status-badge.danger {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--danger-red);
+}
+
+.status-badge.info {
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--primary-blue);
+}
+
+/* Professional Buttons */
+.btn-professional {
+    padding: 0.625rem 1.25rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-professional.primary {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-navy) 100%);
+    color: var(--text-light);
+}
+
+.btn-professional.primary:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-professional.secondary {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-medium);
+}
+
+.btn-professional.secondary:hover {
+    background: var(--bg-tertiary);
+}
+
+.btn-professional.success {
+    background: var(--success-green);
+    color: var(--text-light);
+}
+
+.btn-professional.danger {
+    background: var(--danger-red);
+    color: var(--text-light);
+}
+
+/* Charts Container */
+.chart-container {
+    background: var(--bg-primary);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-light);
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.chart-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.chart-controls {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.chart-control {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-light);
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.chart-control:hover,
+.chart-control.active {
+    background: var(--primary-blue);
+    color: var(--text-light);
+    border-color: var(--primary-blue);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .professional-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+    }
+    
+    .professional-sidebar.open {
+        transform: translateX(0);
+    }
+    
+    .professional-main {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .executive-header {
+        padding: 1rem;
+    }
+    
+    .professional-main {
+        padding: 1rem;
+    }
+    
+    .metric-card {
+        padding: 1rem;
+    }
+    
+    .metric-card .metric-value {
+        font-size: 1.5rem;
+    }
+}

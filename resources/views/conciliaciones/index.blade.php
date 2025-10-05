@@ -24,20 +24,20 @@
         @endif
 
         <!-- Panel Informativo -->
-        <div class="bg-gradient-to-r from-purple-500 to-indigo-600 text-white rounded-xl p-6 shadow-xl">
+        <div class="bg-gradient-to-r from-purple-500 to-indigo-600 text-gray-900 rounded-xl p-6 shadow-xl">
             <div class="flex items-center">
                 <div class="flex-1">
                     <h3 class="text-xl font-bold mb-2">
                         <i class="fas fa-balance-scale mr-2"></i>
                         Módulo de Conciliaciones
                     </h3>
-                    <p class="text-white/90">
+                    <p class="text-gray-800">
                         Este módulo le permite conciliar los movimientos bancarios con los estados de cuenta bancarios, 
                         asegurando que los saldos coincidan y marcando los movimientos como conciliados.
                     </p>
                 </div>
                 <div class="ml-6">
-                    <i class="fas fa-check-double text-6xl text-white/30"></i>
+                    <i class="fas fa-check-double text-6xl text-gray-700"></i>
                 </div>
             </div>
         </div>
@@ -45,7 +45,7 @@
         <!-- Tabla de Conciliaciones -->
         <div class="bg-surface card-shadow rounded-xl overflow-hidden">
             <div class="gradient-header p-4">
-                <h3 class="text-lg font-semibold text-white flex items-center">
+                <h3 class="text-lg font-semibold text-gray-900 flex items-center">
                     <i class="fas fa-list-check mr-2"></i>
                     Lista de Conciliaciones
                 </h3>
@@ -76,7 +76,7 @@
             <div class="bg-blue-50 border border-blue-200 rounded-xl p-6">
                 <div class="flex items-center mb-3">
                     <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center">
-                        <i class="fas fa-file-import text-white text-xl"></i>
+                        <i class="fas fa-file-import text-gray-900 text-xl"></i>
                     </div>
                     <h4 class="ml-3 font-semibold text-blue-900">Importar Estados</h4>
                 </div>
@@ -88,7 +88,7 @@
             <div class="bg-green-50 border border-green-200 rounded-xl p-6">
                 <div class="flex items-center mb-3">
                     <div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center">
-                        <i class="fas fa-check-circle text-white text-xl"></i>
+                        <i class="fas fa-check-circle text-gray-900 text-xl"></i>
                     </div>
                     <h4 class="ml-3 font-semibold text-green-900">Conciliación Automática</h4>
                 </div>
@@ -100,7 +100,7 @@
             <div class="bg-purple-50 border border-purple-200 rounded-xl p-6">
                 <div class="flex items-center mb-3">
                     <div class="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center">
-                        <i class="fas fa-chart-line text-white text-xl"></i>
+                        <i class="fas fa-chart-line text-gray-900 text-xl"></i>
                     </div>
                     <h4 class="ml-3 font-semibold text-purple-900">Reportes Detallados</h4>
                 </div>

@@ -17,7 +17,7 @@
 
     <div class="bg-surface card-shadow rounded-xl overflow-hidden">
         <div class="gradient-header p-6">
-            <h3 class="text-xl font-bold text-white flex items-center">
+            <h3 class="text-xl font-bold text-gray-900 flex items-center">
                 <i class="fas fa-edit mr-3"></i>
                 Editar Información del Banco
             </h3>

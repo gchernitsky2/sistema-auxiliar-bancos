@@ -29,11 +29,11 @@
         <div class="gradient-header p-6">
             <div class="flex justify-between items-start">
                 <div>
-                    <h3 class="text-2xl font-bold text-white flex items-center">
+                    <h3 class="text-2xl font-bold text-gray-900 flex items-center">
                         <i class="fas fa-credit-card mr-3"></i>
                         {{ $cuenta->nombre_cuenta }}
                     </h3>
-                    <p class="text-white/80 mt-2">
+                    <p class="text-gray-800 mt-2">
                         <i class="fas fa-university mr-2"></i>
                         {{ $cuenta->banco->nombre }}
                     </p>
@@ -211,7 +211,7 @@
     <!-- Últimos Movimientos -->
     <div class="bg-surface card-shadow rounded-xl overflow-hidden">
         <div class="gradient-header p-6">
-            <h3 class="text-xl font-bold text-white flex items-center">
+            <h3 class="text-xl font-bold text-gray-900 flex items-center">
                 <i class="fas fa-exchange-alt mr-3"></i>
                 Últimos Movimientos
             </h3>

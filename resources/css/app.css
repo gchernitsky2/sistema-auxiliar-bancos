@@ -1,3 +1,14 @@
+/* Add luxury fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;600;700&family=Libre+Baskerville:wght@400;700&family=Crimson+Text:wght@400;600;700&family=Raleway:wght@300;400;500;600;700&family=Lato:wght@300;400;700;900&display=swap');
+
+/* Import luxury themes */
+@import './themes.css';
+@import './theme-switcher.css';
+@import './themes-gray.css';
+@import './modals.css';
+@import './professional-banking.css';
+@import './modern-dark.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

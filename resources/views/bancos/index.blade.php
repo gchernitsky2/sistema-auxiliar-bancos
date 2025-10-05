@@ -33,7 +33,7 @@
                     <button type="submit" 
                             id="confirmDeleteBtn"
                             disabled
-                            class="flex-1 px-4 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition font-medium disabled:bg-gray-300 disabled:cursor-not-allowed">
+                            class="flex-1 px-4 py-3 bg-red-600 text-gray-900 rounded-lg hover:bg-red-700 transition font-medium disabled:bg-gray-300 disabled:cursor-not-allowed">
                         <i class="fas fa-trash mr-2"></i>
                         Eliminar Banco
                     </button>
@@ -45,67 +45,102 @@
     <div class="space-y-6">
         <!-- Botón de Nuevo Banco -->
         <div class="flex justify-end">
-            <a href="{{ route('bancos.create') }}" class="btn-primary flex items-center">
-                <i class="fas fa-plus-circle mr-2"></i>
-                Nuevo Banco
+            <a href="{{ route('bancos.create') }}" class="btn-primary group">
+                <i class="fas fa-plus-circle text-2xl text-gray-900 group-hover:animate-pulse"></i>
+                <span class="text-lg font-bold text-gray-900">
+                    <i class="fas fa-university mr-2"></i>Nuevo Banco
+                </span>
+                <i class="fas fa-arrow-right text-xl ml-2 text-gray-900 group-hover:translate-x-1 transition-transform"></i>
             </a>
         </div>
 
         @if(session('success'))
-        <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded-lg fade-in">
-            <i class="fas fa-check-circle mr-2"></i>
-            {{ session('success') }}
+        <div class="bg-gradient-to-r from-green-50 to-emerald-50 border-l-4 border-green-500 text-green-800 p-5 rounded-xl shadow-md fade-in flex items-center">
+            <span class="text-3xl mr-3 animate-bounce">✅</span>
+            <div>
+                <p class="font-bold text-lg">¡Éxito!</p>
+                <p class="text-base">{{ session('success') }}</p>
+            </div>
         </div>
         @endif
 
         @if(session('error'))
-        <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-lg fade-in">
-            <i class="fas fa-exclamation-circle mr-2"></i>
-            {{ session('error') }}
+        <div class="bg-gradient-to-r from-red-50 to-pink-50 border-l-4 border-red-500 text-red-800 p-5 rounded-xl shadow-md fade-in flex items-center">
+            <span class="text-3xl mr-3 animate-pulse">⚠️</span>
+            <div>
+                <p class="font-bold text-lg">¡Atención!</p>
+                <p class="text-base">{{ session('error') }}</p>
+            </div>
         </div>
         @endif
 
-        <div class="bg-surface card-shadow rounded-xl overflow-hidden">
-            <div class="gradient-header p-4">
-                <h3 class="text-lg font-semibold text-white flex items-center">
-                    <i class="fas fa-building-columns mr-2"></i>
+        <div class="card-shadow rounded-xl overflow-hidden border-2 border-indigo-200" style="background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px);">
+            <div class="bg-gradient-to-r from-indigo-200 via-purple-200 to-pink-200 p-5 rounded-t-xl">
+                <h3 class="text-xl font-bold text-gray-900 flex items-center">
+                    <span class="text-2xl mr-3">🏛️</span>
                     Lista de Instituciones Bancarias
+                    <span class="ml-auto text-sm bg-gray-100 px-3 py-1 rounded-full text-gray-900 font-semibold">📊 Total: {{ $bancos->count() }}</span>
                 </h3>
             </div>
             <div class="p-6">
                 <div class="overflow-x-auto">
                     <table class="min-w-full">
-                        <thead class="bg-gray-50 border-b border-gray-200">
+                        <thead style="background: linear-gradient(to right, #dbeafe, #bfdbfe, #93c5fd);" class="border-b-2 border-blue-300">
                             <tr>
-                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                    <i class="fas fa-university mr-1"></i> Nombre
+                                <th class="px-6 py-4 text-left text-sm font-bold text-indigo-900 uppercase tracking-wider">
+                                    <i class="fas fa-university mr-2 text-lg text-indigo-600"></i> Nombre
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                    <i class="fas fa-barcode mr-1"></i> Código
+                                <th class="px-6 py-4 text-left text-sm font-bold text-indigo-900 uppercase tracking-wider">
+                                    <i class="fas fa-barcode mr-2 text-lg text-blue-600"></i> Código
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                    <i class="fas fa-globe mr-1"></i> SWIFT
+                                <th class="px-6 py-4 text-left text-sm font-bold text-indigo-900 uppercase tracking-wider">
+                                    <i class="fas fa-globe mr-2 text-lg text-cyan-600"></i> SWIFT
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                    <i class="fas fa-phone mr-1"></i> Teléfono
+                                <th class="px-6 py-4 text-left text-sm font-bold text-indigo-900 uppercase tracking-wider">
+                                    <i class="fas fa-phone mr-2 text-lg text-green-600"></i> Teléfono
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                    <i class="fas fa-toggle-on mr-1"></i> Estado
+                                <th class="px-6 py-4 text-left text-sm font-bold text-indigo-900 uppercase tracking-wider">
+                                    <i class="fas fa-toggle-on mr-2 text-lg text-teal-600"></i> Estado
                                 </th>
-                                <th class="px-6 py-3 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                    <i class="fas fa-cogs mr-1"></i> Acciones
+                                <th class="px-6 py-4 text-center text-sm font-bold text-indigo-900 uppercase tracking-wider">
+                                    <i class="fas fa-cogs mr-2 text-lg text-gray-600"></i> Acciones
                                 </th>
                             </tr>
                         </thead>
-                        <tbody class="bg-white divide-y divide-gray-200">
-                            @forelse($bancos as $banco)
-                            <tr class="hover:bg-gray-50 transition">
-                                <td class="px-6 py-4 whitespace-nowrap">
+                        <tbody class="divide-y divide-white/50">
+                            @forelse($bancos as $index => $banco)
+                            @php
+                                $colors = [
+                                    'bg-gradient-to-r from-blue-100 via-indigo-50 to-purple-100',
+                                    'bg-gradient-to-r from-purple-100 via-pink-50 to-rose-100',
+                                    'bg-gradient-to-r from-emerald-100 via-green-50 to-teal-100',
+                                    'bg-gradient-to-r from-amber-100 via-yellow-50 to-orange-100',
+                                    'bg-gradient-to-r from-cyan-100 via-sky-50 to-blue-100',
+                                    'bg-gradient-to-r from-pink-100 via-rose-50 to-red-100',
+                                    'bg-gradient-to-r from-indigo-100 via-violet-50 to-purple-100',
+                                    'bg-gradient-to-r from-teal-100 via-cyan-50 to-sky-100',
+                                ];
+                                $rowColor = $colors[$index % count($colors)];
+                                
+                                $bankName = strtoupper($banco->nombre);
+                                $icon = '🏦';
+                                if (str_contains($bankName, 'BANAMEX') || str_contains($bankName, 'CITIBANAMEX')) $icon = '🏛️';
+                                elseif (str_contains($bankName, 'BBVA') || str_contains($bankName, 'BANCOMER')) $icon = '🏦';
+                                elseif (str_contains($bankName, 'SANTANDER')) $icon = '🏧';
+                                elseif (str_contains($bankName, 'HSBC')) $icon = '🌐';
+                                elseif (str_contains($bankName, 'SCOTIABANK')) $icon = '🏴󠁧󠁢󠁳󠁣󠁴󠁿';
+                                elseif (str_contains($bankName, 'BANORTE')) $icon = '🏪';
+                                elseif (str_contains($bankName, 'INBURSA')) $icon = '🏬';
+                                elseif (str_contains($bankName, 'AZTECA')) $icon = '⚡';
+                                elseif (str_contains($bankName, 'EFECTIVO') || str_contains($bankName, 'CAJA')) $icon = '💵';
+                            @endphp
+                            <tr style="background: linear-gradient(to right, {{ $index % 2 == 0 ? '#dbeafe, #e0e7ff, #ede9fe' : '#fce7f3, #fde2e4, #fee2e2' }})" class="hover:shadow-xl hover:scale-[1.02] transition-all duration-300 border-l-4 border-indigo-400">
+                                <td class="px-6 py-5 whitespace-nowrap">
                                     <div class="flex items-center">
-                                        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
-                                            <i class="fas fa-university text-primary"></i>
+                                        <div class="w-12 h-12 rounded-2xl shadow-md flex items-center justify-center mr-4 transform hover:rotate-6 transition-transform" style="background: linear-gradient(135deg, #ffffff, #f3f4f6);">
+                                            <i class="fas fa-{{ str_contains(strtoupper($banco->nombre), 'SANTANDER') ? 'university text-red-600' : (str_contains(strtoupper($banco->nombre), 'BBVA') ? 'landmark text-blue-600' : (str_contains(strtoupper($banco->nombre), 'BANAMEX') ? 'building text-orange-600' : 'piggy-bank text-purple-600')) }} text-2xl"></i>
                                         </div>
-                                        <div class="text-sm font-medium text-gray-900 editable-field"
+                                        <div class="text-base font-semibold text-gray-800 editable-field"
                                              data-editable="true"
                                              data-field="nombre"
                                              data-entity="bancos"
@@ -116,20 +151,24 @@
                                         </div>
                                     </div>
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="text-sm text-gray-600 editable-field"
+                                <td class="px-6 py-5 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <span class="text-xl mr-2">🆔</span>
+                                        <span class="text-base font-medium text-gray-700 bg-blue-100 px-3 py-1 rounded-lg editable-field"
                                          data-editable="true"
                                          data-field="codigo"
                                          data-entity="bancos"
                                          data-id="{{ $banco->id }}"
                                          data-value="{{ $banco->codigo }}"
                                          data-type="inline">
-                                        {{ $banco->codigo ?? '-' }}
+                                            {{ $banco->codigo ?? 'Sin código' }}
+                                        </span>
                                     </div>
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="text-sm text-gray-600">
-                                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs font-mono editable-field"
+                                <td class="px-6 py-5 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <span class="text-xl mr-2">🌍</span>
+                                        <span class="bg-gradient-to-r from-indigo-100 to-purple-100 text-indigo-800 px-3 py-1.5 rounded-lg text-base font-mono font-semibold shadow-sm editable-field"
                                               data-editable="true"
                                               data-field="swift"
                                               data-entity="bancos"
@@ -140,44 +179,47 @@
                                         </span>
                                     </div>
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="text-sm text-gray-600">
+                                <td class="px-6 py-5 whitespace-nowrap">
+                                    <div class="flex items-center">
                                         @if($banco->telefono)
-                                            <i class="fas fa-phone text-green-500 mr-1"></i>
-                                            {{ $banco->telefono }}
+                                            <span class="text-xl mr-2">📞</span>
+                                            <span class="text-base font-medium text-gray-700 bg-green-100 px-3 py-1 rounded-lg">
+                                                {{ $banco->telefono }}
+                                            </span>
                                         @else
-                                            <span class="text-gray-400">-</span>
+                                            <span class="text-xl mr-2">🔇</span>
+                                            <span class="text-base text-gray-400 italic">Sin teléfono</span>
                                         @endif
                                     </div>
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap">
+                                <td class="px-6 py-5 whitespace-nowrap">
                                     @if($banco->activo)
-                                        <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
-                                            <i class="fas fa-check-circle mr-1"></i> Activo
+                                        <span class="px-4 py-2 inline-flex items-center text-base font-bold rounded-xl bg-gradient-to-r from-green-100 to-emerald-100 text-green-800 shadow-sm">
+                                            <span class="text-lg mr-2">✅</span> Activo
                                         </span>
                                     @else
-                                        <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">
-                                            <i class="fas fa-times-circle mr-1"></i> Inactivo
+                                        <span class="px-4 py-2 inline-flex items-center text-base font-bold rounded-xl bg-gradient-to-r from-red-100 to-pink-100 text-red-800 shadow-sm">
+                                            <span class="text-lg mr-2">❌</span> Inactivo
                                         </span>
                                     @endif
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+                                <td class="px-6 py-5 whitespace-nowrap text-center">
                                     <div class="flex items-center justify-center space-x-2">
                                         <a href="{{ route('bancos.show', $banco) }}" 
-                                           class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-blue-100 text-blue-600 hover:bg-blue-200 transition"
+                                           class="group inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-r from-blue-100 to-cyan-100 hover:from-blue-200 hover:to-cyan-200 transition-all transform hover:scale-110 shadow-md"
                                            title="Ver detalles">
-                                            <i class="fas fa-eye text-lg"></i>
+                                            <span class="text-2xl group-hover:animate-pulse">👁️</span>
                                         </a>
                                         <a href="{{ route('bancos.edit', $banco) }}" 
-                                           class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-indigo-100 text-indigo-600 hover:bg-indigo-200 transition"
+                                           class="group inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-r from-indigo-100 to-purple-100 hover:from-indigo-200 hover:to-purple-200 transition-all transform hover:scale-110 shadow-md"
                                            title="Editar">
-                                            <i class="fas fa-edit text-lg"></i>
+                                            <span class="text-2xl group-hover:animate-pulse">✏️</span>
                                         </a>
                                         <button type="button" 
                                                 onclick="openDeleteModal('{{ route('bancos.destroy', $banco) }}', '{{ $banco->nombre }}', {{ $banco->cuentas ? $banco->cuentas->count() : 0 }})"
-                                                class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-red-100 text-red-600 hover:bg-red-200 transition"
+                                                class="group inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-r from-red-100 to-pink-100 hover:from-red-200 hover:to-pink-200 transition-all transform hover:scale-110 shadow-md"
                                                 title="Eliminar">
-                                            <i class="fas fa-trash text-lg"></i>
+                                            <span class="text-2xl group-hover:animate-bounce">🗑️</span>
                                         </button>
                                     </div>
                                 </td>
@@ -221,7 +263,7 @@
                                 </td>
                             </tr>
                             @empty
-                            <tr>
+                            <tr class="bg-gradient-to-r from-gray-100 to-gray-50">
                                 <td colspan="6" class="px-6 py-8 text-center">
                                     <div class="flex flex-col items-center">
                                         <i class="fas fa-inbox text-gray-300 text-5xl mb-3"></i>

@@ -33,7 +33,7 @@
                     <button type="submit" 
                             id="confirmDeleteBtn"
                             disabled
-                            class="flex-1 px-4 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition font-medium disabled:bg-gray-300 disabled:cursor-not-allowed">
+                            class="flex-1 px-4 py-3 bg-red-100 text-gray-900 border border-red-300 rounded-lg hover:bg-red-200 transition font-medium disabled:bg-gray-300 disabled:cursor-not-allowed">
                         <i class="fas fa-trash mr-2"></i>
                         Eliminar Cuenta
                     </button>
@@ -65,47 +65,68 @@
         @endif
 
         <!-- Tabla de Cuentas -->
-        <div class="bg-surface card-shadow rounded-xl overflow-hidden">
-            <div class="gradient-header p-4">
-                <h3 class="text-lg font-semibold text-white flex items-center">
-                    <i class="fas fa-credit-card mr-2"></i>
+        <div class="bg-white/95 backdrop-blur-sm card-shadow rounded-xl overflow-hidden border-2 border-white/50">
+            <div class="bg-gradient-to-r from-violet-500 via-purple-500 to-pink-500 p-5 rounded-t-xl">
+                <h3 class="text-xl font-bold text-gray-900 flex items-center drop-shadow-lg">
+                    <span class="text-2xl mr-3">💳</span>
                     Lista de Cuentas Bancarias
+                    <span class="ml-auto text-sm bg-white/20 px-3 py-1 rounded-full">💵 Total: {{ $cuentas->count() }}</span>
                 </h3>
             </div>
             <div class="p-6">
                 <div class="overflow-x-auto">
                     <table class="min-w-full">
-                        <thead class="bg-gray-50 border-b border-gray-200">
+                        <thead style="background: linear-gradient(to right, #e9d5ff, #d8b4fe, #c084fc);" class="border-b-2 border-purple-300">
                             <tr>
-                                <th class="px-3 py-3 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                    <i class="fas fa-star mr-1"></i> Principal
+                                <th class="px-3 py-4 text-center text-sm font-bold text-purple-900 uppercase tracking-wider">
+                                    <span class="text-lg">⭐</span> Principal
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                    <i class="fas fa-university mr-1"></i> Banco
+                                <th class="px-6 py-4 text-left text-sm font-bold text-purple-900 uppercase tracking-wider">
+                                    <span class="text-lg mr-2">🏦</span> Banco
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                    <i class="fas fa-hashtag mr-1"></i> Número de Cuenta
+                                <th class="px-6 py-4 text-left text-sm font-bold text-purple-900 uppercase tracking-wider">
+                                    <span class="text-lg mr-2">🔢</span> Número de Cuenta
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                    <i class="fas fa-tag mr-1"></i> Nombre
+                                <th class="px-6 py-4 text-left text-sm font-bold text-purple-900 uppercase tracking-wider">
+                                    <span class="text-lg mr-2">🏷️</span> Nombre
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                    <i class="fas fa-list mr-1"></i> Tipo
+                                <th class="px-6 py-4 text-left text-sm font-bold text-purple-900 uppercase tracking-wider">
+                                    <span class="text-lg mr-2">📋</span> Tipo
                                 </th>
-                                <th class="px-6 py-3 text-right text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                    <i class="fas fa-wallet mr-1"></i> Saldo Actual
+                                <th class="px-6 py-4 text-right text-sm font-bold text-purple-900 uppercase tracking-wider">
+                                    <span class="text-lg mr-2">💰</span> Saldo Actual
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                    <i class="fas fa-toggle-on mr-1"></i> Estado
+                                <th class="px-6 py-4 text-left text-sm font-bold text-purple-900 uppercase tracking-wider">
+                                    <span class="text-lg mr-2">✅</span> Estado
                                 </th>
-                                <th class="px-6 py-3 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                    <i class="fas fa-cogs mr-1"></i> Acciones
+                                <th class="px-6 py-4 text-center text-sm font-bold text-purple-900 uppercase tracking-wider">
+                                    <span class="text-lg mr-2">⚙️</span> Acciones
                                 </th>
                             </tr>
                         </thead>
-                        <tbody class="bg-white divide-y divide-gray-200">
-                            @forelse($cuentas as $cuenta)
-                            <tr class="hover:bg-gray-50 transition {{ $cuenta->es_principal ? 'bg-primary/5' : '' }}">
+                        <tbody class="divide-y divide-white/50">
+                            @forelse($cuentas as $index => $cuenta)
+                            @php
+                                $colors = [
+                                    'bg-gradient-to-r from-violet-100 via-purple-50 to-pink-100',
+                                    'bg-gradient-to-r from-pink-100 via-rose-50 to-red-100',
+                                    'bg-gradient-to-r from-blue-100 via-cyan-50 to-sky-100',
+                                    'bg-gradient-to-r from-emerald-100 via-green-50 to-teal-100',
+                                    'bg-gradient-to-r from-amber-100 via-yellow-50 to-orange-100',
+                                    'bg-gradient-to-r from-indigo-100 via-blue-50 to-violet-100',
+                                    'bg-gradient-to-r from-cyan-100 via-teal-50 to-emerald-100',
+                                    'bg-gradient-to-r from-rose-100 via-pink-50 to-purple-100',
+                                ];
+                                $rowColor = $cuenta->es_principal ? 'bg-gradient-to-r from-yellow-200 via-amber-100 to-orange-200 border-l-4 border-yellow-500 shadow-lg' : $colors[$index % count($colors)];
+                            @endphp
+                            @php
+                                $bgStyle = $cuenta->es_principal 
+                                    ? 'background: linear-gradient(to right, #fef3c7, #fde68a, #fcd34d);' 
+                                    : 'background: linear-gradient(to right, ' . 
+                                        ['#ddd6fe, #e9d5ff, #f3e8ff', '#fce7f3, #fbcfe8, #f9a8d4', '#dbeafe, #bfdbfe, #93c5fd', 
+                                         '#d1fae5, #a7f3d0, #6ee7b7', '#fed7aa, #fdba74, #fb923c', '#e0e7ff, #c7d2fe, #a5b4fc'][$index % 6] . ');';
+                            @endphp
+                            <tr style="{{ $bgStyle }}" class="hover:shadow-xl hover:scale-[1.02] transition-all duration-300 {{ $cuenta->es_principal ? 'border-l-4 border-yellow-500' : '' }}">
                                 <td class="px-3 py-4 text-center">
                                     <input type="checkbox" 
                                            id="principal-{{ $cuenta->id }}"
@@ -116,12 +137,27 @@
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <div class="flex items-center">
-                                        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
-                                            <i class="fas fa-university text-primary"></i>
+                                        @php
+                                            $bankName = strtoupper($cuenta->banco->nombre);
+                                            $bankIcon = '🏦';
+                                            if (str_contains($bankName, 'BANAMEX') || str_contains($bankName, 'CITIBANAMEX')) $bankIcon = '🏛️';
+                                            elseif (str_contains($bankName, 'BBVA') || str_contains($bankName, 'BANCOMER')) $bankIcon = '🏦';
+                                            elseif (str_contains($bankName, 'SANTANDER')) $bankIcon = '🏧';
+                                            elseif (str_contains($bankName, 'HSBC')) $bankIcon = '🌐';
+                                            elseif (str_contains($bankName, 'SCOTIABANK')) $bankIcon = '🏴󠁧󠁢󠁳󠁣󠁴󠁿';
+                                            elseif (str_contains($bankName, 'BANORTE')) $bankIcon = '🏪';
+                                            elseif (str_contains($bankName, 'INBURSA')) $bankIcon = '🏬';
+                                            elseif (str_contains($bankName, 'AZTECA')) $bankIcon = '⚡';
+                                        @endphp
+                                        <div class="w-12 h-12 rounded-2xl shadow-md flex items-center justify-center mr-4 transform hover:rotate-6 transition-transform" style="background: linear-gradient(135deg, #ffffff, #f3f4f6);">
+                                            <i class="fas fa-university text-2xl text-indigo-600"></i>
                                         </div>
                                         <div>
-                                            <p class="text-sm font-medium text-gray-900">{{ $cuenta->banco->nombre }}</p>
-                                            <p class="text-xs text-gray-500">{{ $cuenta->banco->codigo ?? 'N/A' }}</p>
+                                            <p class="text-base font-semibold text-gray-800">{{ $cuenta->banco->nombre }}</p>
+                                            <p class="text-sm text-gray-600 flex items-center">
+                                                <span class="mr-1">🆔</span>
+                                                {{ $cuenta->banco->codigo ?? 'N/A' }}
+                                            </p>
                                         </div>
                                     </div>
                                 </td>
@@ -138,27 +174,39 @@
                                         @endif
                                     </div>
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap">
+                                <td class="px-6 py-5 whitespace-nowrap">
                                     @php
-                                        $tipos = [
-                                            'corriente' => ['icon' => 'fa-money-check', 'color' => 'blue'],
-                                            'ahorros' => ['icon' => 'fa-piggy-bank', 'color' => 'green'],
-                                            'inversion' => ['icon' => 'fa-chart-line', 'color' => 'purple'],
-                                            'credito' => ['icon' => 'fa-credit-card', 'color' => 'orange']
+                                        $tiposEmoji = [
+                                            'corriente' => '💸',
+                                            'ahorros' => '🐷',
+                                            'inversion' => '📈',
+                                            'credito' => '💳'
                                         ];
-                                        $tipo = $tipos[$cuenta->tipo_cuenta] ?? ['icon' => 'fa-wallet', 'color' => 'gray'];
+                                        $tipoEmoji = $tiposEmoji[$cuenta->tipo_cuenta] ?? '💼';
+                                        $tipoColor = [
+                                            'corriente' => 'from-blue-100 to-cyan-100',
+                                            'ahorros' => 'from-green-100 to-emerald-100',
+                                            'inversion' => 'from-purple-100 to-violet-100',
+                                            'credito' => 'from-orange-100 to-amber-100'
+                                        ][$cuenta->tipo_cuenta] ?? 'from-gray-100 to-slate-100';
                                     @endphp
-                                    <div class="flex items-center">
-                                        <i class="fas {{ $tipo['icon'] }} text-{{ $tipo['color'] }}-500 mr-2"></i>
-                                        <span class="text-sm capitalize">{{ $cuenta->tipo_cuenta }}</span>
+                                    <div class="inline-flex items-center bg-gradient-to-r {{ $tipoColor }} px-3 py-1.5 rounded-lg shadow-sm">
+                                        <span class="text-2xl mr-2">{{ $tipoEmoji }}</span>
+                                        <span class="text-base font-semibold capitalize text-gray-800">{{ $cuenta->tipo_cuenta }}</span>
                                     </div>
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-right">
-                                    <div>
-                                        <p class="text-lg font-bold {{ $cuenta->saldo_actual >= 0 ? 'text-green-600' : 'text-red-600' }}">
-                                            ${{ number_format($cuenta->saldo_actual, 2) }}
-                                        </p>
-                                        <p class="text-xs text-gray-500">{{ $cuenta->moneda }}</p>
+                                <td class="px-6 py-5 whitespace-nowrap text-right">
+                                    <div class="inline-flex flex-col items-end">
+                                        <div class="inline-flex items-center {{ $cuenta->saldo_actual >= 0 ? 'bg-gradient-to-r from-green-100 to-emerald-100' : 'bg-gradient-to-r from-red-100 to-pink-100' }} px-4 py-2 rounded-xl shadow-sm">
+                                            <span class="text-xl mr-2">{{ $cuenta->saldo_actual >= 0 ? '💰' : '📉' }}</span>
+                                            <span class="text-lg font-bold {{ $cuenta->saldo_actual >= 0 ? 'text-green-700' : 'text-red-700' }}">
+                                                ${{ number_format($cuenta->saldo_actual, 2) }}
+                                            </span>
+                                        </div>
+                                        <span class="text-sm text-gray-600 mt-1 flex items-center">
+                                            <span class="text-sm mr-1">🌎</span>
+                                            {{ $cuenta->moneda }}
+                                        </span>
                                     </div>
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
@@ -172,23 +220,23 @@
                                         </span>
                                     @endif
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+                                <td class="px-6 py-5 whitespace-nowrap text-center">
                                     <div class="flex items-center justify-center space-x-2">
                                         <a href="{{ route('cuentas.show', $cuenta) }}" 
-                                           class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-blue-100 text-blue-600 hover:bg-blue-200 transition"
+                                           class="group inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-r from-blue-100 to-cyan-100 hover:from-blue-200 hover:to-cyan-200 transition-all transform hover:scale-110 shadow-md"
                                            title="Ver detalles">
-                                            <i class="fas fa-eye text-lg"></i>
+                                            <span class="text-2xl group-hover:animate-pulse">👁️</span>
                                         </a>
                                         <a href="{{ route('cuentas.edit', $cuenta) }}" 
-                                           class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-indigo-100 text-indigo-600 hover:bg-indigo-200 transition"
+                                           class="group inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-r from-indigo-100 to-purple-100 hover:from-indigo-200 hover:to-purple-200 transition-all transform hover:scale-110 shadow-md"
                                            title="Editar">
-                                            <i class="fas fa-edit text-lg"></i>
+                                            <span class="text-2xl group-hover:animate-pulse">✏️</span>
                                         </a>
                                         <button type="button" 
                                                 onclick="openDeleteModal('{{ route('cuentas.destroy', $cuenta) }}', '{{ $cuenta->nombre_cuenta }}')"
-                                                class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-red-100 text-red-600 hover:bg-red-200 transition"
+                                                class="group inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-r from-red-100 to-pink-100 hover:from-red-200 hover:to-pink-200 transition-all transform hover:scale-110 shadow-md"
                                                 title="Eliminar">
-                                            <i class="fas fa-trash text-lg"></i>
+                                            <span class="text-2xl group-hover:animate-bounce">🗑️</span>
                                         </button>
                                     </div>
                                 </td>
@@ -227,7 +275,7 @@
                                 </td>
                             </tr>
                             @empty
-                            <tr>
+                            <tr class="bg-gradient-to-r from-gray-100 to-gray-50">
                                 <td colspan="8" class="px-6 py-8 text-center">
                                     <div class="flex flex-col items-center">
                                         <i class="fas fa-inbox text-gray-300 text-5xl mb-3"></i>

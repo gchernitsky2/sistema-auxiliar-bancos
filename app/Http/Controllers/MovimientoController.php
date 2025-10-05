@@ -73,25 +73,36 @@ class MovimientoController extends Controller
             'referencia' => 'nullable|string|max:100',
             'beneficiario' => 'nullable|string|max:255',
             'monto' => 'required|numeric|min:0.01',
-            'tipo' => 'required|in:cargo,abono',
             'observaciones' => 'nullable|string',
             'es_www' => 'nullable|boolean',
             'es_prestamo_socio' => 'nullable|boolean',
             'tiene_iva' => 'nullable|boolean',
             'porcentaje_iva' => 'nullable|numeric',
             'monto_neto' => 'nullable|numeric',
-            'monto_iva' => 'nullable|numeric'
+            'monto_iva' => 'nullable|numeric',
+            'clase' => 'nullable|string',
+            'categoria' => 'nullable|string',
+            'cliente' => 'nullable|string',
+            'inmueble' => 'nullable|string',
+            'oficina_local' => 'nullable|string',
+            'metodo_pago' => 'nullable|string'
         ]);
 
         DB::transaction(function () use ($validated) {
             $cuenta = CuentaBancaria::findOrFail($validated['cuenta_bancaria_id']);
+            $tipoMovimiento = TipoMovimiento::findOrFail($validated['tipo_movimiento_id']);
             
             $saldoAnterior = $cuenta->saldo_actual;
             
-            if ($validated['tipo'] === 'cargo') {
+            // Determinar tipo basado en el tipo de movimiento
+            $validated['tipo'] = $tipoMovimiento->tipo;
+            
+            if ($validated['tipo'] === 'egreso') {
                 $cuenta->saldo_actual -= $validated['monto'];
+                $validated['tipo'] = 'cargo';
             } else {
                 $cuenta->saldo_actual += $validated['monto'];
+                $validated['tipo'] = 'abono';
             }
             
             $validated['saldo_despues'] = $cuenta->saldo_actual;
@@ -101,7 +112,22 @@ class MovimientoController extends Controller
             // Asegurar valores por defecto para campos nuevos
             $validated['es_www'] = $validated['es_www'] ?? false;
             $validated['es_prestamo_socio'] = $validated['es_prestamo_socio'] ?? false;
-            $validated['tiene_iva'] = $validated['tiene_iva'] ?? false;
+            
+            // Verificar si tiene IVA desglosado marcado
+            $validated['tiene_iva'] = isset($request->iva_desglosado) && $request->iva_desglosado ? true : false;
+            
+            // Calcular IVA si está marcado el checkbox de IVA desglosado
+            if ($validated['tiene_iva']) {
+                $monto = $validated['monto'];
+                $validated['porcentaje_iva'] = 16.00;
+                // El IVA siempre está incluido en el monto cuando se marca IVA desglosado
+                $validated['monto_neto'] = $monto / 1.16;
+                $validated['monto_iva'] = $monto - $validated['monto_neto'];
+            } else {
+                $validated['monto_neto'] = $validated['monto'];
+                $validated['monto_iva'] = 0;
+                $validated['porcentaje_iva'] = 0;
+            }
             
             Movimiento::create($validated);
             $cuenta->save();

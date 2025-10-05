@@ -17,7 +17,7 @@
 
     <div class="bg-surface card-shadow rounded-xl overflow-hidden">
         <div class="gradient-header p-6">
-            <h3 class="text-xl font-bold text-white flex items-center">
+            <h3 class="text-xl font-bold text-gray-900 flex items-center">
                 <i class="fas fa-plus-circle mr-3"></i>
                 Registrar Nueva Institución Bancaria
             </h3>
@@ -160,7 +160,7 @@
                     Cancelar
                 </a>
                 <button type="submit"
-                    class="px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg hover:from-blue-600 hover:to-blue-700 transition flex items-center text-base font-medium shadow-lg">
+                    class="px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-gray-900 rounded-lg hover:from-blue-600 hover:to-blue-700 transition flex items-center text-base font-medium shadow-lg">
                     <i class="fas fa-save mr-2"></i>
                     Guardar Banco
                 </button>

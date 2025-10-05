@@ -57,7 +57,7 @@
                     <label class="block text-xs font-medium text-gray-600 mb-1">
                         Fecha Desde
                     </label>
-                    <input type="date" name="fecha_desde" value="{{ request('fecha_desde') }}"
+                    <input type="date" name="fecha_desde" value="{{ request('fecha_desde', date('Y-m-d')) }}"
                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
                 </div>
                 
@@ -65,19 +65,19 @@
                     <label class="block text-xs font-medium text-gray-600 mb-1">
                         Fecha Hasta
                     </label>
-                    <input type="date" name="fecha_hasta" value="{{ request('fecha_hasta') }}"
+                    <input type="date" name="fecha_hasta" value="{{ request('fecha_hasta', date('Y-m-d')) }}"
                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
                 </div>
                 
                 <div class="flex items-end space-x-2">
                     <button type="submit" 
-                            class="flex-1 bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition flex items-center justify-center text-sm font-medium">
+                            class="flex-1 bg-blue-500 text-gray-900 px-4 py-2 rounded-lg hover:bg-blue-600 transition flex items-center justify-center text-sm font-medium">
                         <i class="fas fa-search mr-2"></i>
                         Generar
                     </button>
                     @if($auxiliar)
                     <button type="button" onclick="window.print()"
-                            class="bg-green-500 text-white px-3 py-2 rounded-lg hover:bg-green-600 transition">
+                            class="bg-green-500 text-gray-900 px-3 py-2 rounded-lg hover:bg-green-600 transition">
                         <i class="fas fa-print"></i>
                     </button>
                     @endif

@@ -28,7 +28,12 @@ class Movimiento extends Model
         'tiene_iva',
         'monto_neto',
         'monto_iva',
-        'porcentaje_iva'
+        'porcentaje_iva',
+        'clase',
+        'categoria',
+        'cliente',
+        'inmueble',
+        'metodo_pago'
     ];
 
     protected $casts = [

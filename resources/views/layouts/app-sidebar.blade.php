@@ -219,12 +219,12 @@
                 <!-- Logo and Toggle -->
                 <div class="flex items-center justify-between p-4 gradient-header">
                     <div class="flex items-center space-x-3">
-                        <i class="fas fa-university text-white text-2xl"></i>
-                        <span x-show="sidebarOpen" x-transition class="text-white font-bold text-lg">
+                        <i class="fas fa-university text-gray-900 text-2xl"></i>
+                        <span x-show="sidebarOpen" x-transition class="text-gray-900 font-bold text-lg">
                             SAB
                         </span>
                     </div>
-                    <button @click="toggleSidebar()" class="text-white hover:bg-white/20 p-2 rounded-lg transition">
+                    <button @click="toggleSidebar()" class="text-gray-900 hover:bg-white/20 p-2 rounded-lg transition">
                         <i :class="sidebarOpen ? 'fa-chevron-left' : 'fa-chevron-right'" class="fas"></i>
                     </button>
                 </div>
@@ -275,22 +275,22 @@
                         <div class="grid grid-cols-2 gap-2">
                             <button @click="setTheme('default')" 
                                     :class="theme === 'default' ? 'ring-2 ring-blue-500' : ''"
-                                    class="flex items-center justify-center p-2 rounded-lg bg-blue-500 text-white text-xs hover:opacity-90 transition">
+                                    class="flex items-center justify-center p-2 rounded-lg bg-blue-500 text-gray-900 text-xs hover:opacity-90 transition">
                                 Azul
                             </button>
                             <button @click="setTheme('ocean')" 
                                     :class="theme === 'ocean' ? 'ring-2 ring-cyan-500' : ''"
-                                    class="flex items-center justify-center p-2 rounded-lg bg-cyan-500 text-white text-xs hover:opacity-90 transition">
+                                    class="flex items-center justify-center p-2 rounded-lg bg-cyan-500 text-gray-900 text-xs hover:opacity-90 transition">
                                 Océano
                             </button>
                             <button @click="setTheme('forest')" 
                                     :class="theme === 'forest' ? 'ring-2 ring-green-500' : ''"
-                                    class="flex items-center justify-center p-2 rounded-lg bg-green-500 text-white text-xs hover:opacity-90 transition">
+                                    class="flex items-center justify-center p-2 rounded-lg bg-green-500 text-gray-900 text-xs hover:opacity-90 transition">
                                 Bosque
                             </button>
                             <button @click="setTheme('sunset')" 
                                     :class="theme === 'sunset' ? 'ring-2 ring-orange-500' : ''"
-                                    class="flex items-center justify-center p-2 rounded-lg bg-orange-400 text-white text-xs hover:opacity-90 transition">
+                                    class="flex items-center justify-center p-2 rounded-lg bg-orange-400 text-gray-900 text-xs hover:opacity-90 transition">
                                 Atardecer
                             </button>
                         </div>

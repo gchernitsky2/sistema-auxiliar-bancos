@@ -22,7 +22,7 @@
                 @csrf
                 @method('DELETE')
                 <button type="submit" 
-                        class="px-6 py-3 bg-red-500 text-white rounded-lg hover:bg-red-600 transition flex items-center"
+                        class="px-6 py-3 bg-red-500 text-gray-900 rounded-lg hover:bg-red-600 transition flex items-center"
                         onclick="return confirm('¿Está seguro de eliminar este movimiento?')">
                     <i class="fas fa-trash mr-2"></i>
                     Eliminar
@@ -37,7 +37,7 @@
         <div class="gradient-header p-6">
             <div class="flex justify-between items-start">
                 <div>
-                    <h3 class="text-2xl font-bold text-white flex items-center">
+                    <h3 class="text-2xl font-bold text-gray-900 flex items-center">
                         @if($movimiento->tipo == 'cargo')
                             <div class="w-12 h-12 bg-red-500/20 rounded-xl flex items-center justify-center mr-3">
                                 <i class="fas fa-arrow-up text-red-300 text-xl"></i>
@@ -49,7 +49,7 @@
                         @endif
                         {{ $movimiento->concepto }}
                     </h3>
-                    <p class="text-white/80 mt-2">
+                    <p class="text-gray-800 mt-2">
                         <i class="fas fa-calendar mr-2"></i>
                         {{ $movimiento->fecha_movimiento->format('d \d\e F \d\e Y') }}
                     </p>
@@ -245,20 +245,20 @@
         </h4>
         <div class="flex flex-wrap gap-3">
             @if($movimiento->estado == 'pendiente')
-            <button class="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition flex items-center text-sm">
+            <button class="px-4 py-2 bg-green-500 text-gray-900 rounded-lg hover:bg-green-600 transition flex items-center text-sm">
                 <i class="fas fa-check mr-2"></i>
                 Marcar como Conciliado
             </button>
             @endif
             
             <a href="{{ route('movimientos.create-multiple') }}?cuenta_id={{ $movimiento->cuenta_bancaria_id }}" 
-               class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition flex items-center text-sm">
+               class="px-4 py-2 bg-blue-500 text-gray-900 rounded-lg hover:bg-blue-600 transition flex items-center text-sm">
                 <i class="fas fa-copy mr-2"></i>
                 Duplicar Movimiento
             </a>
             
             <button onclick="window.print()" 
-                    class="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition flex items-center text-sm">
+                    class="px-4 py-2 bg-gray-500 text-gray-900 rounded-lg hover:bg-gray-600 transition flex items-center text-sm">
                 <i class="fas fa-print mr-2"></i>
                 Imprimir
             </button>

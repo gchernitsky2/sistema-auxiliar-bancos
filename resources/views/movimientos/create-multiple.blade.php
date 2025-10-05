@@ -16,7 +16,7 @@
     @endif
 
     <!-- Panel de Información de Cuenta -->
-    <div class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-xl p-6 mb-6 shadow-xl">
+    <div class="bg-gradient-to-r from-blue-500 to-indigo-600 text-gray-900 rounded-xl p-6 mb-6 shadow-xl">
         <div class="flex items-center justify-between">
             <div>
                 <h3 class="text-xl font-bold mb-2">
@@ -24,7 +24,7 @@
                     Seleccionar Cuenta Bancaria
                 </h3>
                 <select x-model="selectedAccount" @change="updateAccountInfo()" 
-                    class="w-full max-w-md px-4 py-2 bg-white/20 backdrop-blur-sm border border-white/30 rounded-lg text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50"
+                    class="w-full max-w-md px-4 py-2 bg-white/20 backdrop-blur-sm border border-white/30 rounded-lg text-gray-900 placeholder-gray-700 focus:outline-none focus:ring-2 focus:ring-white/50"
                     style="font-family: 'Calibri', sans-serif;">
                     <option value="">Seleccione una cuenta...</option>
                     @foreach($cuentas as $cuenta)
@@ -74,12 +74,12 @@
         
         <div class="bg-surface card-shadow rounded-xl overflow-hidden">
             <div class="gradient-header p-6 flex justify-between items-center">
-                <h3 class="text-xl font-bold text-white flex items-center">
+                <h3 class="text-xl font-bold text-gray-900 flex items-center">
                     <i class="fas fa-list-alt mr-3"></i>
                     Movimientos Bancarios
                 </h3>
                 <button type="button" @click="addMovimiento()" 
-                    class="px-4 py-2 bg-white/20 backdrop-blur-sm text-white rounded-lg hover:bg-white/30 transition flex items-center">
+                    class="px-4 py-2 bg-white/20 backdrop-blur-sm text-gray-900 rounded-lg hover:bg-white/30 transition flex items-center">
                     <i class="fas fa-plus mr-2"></i>
                     Agregar Movimiento
                 </button>
@@ -100,7 +100,7 @@
                             
                             <!-- Número de movimiento -->
                             <div class="mb-3 flex items-center">
-                                <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                                <span class="bg-blue-500 text-gray-900 px-3 py-1 rounded-full text-sm font-bold">
                                     Movimiento #<span x-text="index + 1"></span>
                                 </span>
                             </div>
@@ -297,7 +297,7 @@
                 <!-- Botón para agregar más movimientos -->
                 <div class="mt-6 text-center">
                     <button type="button" @click="addMovimiento()" 
-                        class="px-6 py-3 bg-gradient-to-r from-green-500 to-green-600 text-white rounded-lg hover:from-green-600 hover:to-green-700 transition shadow-md flex items-center mx-auto">
+                        class="px-6 py-3 bg-gradient-to-r from-green-500 to-green-600 text-gray-900 rounded-lg hover:from-green-600 hover:to-green-700 transition shadow-md flex items-center mx-auto">
                         <i class="fas fa-plus-circle mr-2"></i>
                         Agregar Otro Movimiento
                     </button>
@@ -334,7 +334,7 @@
                     </a>
                     <button type="submit" 
                             :disabled="!selectedAccount || movimientos.length === 0"
-                            class="px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg hover:from-blue-600 hover:to-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                            class="px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-gray-900 rounded-lg hover:from-blue-600 hover:to-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed">
                         <i class="fas fa-save mr-2"></i>Guardar Movimientos
                     </button>
                 </div>

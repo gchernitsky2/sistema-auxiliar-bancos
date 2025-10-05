@@ -1,0 +1,348 @@
+/* Luxury Theme System */
+
+:root {
+  --theme-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Chanel Theme - Timeless Elegance */
+[data-theme="chanel"] {
+  /* Primary Colors */
+  --primary: #000000;
+  --secondary: #FFFFFF;
+  --accent: #C9A961; /* Chanel Gold */
+  --accent-light: #E5D4A1;
+  
+  /* Background Colors */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #FAF9F7;
+  --bg-tertiary: #F5F3F0;
+  --bg-card: #FFFFFF;
+  --bg-hover: #F8F7F5;
+  
+  /* Text Colors */
+  --text-primary: #000000;
+  --text-secondary: #4A4A4A;
+  --text-muted: #8A8A8A;
+  --text-inverse: #FFFFFF;
+  
+  /* Border Colors */
+  --border-primary: #E5E5E5;
+  --border-secondary: #D0D0D0;
+  --border-accent: #C9A961;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.15);
+  
+  /* Typography */
+  --font-primary: 'Didot', 'Bodoni MT', 'Playfair Display', serif;
+  --font-secondary: 'Helvetica Neue', 'Arial', sans-serif;
+  --font-mono: 'Courier New', monospace;
+}
+
+/* Gucci Theme - Bold Luxury */
+[data-theme="gucci"] {
+  /* Primary Colors */
+  --primary: #0E6939; /* Gucci Green */
+  --secondary: #C4504B; /* Gucci Red */
+  --accent: #FFD700; /* Gold */
+  --accent-light: #FFF3CD;
+  
+  /* Background Colors */
+  --bg-primary: #FDFCFA;
+  --bg-secondary: #F8F4EC;
+  --bg-tertiary: #F0EBE3;
+  --bg-card: #FFFFFF;
+  --bg-hover: #FAF7F2;
+  
+  /* Text Colors */
+  --text-primary: #1A1A1A;
+  --text-secondary: #4E4E4E;
+  --text-muted: #8C8C8C;
+  --text-inverse: #FFFFFF;
+  
+  /* Border Colors */
+  --border-primary: #E8DFD3;
+  --border-secondary: #D4C8B8;
+  --border-accent: #0E6939;
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(14, 105, 57, 0.05);
+  --shadow-md: 0 4px 8px rgba(14, 105, 57, 0.08);
+  --shadow-lg: 0 12px 24px rgba(14, 105, 57, 0.12);
+  --shadow-xl: 0 24px 48px rgba(14, 105, 57, 0.16);
+  
+  /* Typography */
+  --font-primary: 'Granjon', 'Baskerville', 'Georgia', serif;
+  --font-secondary: 'Futura', 'Avenir', sans-serif;
+  --font-mono: 'Monaco', 'Consolas', monospace;
+}
+
+/* Blue Elegance Theme */
+[data-theme="blue-elegance"] {
+  /* Primary Colors */
+  --primary: #1E3A5F; /* Deep Navy */
+  --secondary: #4A7BA7; /* Steel Blue */
+  --accent: #89CFF0; /* Baby Blue */
+  --accent-light: #B8E3FF;
+  
+  /* Background Colors */
+  --bg-primary: #F8FBFF;
+  --bg-secondary: #EFF6FF;
+  --bg-tertiary: #E6F2FF;
+  --bg-card: #FFFFFF;
+  --bg-hover: #F0F7FF;
+  
+  /* Text Colors */
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --text-inverse: #FFFFFF;
+  
+  /* Border Colors */
+  --border-primary: #CBD5E1;
+  --border-secondary: #94A3B8;
+  --border-accent: #4A7BA7;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(30, 58, 95, 0.08);
+  --shadow-md: 0 4px 8px rgba(30, 58, 95, 0.12);
+  --shadow-lg: 0 12px 24px rgba(30, 58, 95, 0.15);
+  --shadow-xl: 0 24px 48px rgba(30, 58, 95, 0.2);
+  
+  /* Typography */
+  --font-primary: 'Montserrat', 'Helvetica Neue', sans-serif;
+  --font-secondary: 'Open Sans', 'Arial', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+/* Coffee & Beige Theme */
+[data-theme="coffee-beige"] {
+  /* Primary Colors */
+  --primary: #5C4033; /* Coffee Brown */
+  --secondary: #8B7355; /* Tan Brown */
+  --accent: #D4A574; /* Caramel */
+  --accent-light: #E8D5C4;
+  
+  /* Background Colors */
+  --bg-primary: #FBF8F3;
+  --bg-secondary: #F5EFE6;
+  --bg-tertiary: #EDE4D3;
+  --bg-card: #FFFDF8;
+  --bg-hover: #F7F2EA;
+  
+  /* Text Colors */
+  --text-primary: #3E2723;
+  --text-secondary: #5D4037;
+  --text-muted: #8D6E63;
+  --text-inverse: #FFFFFF;
+  
+  /* Border Colors */
+  --border-primary: #D7CCC8;
+  --border-secondary: #BCAAA4;
+  --border-accent: #8B7355;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(92, 64, 51, 0.08);
+  --shadow-md: 0 4px 8px rgba(92, 64, 51, 0.12);
+  --shadow-lg: 0 12px 24px rgba(92, 64, 51, 0.15);
+  --shadow-xl: 0 24px 48px rgba(92, 64, 51, 0.18);
+  
+  /* Typography */
+  --font-primary: 'Cormorant Garamond', 'Georgia', serif;
+  --font-secondary: 'Lato', 'Helvetica', sans-serif;
+  --font-mono: 'Source Code Pro', monospace;
+}
+
+/* Emerald Luxury Theme */
+[data-theme="emerald-luxury"] {
+  /* Primary Colors */
+  --primary: #047857; /* Emerald */
+  --secondary: #065F46; /* Deep Emerald */
+  --accent: #F59E0B; /* Amber Gold */
+  --accent-light: #FCD34D;
+  
+  /* Background Colors */
+  --bg-primary: #F0FDF4;
+  --bg-secondary: #DCFCE7;
+  --bg-tertiary: #BBF7D0;
+  --bg-card: #FFFFFF;
+  --bg-hover: #E6FFFA;
+  
+  /* Text Colors */
+  --text-primary: #064E3B;
+  --text-secondary: #047857;
+  --text-muted: #6B7280;
+  --text-inverse: #FFFFFF;
+  
+  /* Border Colors */
+  --border-primary: #A7F3D0;
+  --border-secondary: #6EE7B7;
+  --border-accent: #10B981;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(4, 120, 87, 0.08);
+  --shadow-md: 0 4px 8px rgba(4, 120, 87, 0.12);
+  --shadow-lg: 0 12px 24px rgba(4, 120, 87, 0.15);
+  --shadow-xl: 0 24px 48px rgba(4, 120, 87, 0.18);
+  
+  /* Typography */
+  --font-primary: 'Libre Baskerville', 'Georgia', serif;
+  --font-secondary: 'Inter', 'Segoe UI', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+/* Rose Gold Theme */
+[data-theme="rose-gold"] {
+  /* Primary Colors */
+  --primary: #B76E79; /* Rose Gold */
+  --secondary: #AA6C72; /* Dusty Rose */
+  --accent: #E8B4B8; /* Light Rose */
+  --accent-light: #F5E1E3;
+  
+  /* Background Colors */
+  --bg-primary: #FFFBFB;
+  --bg-secondary: #FFF5F5;
+  --bg-tertiary: #FFEAEA;
+  --bg-card: #FFFFFF;
+  --bg-hover: #FFF0F0;
+  
+  /* Text Colors */
+  --text-primary: #4A1C1C;
+  --text-secondary: #6B3939;
+  --text-muted: #9C6B6B;
+  --text-inverse: #FFFFFF;
+  
+  /* Border Colors */
+  --border-primary: #F5D0D0;
+  --border-secondary: #E8B4B8;
+  --border-accent: #B76E79;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(183, 110, 121, 0.08);
+  --shadow-md: 0 4px 8px rgba(183, 110, 121, 0.12);
+  --shadow-lg: 0 12px 24px rgba(183, 110, 121, 0.15);
+  --shadow-xl: 0 24px 48px rgba(183, 110, 121, 0.18);
+  
+  /* Typography */
+  --font-primary: 'Crimson Text', 'Georgia', serif;
+  --font-secondary: 'Raleway', 'Helvetica Neue', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+/* Global Theme Styles */
+[data-theme] {
+  transition: var(--theme-transition);
+}
+
+[data-theme] body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-secondary);
+}
+
+[data-theme] h1,
+[data-theme] h2,
+[data-theme] h3,
+[data-theme] h4,
+[data-theme] h5,
+[data-theme] h6 {
+  font-family: var(--font-primary);
+  color: var(--text-primary);
+  letter-spacing: 0.025em;
+}
+
+[data-theme] .luxury-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  box-shadow: var(--shadow-md);
+  transition: var(--theme-transition);
+}
+
+[data-theme] .luxury-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+[data-theme] .luxury-button {
+  background: var(--primary);
+  color: var(--text-inverse);
+  border: 2px solid var(--primary);
+  font-family: var(--font-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  transition: var(--theme-transition);
+}
+
+[data-theme] .luxury-button:hover {
+  background: transparent;
+  color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme] .luxury-button-secondary {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--border-accent);
+  transition: var(--theme-transition);
+}
+
+[data-theme] .luxury-button-secondary:hover {
+  background: var(--accent);
+  color: var(--text-inverse);
+  border-color: var(--accent);
+}
+
+[data-theme] .luxury-input {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  color: var(--text-primary);
+  transition: var(--theme-transition);
+}
+
+[data-theme] .luxury-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent), 0.1);
+}
+
+[data-theme] .luxury-nav {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-primary);
+}
+
+[data-theme] .luxury-sidebar {
+  background: var(--bg-tertiary);
+  border-right: 1px solid var(--border-primary);
+}
+
+[data-theme] .luxury-badge {
+  background: var(--accent);
+  color: var(--text-inverse);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+[data-theme] .luxury-divider {
+  border-color: var(--border-primary);
+}
+
+/* Animations */
+@keyframes luxury-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-theme] .luxury-animate {
+  animation: luxury-fade-in 0.5s ease-out;
+}

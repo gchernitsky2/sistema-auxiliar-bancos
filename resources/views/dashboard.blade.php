@@ -65,7 +65,7 @@
                 <!-- Cuentas Bancarias -->
                 <div class="bg-surface card-shadow rounded-xl overflow-hidden">
                     <div class="gradient-header p-4">
-                        <h3 class="text-lg font-semibold text-white flex items-center">
+                        <h3 class="text-lg font-semibold text-gray-900 flex items-center">
                             <i class="fas fa-building-columns mr-2"></i>
                             Cuentas Bancarias
                         </h3>
@@ -101,7 +101,7 @@
                 <!-- Movimientos Recientes -->
                 <div class="bg-surface card-shadow rounded-xl overflow-hidden">
                     <div class="gradient-header p-4">
-                        <h3 class="text-lg font-semibold text-white flex items-center">
+                        <h3 class="text-lg font-semibold text-gray-900 flex items-center">
                             <i class="fas fa-clock-rotate-left mr-2"></i>
                             Movimientos Recientes
                         </h3>

@@ -1,0 +1,190 @@
+/* Responsive Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 90vw;
+    max-height: 90vh;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-xl);
+}
+
+.modal-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.modal-body {
+    padding: 1.5rem;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.modal-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border-primary);
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    background: var(--bg-secondary);
+    flex-shrink: 0;
+}
+
+/* Small modal (confirmations, simple forms) */
+.modal-sm .modal-content {
+    max-width: 400px;
+}
+
+/* Medium modal (default) */
+.modal-md .modal-content {
+    max-width: 600px;
+}
+
+/* Large modal (complex forms, details) */
+.modal-lg .modal-content {
+    max-width: 900px;
+}
+
+/* Extra large modal (tables, reports) */
+.modal-xl .modal-content {
+    max-width: 1200px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .modal-overlay {
+        padding: 0;
+    }
+    
+    .modal-content {
+        max-width: 100%;
+        max-height: 100vh;
+        border-radius: 0;
+        margin: 0;
+        height: 100vh;
+    }
+    
+    .modal-header {
+        padding: 1rem;
+    }
+    
+    .modal-body {
+        padding: 1rem;
+    }
+    
+    .modal-footer {
+        padding: 1rem;
+    }
+}
+
+/* Tablet responsiveness */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .modal-content {
+        max-width: 85vw;
+        max-height: 85vh;
+    }
+}
+
+/* Desktop with small screens */
+@media (min-width: 1025px) and (max-width: 1366px) {
+    .modal-content {
+        max-width: 80vw;
+        max-height: 85vh;
+    }
+}
+
+/* Large desktop screens */
+@media (min-width: 1367px) {
+    .modal-lg .modal-content {
+        max-width: 1000px;
+    }
+    
+    .modal-xl .modal-content {
+        max-width: 1400px;
+    }
+}
+
+/* Ensure content doesn't overflow */
+.modal-body table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.modal-body input,
+.modal-body select,
+.modal-body textarea {
+    max-width: 100%;
+}
+
+/* Scrollbar styling for modal body */
+.modal-body::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: var(--border-primary);
+    border-radius: 4px;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* Animation for modal appearance */
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-content {
+    animation: modalFadeIn 0.2s ease-out;
+}
+
+/* Utility classes for modal sizing */
+.modal-fit-content .modal-content {
+    width: auto;
+    max-width: 90vw;
+}
+
+.modal-full-width .modal-content {
+    max-width: 100%;
+    margin: 0;
+}
+
+.modal-full-height .modal-content {
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+}

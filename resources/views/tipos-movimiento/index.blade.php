@@ -24,20 +24,20 @@
         @endif
 
         <!-- Panel Informativo -->
-        <div class="bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-xl p-6 shadow-xl">
+        <div class="bg-gradient-to-r from-orange-500 to-red-600 text-gray-900 rounded-xl p-6 shadow-xl">
             <div class="flex items-center">
                 <div class="flex-1">
                     <h3 class="text-xl font-bold mb-2">
                         <i class="fas fa-tags mr-2"></i>
                         Gestión de Tipos de Movimiento
                     </h3>
-                    <p class="text-white/90">
+                    <p class="text-gray-800">
                         Organice y categorice los movimientos bancarios para un mejor control y análisis. 
                         Defina tipos como transferencias, depósitos, pagos de servicios, nómina, etc.
                     </p>
                 </div>
                 <div class="ml-6">
-                    <i class="fas fa-layer-group text-6xl text-white/30"></i>
+                    <i class="fas fa-layer-group text-6xl text-gray-700"></i>
                 </div>
             </div>
         </div>
@@ -45,7 +45,7 @@
         <!-- Categorías Predefinidas -->
         <div class="bg-surface card-shadow rounded-xl overflow-hidden">
             <div class="gradient-header p-4">
-                <h3 class="text-lg font-semibold text-white flex items-center">
+                <h3 class="text-lg font-semibold text-gray-900 flex items-center">
                     <i class="fas fa-list mr-2"></i>
                     Tipos de Movimiento Disponibles
                 </h3>
@@ -164,7 +164,7 @@
                 <!-- Botón para agregar más -->
                 <div class="mt-6 text-center">
                     <a href="{{ route('movimientos.index') }}" 
-                       class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg hover:from-blue-600 hover:to-blue-700 transition">
+                       class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-gray-900 rounded-lg hover:from-blue-600 hover:to-blue-700 transition">
                         <i class="fas fa-arrow-left mr-2"></i>
                         Volver a Movimientos
                     </a>

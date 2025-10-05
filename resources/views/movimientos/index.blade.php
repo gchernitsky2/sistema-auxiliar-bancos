@@ -9,7 +9,7 @@
             <div class="flex flex-col md:flex-row items-center justify-between gap-4">
                 <div class="w-full md:w-auto flex items-center gap-3">
                     <div class="w-12 h-12 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center">
-                        <i class="fas fa-filter text-white text-xl"></i>
+                        <i class="fas fa-filter text-gray-900 text-xl"></i>
                     </div>
                     <div class="flex-1">
                         <label class="block text-sm font-medium text-gray-600 mb-1">Seleccionar Cuenta Bancaria</label>
@@ -44,7 +44,7 @@
                 </div>
                 @if(request('cuenta_id'))
                 <button onclick="window.location.href='{{ route('movimientos.index') }}'" 
-                        class="px-5 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition flex items-center">
+                        class="px-5 py-2 bg-gray-500 text-gray-900 rounded-lg hover:bg-gray-600 transition flex items-center">
                     <i class="fas fa-times mr-2"></i>
                     Ver Todas
                 </button>
@@ -282,9 +282,9 @@
         @endif
 
         <!-- Filtros -->
-        <div class="bg-surface card-shadow rounded-xl overflow-hidden">
+        <div class="bg-white/95 backdrop-blur-sm card-shadow rounded-xl overflow-hidden border-2 border-white/50">
             <div class="gradient-header p-4">
-                <h3 class="text-lg font-semibold text-white flex items-center">
+                <h3 class="text-lg font-semibold text-gray-900 flex items-center">
                     <i class="fas fa-filter mr-2"></i>
                     Filtros de Búsqueda
                 </h3>
@@ -297,13 +297,13 @@
                     
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-2">Fecha Desde</label>
-                        <input type="date" name="fecha_desde" value="{{ request('fecha_desde') }}" 
+                        <input type="date" name="fecha_desde" value="{{ request('fecha_desde', date('Y-m-d')) }}" 
                             class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
                     </div>
                     
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-2">Fecha Hasta</label>
-                        <input type="date" name="fecha_hasta" value="{{ request('fecha_hasta') }}" 
+                        <input type="date" name="fecha_hasta" value="{{ request('fecha_hasta', date('Y-m-d')) }}" 
                             class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
                     </div>
                     
@@ -318,7 +318,7 @@
                     </div>
                     
                     <div class="md:col-span-3 flex space-x-3">
-                        <button type="submit" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-dark transition">
+                        <button type="submit" class="bg-primary text-gray-900 px-4 py-2 rounded-lg hover:bg-primary-dark transition">
                             <i class="fas fa-search mr-2"></i>Filtrar
                         </button>
                         <a href="{{ route('movimientos.index') }}" class="bg-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-400 transition">
@@ -330,48 +330,73 @@
         </div>
 
         <!-- Tabla de Movimientos -->
-        <div class="bg-surface card-shadow rounded-xl overflow-hidden">
-            <div class="gradient-header p-4">
-                <h3 class="text-lg font-semibold text-white flex items-center">
-                    <i class="fas fa-exchange-alt mr-2"></i>
-                    Lista de Movimientos
+        <div class="bg-white/95 backdrop-blur-sm card-shadow rounded-xl overflow-hidden border-2 border-white/50">
+            <div class="bg-gradient-to-r from-emerald-500 via-green-500 to-teal-500 p-5 rounded-t-xl">
+                <h3 class="text-xl font-bold text-gray-900 flex items-center drop-shadow-lg">
+                    <span class="text-2xl mr-3">💸</span>
+                    Lista de Movimientos Bancarios
+                    <span class="ml-auto text-sm bg-white/20 px-3 py-1 rounded-full">📈 Total: {{ $movimientos->count() }}</span>
                 </h3>
             </div>
             <div class="p-6">
                 <div class="overflow-x-auto">
                     <table class="min-w-full">
-                        <thead class="bg-gray-50 border-b border-gray-200">
+                        <thead style="background: linear-gradient(to right, #d1fae5, #a7f3d0, #6ee7b7);" class="border-b-2 border-emerald-300">
                             <tr>
-                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                    <i class="fas fa-calendar mr-1"></i> Fecha
+                                <th class="px-6 py-4 text-left text-sm font-bold text-emerald-900 uppercase tracking-wider">
+                                    <i class="fas fa-calendar mr-2 text-lg text-emerald-700"></i> Fecha
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                    <i class="fas fa-credit-card mr-1"></i> Cuenta
+                                <th class="px-6 py-4 text-left text-sm font-bold text-emerald-900 uppercase tracking-wider">
+                                    <i class="fas fa-credit-card mr-2 text-lg text-emerald-700"></i> Cuenta
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                    <i class="fas fa-file-alt mr-1"></i> Concepto
+                                <th class="px-6 py-4 text-left text-sm font-bold text-emerald-900 uppercase tracking-wider">
+                                    <i class="fas fa-file-alt mr-2 text-lg text-emerald-700"></i> Concepto
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                    <i class="fas fa-arrows-alt-v mr-1"></i> Tipo
+                                <th class="px-6 py-4 text-left text-sm font-bold text-emerald-900 uppercase tracking-wider">
+                                    <i class="fas fa-exchange-alt mr-2 text-lg text-emerald-700"></i> Tipo
                                 </th>
-                                <th class="px-6 py-3 text-right text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                    <i class="fas fa-dollar-sign mr-1"></i> Monto
+                                <th class="px-6 py-4 text-right text-sm font-bold text-emerald-900 uppercase tracking-wider">
+                                    <i class="fas fa-dollar-sign mr-2 text-lg text-emerald-700"></i> Monto
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                    <i class="fas fa-flag mr-1"></i> Estado
+                                <th class="px-6 py-4 text-left text-sm font-bold text-emerald-900 uppercase tracking-wider">
+                                    <i class="fas fa-flag mr-2 text-lg text-emerald-700"></i> Estado
                                 </th>
-                                <th class="px-6 py-3 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                    <i class="fas fa-cogs mr-1"></i> Acciones
+                                <th class="px-6 py-4 text-center text-sm font-bold text-emerald-900 uppercase tracking-wider">
+                                    <i class="fas fa-cogs mr-2 text-lg text-emerald-700"></i> Acciones
                                 </th>
                             </tr>
                         </thead>
-                        <tbody class="bg-white divide-y divide-gray-200">
-                            @forelse($movimientos as $movimiento)
-                            <tr class="hover:bg-gray-50 transition">
-                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                        <tbody class="divide-y divide-white/60">
+                            @forelse($movimientos as $index => $movimiento)
+                            @php
+                                $colors = [
+                                    'bg-gradient-to-r from-green-50 to-emerald-50',
+                                    'bg-gradient-to-r from-blue-50 to-sky-50',
+                                    'bg-gradient-to-r from-yellow-50 to-amber-50',
+                                    'bg-gradient-to-r from-purple-50 to-violet-50',
+                                    'bg-gradient-to-r from-pink-50 to-rose-50',
+                                    'bg-gradient-to-r from-cyan-50 to-teal-50',
+                                ];
+                                $rowColor = $colors[$index % count($colors)];
+                            @endphp
+                            @php
+                                $bgColors = [
+                                    '#dcfce7, #bbf7d0, #86efac',
+                                    '#dbeafe, #bfdbfe, #93c5fd', 
+                                    '#fef3c7, #fde68a, #fcd34d',
+                                    '#e9d5ff, #d8b4fe, #c084fc',
+                                    '#fce7f3, #fbcfe8, #f9a8d4',
+                                    '#e0e7ff, #c7d2fe, #a5b4fc',
+                                    '#ccfbf1, #99f6e4, #5eead4',
+                                    '#fed7aa, #fdba74, #fb923c'
+                                ];
+                                $bgStyle = 'background: linear-gradient(to right, ' . $bgColors[$index % count($bgColors)] . ');';
+                            @endphp
+                            <tr style="{{ $bgStyle }}" class="hover:shadow-xl hover:scale-[1.02] transition-all duration-300 border-l-4 {{ $movimiento->tipo == 'abono' ? 'border-green-500' : 'border-red-500' }}">
+                                <td class="px-6 py-5 whitespace-nowrap">
                                     <div class="flex items-center">
-                                        <i class="far fa-calendar text-gray-400 mr-2"></i>
-                                        {{ $movimiento->fecha_movimiento->format('d/m/Y') }}
+                                        <i class="fas fa-calendar text-xl text-blue-600 mr-2"></i>
+                                        <span class="text-base font-semibold text-gray-800">{{ $movimiento->fecha_movimiento->format('d/m/Y') }}</span>
                                     </div>
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm">

@@ -20,7 +20,7 @@
                 @method('DELETE')
                 <button type="submit" 
                         onclick="return confirm('¿Está seguro de eliminar este banco?')"
-                        class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition">
+                        class="px-4 py-2 bg-red-500 text-gray-900 rounded-lg hover:bg-red-600 transition">
                     <i class="fas fa-trash mr-2"></i>
                     Eliminar
                 </button>
@@ -35,11 +35,11 @@
                 <div class="gradient-header p-6">
                     <div class="flex items-center">
                         <div class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center mr-4">
-                            <i class="fas fa-university text-white text-2xl"></i>
+                            <i class="fas fa-university text-gray-900 text-2xl"></i>
                         </div>
                         <div>
-                            <h2 class="text-2xl font-bold text-white">{{ $banco->nombre }}</h2>
-                            <p class="text-white/80">Información detallada</p>
+                            <h2 class="text-2xl font-bold text-gray-900">{{ $banco->nombre }}</h2>
+                            <p class="text-gray-800">Información detallada</p>
                         </div>
                     </div>
                 </div>
@@ -206,7 +206,7 @@
     @if($banco->cuentasBancarias->count() > 0)
     <div class="mt-6 bg-surface card-shadow rounded-xl overflow-hidden">
         <div class="gradient-header p-4">
-            <h3 class="text-lg font-semibold text-white flex items-center">
+            <h3 class="text-lg font-semibold text-gray-900 flex items-center">
                 <i class="fas fa-credit-card mr-2"></i>
                 Cuentas Bancarias Asociadas
             </h3>
