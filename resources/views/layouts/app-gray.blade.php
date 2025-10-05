@@ -85,9 +85,17 @@
                     Dashboard
                     <span class="new-feature-dot" title="Estadísticas compactas"></span>
                 </a>
-                
+
+                <a href="{{ url('/dashboard-new') }}" class="sidebar-nav-item {{ request()->is('dashboard-new') ? 'active' : '' }}" style="margin: 0.5rem 1rem; border: 2px solid #10b981; background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.05)); color: #10b981 !important; font-weight: 600; border-radius: 12px; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2); position: relative; overflow: hidden;">
+                    <i class="fas fa-chart-line" style="color: #10b981;"></i>
+                    🚀 Dashboard Completo
+                    <!-- Indicador de selección -->
+                    <div class="selection-indicator" style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 4px; height: 60%; background: #10b981; border-radius: 0 2px 2px 0; opacity: {{ request()->is('dashboard-new') ? '1' : '0' }}; transition: opacity 0.3s ease;"></div>
+                    <span class="new-feature-dot" title="Incluye adeudos, rentas, tareas y más" style="background: #10b981; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.3);"></span>
+                </a>
+
                 <div class="sidebar-divider"></div>
-                
+
                 <a href="{{ url('/auxiliar-gray') }}" class="sidebar-nav-item {{ request()->is('auxiliar-gray*') && !request()->is('movimientos/create*') ? 'active' : '' }}" style="position: relative;">
                     <i class="fas fa-book"></i>
                     Auxiliar Bancario
