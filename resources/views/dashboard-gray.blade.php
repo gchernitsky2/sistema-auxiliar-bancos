@@ -40,9 +40,28 @@
         $sumaWWW = $movimientosWWW->sum('monto') ?? 0;
         $cantidadWWW = $movimientosWWW->count();
         
-        $movimientosIVA = \App\Models\Movimiento::where('tiene_iva', true)->get();
-        $sumaIVA = $movimientosIVA->sum('monto') ?? 0;
+        // IVA Calculations
+        // IVA COBRADO: IVA from ingresos (income movements with IVA)
+        $movimientosIVACobrado = \App\Models\Movimiento::where("tiene_iva", true)
+            ->whereHas("tipoMovimiento", function($q) {
+                $q->where("tipo", "ingreso");
+            })->get();
+        $ivaCobrado = $movimientosIVACobrado->sum("monto_iva") ?? 0;
+        
+        // IVA PAGADO: IVA from egresos (expense movements with IVA)
+        $movimientosIVAPagado = \App\Models\Movimiento::where("tiene_iva", true)
+            ->whereHas("tipoMovimiento", function($q) {
+                $q->where("tipo", "egreso");
+            })->get();
+        $ivaPagado = $movimientosIVAPagado->sum("monto_iva") ?? 0;
+        
+        // IVA POR PAGAR: Difference between IVA cobrado and IVA pagado
+        $ivaPorPagar = $ivaCobrado - $ivaPagado;
+        
+        // Keep all IVA movements for detail display
+        $movimientosIVA = \App\Models\Movimiento::where("tiene_iva", true)->get();
         $cantidadIVA = $movimientosIVA->count();
+        $sumaIVA = $movimientosIVA->sum("monto") ?? 0;
         
         $movimientosPrestamos = \App\Models\Movimiento::where('es_prestamo_socio', true)->get();
         $sumaPrestamos = $movimientosPrestamos->sum('monto') ?? 0;
@@ -50,57 +69,57 @@
     @endphp
 
     <!-- Resumen Financiero Principal -->
-    <div class="mb-6">
-        <h2 class="text-xl font-semibold mb-4" style="color: var(--text-primary);">
+    <div class="mb-2">
+        <h2 class="text-lg font-semibold mb-2" style="color: var(--text-primary);">
             <i class="fas fa-chart-line mr-2" style="color: var(--accent);"></i>
             Resumen Financiero Completo
         </h2>
-        
+
         <!-- Saldos Principales -->
-        <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
-            <div class="gray-card" style="border-left: 4px solid #3b82f6; padding: 0.75rem; min-height: 70px;">
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-2 mb-2">
+            <div class="gray-card" style="border-left: 4px solid #3b82f6; padding: 0.4rem; min-height: 60px;">
                 <div>
-                    <p style="color: var(--text-muted); font-size: 0.75rem; margin-bottom: 0.25rem;">SALDO ACTUAL</p>
-                    <p style="color: #3b82f6; font-size: 1.125rem; font-weight: 600;">
+                    <p style="color: var(--text-muted); font-size: 0.7rem; margin-bottom: 0.15rem;">SALDO ACTUAL</p>
+                    <p style="color: #3b82f6; font-size: 1rem; font-weight: 600;">
                         ${{ number_format($saldoActual, 0) }}
                     </p>
                 </div>
             </div>
-            
-            <div class="gray-card" style="border-left: 4px solid var(--primary); padding: 0.75rem; min-height: 70px;">
+
+            <div class="gray-card" style="border-left: 4px solid var(--primary); padding: 0.4rem; min-height: 60px;">
                 <div>
-                    <p style="color: var(--text-muted); font-size: 0.75rem; margin-bottom: 0.25rem;">SALDO INICIAL</p>
-                    <p style="color: var(--text-primary); font-size: 1.125rem; font-weight: 600;">
+                    <p style="color: var(--text-muted); font-size: 0.7rem; margin-bottom: 0.15rem;">SALDO INICIAL</p>
+                    <p style="color: var(--text-primary); font-size: 1rem; font-weight: 600;">
                         ${{ number_format($saldoInicial, 2, '.', ',') }}
                     </p>
                 </div>
             </div>
-            
-            <div class="gray-card" style="border-left: 4px solid #22c55e; padding: 0.75rem; min-height: 70px;">
+
+            <div class="gray-card" style="border-left: 4px solid #22c55e; padding: 0.4rem; min-height: 60px;">
                 <div>
-                    <p style="color: var(--text-muted); font-size: 0.75rem; margin-bottom: 0.25rem;">INGRESOS</p>
-                    <p style="color: #22c55e; font-size: 1.125rem; font-weight: 600;">
+                    <p style="color: var(--text-muted); font-size: 0.7rem; margin-bottom: 0.15rem;">INGRESOS</p>
+                    <p style="color: #22c55e; font-size: 1rem; font-weight: 600;">
                         ${{ number_format($totalIngresos, 0) }}
                     </p>
-                    <p style="color: var(--text-muted); font-size: 0.625rem;">
+                    <p style="color: var(--text-muted); font-size: 0.6rem;">
                         {{ $cantidadIngresos }} transacciones
                     </p>
                 </div>
             </div>
-            
-            <div class="gray-card" style="border-left: 4px solid #ef4444; padding: 0.75rem; min-height: 70px;">
+
+            <div class="gray-card" style="border-left: 4px solid #ef4444; padding: 0.4rem; min-height: 60px;">
                 <div>
-                    <p style="color: var(--text-muted); font-size: 0.75rem; margin-bottom: 0.25rem;">EGRESOS</p>
-                    <p style="color: #ef4444; font-size: 1.125rem; font-weight: 600;">
+                    <p style="color: var(--text-muted); font-size: 0.7rem; margin-bottom: 0.15rem;">EGRESOS</p>
+                    <p style="color: #ef4444; font-size: 1rem; font-weight: 600;">
                         ${{ number_format($totalEgresos, 0) }}
                     </p>
-                    <p style="color: var(--text-muted); font-size: 0.625rem;">
+                    <p style="color: var(--text-muted); font-size: 0.6rem;">
                         {{ $cantidadEgresos }} transacciones
                     </p>
                 </div>
             </div>
-            
-            <div class="gray-card" style="border-left: 4px solid var(--accent); padding: 0.75rem; min-height: 70px;">
+
+            <div class="gray-card" style="border-left: 4px solid var(--accent); padding: 0.4rem; min-height: 60px;">
                 <div>
                     <p style="color: var(--text-muted); font-size: 0.75rem; margin-bottom: 0.25rem;">SALDO FINAL</p>
                     <p style="color: var(--text-primary); font-size: 1.125rem; font-weight: 600;">
@@ -111,18 +130,123 @@
         </div>
     </div>
 
+    <!-- Quick Actions -->
+    <div class="gray-card mb-2">
+        <h3 class="text-base font-semibold mb-2" style="color: var(--text-primary);">
+            <i class="fas fa-bolt mr-2" style="color: var(--accent);"></i>
+            Acciones Rápidas
+        </h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+            <a href="{{ url('/cuentas/create') }}" class="btn-gray text-center" style="display: block; text-decoration: none; padding: 0.5rem 1rem; font-size: 0.875rem;">
+                <i class="fas fa-plus mr-2"></i>
+                Nueva Cuenta
+            </a>
+            <a href="{{ url('/movimientos/create') }}" class="btn-gray-outline text-center" style="display: block; text-decoration: none; padding: 0.5rem 1rem; font-size: 0.875rem;">
+                <i class="fas fa-plus mr-2"></i>
+                Nuevo Movimiento
+            </a>
+            <a href="{{ url('/conciliaciones/create') }}" class="btn-gray-outline text-center" style="display: block; text-decoration: none; padding: 0.5rem 1rem; font-size: 0.875rem;">
+                <i class="fas fa-check mr-2"></i>
+                Nueva Conciliación
+            </a>
+            <a href="{{ url('/auxiliar-gray') }}" class="btn-gray-outline text-center" style="display: block; text-decoration: none; padding: 0.5rem 1rem; font-size: 0.875rem;">
+                <i class="fas fa-file-export mr-2"></i>
+                Generar Auxiliar
+            </a>
+        </div>
+    </div>
+
+    <!-- NUEVOS MÓDULOS - SISTEMA COMPLETO -->
+    <div class="gray-card mb-2">
+        <h3 class="text-base font-semibold mb-2" style="color: var(--text-primary);">
+            <i class="fas fa-th-large mr-2" style="color: #3b82f6;"></i>
+            🚀 Módulos del Sistema
+        </h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-2">
+            <!-- Contabilidad -->
+            <a href="{{ url('/contabilidad/dashboard') }}" class="module-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1rem; border-radius: 8px; text-decoration: none; display: block; transition: transform 0.2s;">
+                <i class="fas fa-calculator" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                <p style="font-weight: 600; font-size: 0.875rem;">Contabilidad</p>
+                <p style="font-size: 0.7rem; opacity: 0.9;">Pólizas y Balanzas</p>
+            </a>
+
+            <!-- SAT/CFDI -->
+            <a href="{{ url('/sat/facturas') }}" class="module-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 1rem; border-radius: 8px; text-decoration: none; display: block; transition: transform 0.2s;">
+                <i class="fas fa-file-invoice" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                <p style="font-weight: 600; font-size: 0.875rem;">SAT / CFDI</p>
+                <p style="font-size: 0.7rem; opacity: 0.9;">Facturación 4.0</p>
+            </a>
+
+            <!-- Mercado Pago -->
+            <a href="{{ url('/mercadopago/dashboard') }}" class="module-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 1rem; border-radius: 8px; text-decoration: none; display: block; transition: transform 0.2s;">
+                <i class="fas fa-credit-card" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                <p style="font-weight: 600; font-size: 0.875rem;">Mercado Pago</p>
+                <p style="font-size: 0.7rem; opacity: 0.9;">Pagos en Línea</p>
+            </a>
+
+            <!-- Portal Cliente -->
+            <a href="{{ url('/portal-cliente/login') }}" class="module-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; padding: 1rem; border-radius: 8px; text-decoration: none; display: block; transition: transform 0.2s;">
+                <i class="fas fa-user-circle" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                <p style="font-weight: 600; font-size: 0.875rem;">Portal Cliente</p>
+                <p style="font-size: 0.7rem; opacity: 0.9;">Acceso Clientes</p>
+            </a>
+
+            <!-- Analytics IA -->
+            <a href="{{ url('/analytics/dashboard') }}" class="module-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; padding: 1rem; border-radius: 8px; text-decoration: none; display: block; transition: transform 0.2s;">
+                <i class="fas fa-chart-line" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                <p style="font-weight: 600; font-size: 0.875rem;">Analytics IA</p>
+                <p style="font-size: 0.7rem; opacity: 0.9;">Predicciones</p>
+            </a>
+
+            <!-- Cobranza -->
+            <a href="{{ url('/cobranza/dashboard') }}" class="module-card" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); color: white; padding: 1rem; border-radius: 8px; text-decoration: none; display: block; transition: transform 0.2s;">
+                <i class="fas fa-hand-holding-usd" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                <p style="font-weight: 600; font-size: 0.875rem;">Cobranza</p>
+                <p style="font-size: 0.7rem; opacity: 0.9;">Scores y Planes</p>
+            </a>
+
+            <!-- Documentos -->
+            <a href="{{ url('/documentos/dashboard') }}" class="module-card" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; padding: 1rem; border-radius: 8px; text-decoration: none; display: block; transition: transform 0.2s;">
+                <i class="fas fa-file-alt" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                <p style="font-weight: 600; font-size: 0.875rem;">Documentos</p>
+                <p style="font-size: 0.7rem; opacity: 0.8;">PDFs y Firmas</p>
+            </a>
+
+            <!-- Reportes -->
+            <a href="{{ url('/reportes-avanzados/dashboard') }}" class="module-card" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); color: #333; padding: 1rem; border-radius: 8px; text-decoration: none; display: block; transition: transform 0.2s;">
+                <i class="fas fa-chart-bar" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                <p style="font-weight: 600; font-size: 0.875rem;">Reportes</p>
+                <p style="font-size: 0.7rem; opacity: 0.8;">Personalizados</p>
+            </a>
+
+            <!-- Roles y Permisos -->
+            <a href="{{ url('/roles-permisos/dashboard') }}" class="module-card" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #333; padding: 1rem; border-radius: 8px; text-decoration: none; display: block; transition: transform 0.2s;">
+                <i class="fas fa-user-shield" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                <p style="font-weight: 600; font-size: 0.875rem;">Permisos</p>
+                <p style="font-size: 0.7rem; opacity: 0.8;">Roles y Acceso</p>
+            </a>
+
+            <!-- Notificaciones -->
+            <a href="{{ url('/notificaciones') }}" class="module-card" style="background: linear-gradient(135deg, #ff6e7f 0%, #bfe9ff 100%); color: white; padding: 1rem; border-radius: 8px; text-decoration: none; display: block; transition: transform 0.2s;">
+                <i class="fas fa-bell" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                <p style="font-weight: 600; font-size: 0.875rem;">Notificaciones</p>
+                <p style="font-size: 0.7rem; opacity: 0.9;">Email/WhatsApp</p>
+            </a>
+        </div>
+    </div>
+
     <!-- Reportes Especiales y Alertas -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-2 mb-2">
         <!-- Reportes de Checkboxes -->
         <div class="gray-card">
-            <h3 class="text-lg font-semibold mb-4" style="color: var(--text-primary);">
+            <h3 class="text-base font-semibold mb-2" style="color: var(--text-primary);">
                 <i class="fas fa-check-square mr-2" style="color: var(--accent);"></i>
                 Reportes Especiales
             </h3>
             
             <!-- WWW Report -->
-            <div class="mb-4">
-                <button onclick="toggleReport('www')" class="w-full text-left p-3 rounded-lg border-2 border-purple-200 hover:border-purple-400 transition-colors" style="background: rgba(139, 92, 246, 0.1);">
+            <div class="mb-2">
+                <button onclick="toggleReport('www')" class="w-full text-left p-2 rounded-lg border-2 border-purple-200 hover:border-purple-400 transition-colors" style="background: rgba(139, 92, 246, 0.1);">
                     <div class="flex justify-between items-center">
                         <div class="flex items-center">
                             <i class="fas fa-globe mr-3" style="color: #8b5cf6;"></i>
@@ -157,8 +281,8 @@
             </div>
 
             <!-- Prestamo Socios Report -->
-            <div class="mb-4">
-                <button onclick="toggleReport('prestamos')" class="w-full text-left p-3 rounded-lg border-2 border-orange-200 hover:border-orange-400 transition-colors" style="background: rgba(249, 115, 22, 0.1);">
+            <div class="mb-2">
+                <button onclick="toggleReport('prestamos')" class="w-full text-left p-2 rounded-lg border-2 border-orange-200 hover:border-orange-400 transition-colors" style="background: rgba(249, 115, 22, 0.1);">
                     <div class="flex justify-between items-center">
                         <div class="flex items-center">
                             <i class="fas fa-handshake mr-3" style="color: #f97316;"></i>
@@ -197,24 +321,56 @@
 
             <!-- IVA Report -->
             <div>
-                <button onclick="toggleReport('iva')" class="w-full text-left p-3 rounded-lg border-2 border-yellow-200 hover:border-yellow-400 transition-colors" style="background: rgba(245, 158, 11, 0.1);">
+                <button onclick="toggleReport('iva')" class="w-full text-left p-2 rounded-lg border-2 border-yellow-200 hover:border-yellow-400 transition-colors" style="background: rgba(245, 158, 11, 0.1);">
                     <div class="flex justify-between items-center">
                         <div class="flex items-center">
                             <i class="fas fa-receipt mr-3" style="color: #f59e0b;"></i>
                             <div>
-                                <p style="color: var(--text-primary); font-weight: 600;">IVA Desglosado</p>
+                                <p style="color: var(--text-primary); font-weight: 600;">IVA POR PAGAR</p>
                                 <p style="color: var(--text-muted); font-size: 0.875rem;">{{ $cantidadIVA }} con IVA</p>
                             </div>
                         </div>
                         <div class="text-right">
                             <p style="color: #f59e0b; font-weight: 700; font-size: 1.125rem;">
-                                ${{ number_format($sumaIVA, 0) }}
+                                ${{ number_format($ivaPorPagar, 2) }}
                             </p>
                             <i class="fas fa-chevron-down" id="iva-icon" style="color: #f59e0b;"></i>
                         </div>
                     </div>
                 </button>
                 <div id="iva-detail" class="hidden mt-3 space-y-2">
+                    <!-- IVA Breakdown -->
+                    <div class="mb-3 p-3 rounded" style="background: rgba(245, 158, 11, 0.1); border: 2px solid rgba(245, 158, 11, 0.3);">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center pb-2" style="border-bottom: 1px solid rgba(245, 158, 11, 0.2);">
+                                <span style="color: #22c55e; font-weight: 600; font-size: 0.875rem;">
+                                    <i class="fas fa-arrow-down mr-2"></i>IVA COBRADO
+                                </span>
+                                <span style="color: #22c55e; font-weight: 700; font-size: 1rem;">
+                                    ${{ number_format($ivaCobrado, 2) }}
+                                </span>
+                            </div>
+                            <div class="flex justify-between items-center pb-2" style="border-bottom: 1px solid rgba(245, 158, 11, 0.2);">
+                                <span style="color: #ef4444; font-weight: 600; font-size: 0.875rem;">
+                                    <i class="fas fa-arrow-up mr-2"></i>IVA PAGADO
+                                </span>
+                                <span style="color: #ef4444; font-weight: 700; font-size: 1rem;">
+                                    ${{ number_format($ivaPagado, 2) }}
+                                </span>
+                            </div>
+                            <div class="flex justify-between items-center pt-1">
+                                <span style="color: var(--text-primary); font-weight: 700; font-size: 0.875rem;">
+                                    <i class="fas fa-equals mr-2"></i>IVA POR PAGAR
+                                </span>
+                                <span style="color: #f59e0b; font-weight: 700; font-size: 1.125rem;">
+                                    ${{ number_format($ivaPorPagar, 2) }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent IVA Movements -->
+                    <p style="color: var(--text-muted); font-size: 0.75rem; font-weight: 600; margin-bottom: 0.5rem; text-transform: uppercase;">Movimientos Recientes con IVA:</p>
                     @foreach($movimientosIVA->take(10) as $mov)
                         <div class="p-2 rounded" style="background: rgba(245, 158, 11, 0.05); border-left: 3px solid #f59e0b;">
                             <div class="flex justify-between items-start">
@@ -245,7 +401,7 @@
         <!-- Alertas de Adeudos (Compactas) -->
         @if(\App\Models\Adeudo::whereIn('estado', ['vencido', 'pendiente'])->exists())
         <div class="gray-card">
-            <h3 class="text-lg font-semibold mb-3" style="color: #ef4444;">
+            <h3 class="text-base font-semibold mb-2" style="color: #ef4444;">
                 <i class="fas fa-exclamation-triangle mr-2"></i>
                 Alertas de Adeudos
             </h3>
@@ -262,7 +418,7 @@
             @endphp
             
             <!-- Resumen compacto -->
-            <div class="grid grid-cols-3 gap-2 mb-3">
+            <div class="grid grid-cols-3 gap-1 mb-2">
                 <div class="p-2 rounded" style="background: rgba(239, 68, 68, 0.1); border-left: 3px solid #ef4444;">
                     <p style="color: #ef4444; font-size: 0.688rem; font-weight: 600;">VENCIDOS</p>
                     <p style="color: #ef4444; font-size: 1rem; font-weight: 700;">{{ $adeudosVencidos->count() }}</p>
@@ -365,17 +521,17 @@
 
 
     <!-- Desglose de Transferencias por Cuenta -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-2 mb-2">
         <div class="gray-card">
-            <h3 class="text-lg font-semibold mb-4" style="color: var(--text-primary);">
+            <h3 class="text-base font-semibold mb-2" style="color: var(--text-primary);">
                 <i class="fas fa-exchange-alt mr-2" style="color: var(--accent);"></i>
                 Desglose de Transferencias por Cuenta
             </h3>
             
             @if($transferencias->count() > 0)
-                <div class="space-y-3">
+                <div class="space-y-2">
                     @foreach($transferencias as $trans)
-                        <div style="padding: 0.875rem; background: var(--bg-hover); border-radius: 8px; border-left: 4px solid var(--accent);">
+                        <div style="padding: 0.5rem; background: var(--bg-hover); border-radius: 8px; border-left: 4px solid var(--accent);">
                             <div class="flex justify-between items-center">
                                 <div>
                                     <p style="font-weight: 600; color: var(--text-primary);">
@@ -412,12 +568,12 @@
 
         <!-- Categorías Especiales -->
         <div class="gray-card">
-            <h3 class="text-lg font-semibold mb-4" style="color: var(--text-primary);">
+            <h3 class="text-base font-semibold mb-2" style="color: var(--text-primary);">
                 <i class="fas fa-tags mr-2" style="color: var(--accent);"></i>
                 Categorías Especiales
             </h3>
-            
-            <div class="space-y-3">
+
+            <div class="space-y-2">
                 <!-- WWW -->
                 <div style="padding: 0.75rem; background: var(--bg-hover); border-radius: 6px; display: flex; justify-content: space-between; align-items: center;">
                     <div class="flex items-center">
@@ -480,8 +636,8 @@
     </div>
 
     <!-- Estadísticas Adicionales -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-        <div class="gray-card" style="padding: 1rem; min-height: 70px;">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-2">
+        <div class="gray-card" style="padding: 0.5rem; min-height: 60px;">
             <div class="flex items-center justify-between">
                 <div style="flex: 1;">
                     <p style="color: var(--text-muted); font-size: 0.75rem;">Total Cuentas</p>
@@ -493,31 +649,31 @@
             </div>
         </div>
 
-        <div class="gray-card" style="padding: 1rem; min-height: 70px;">
+        <div class="gray-card" style="padding: 0.5rem; min-height: 60px;">
             <div class="flex items-center justify-between">
                 <div style="flex: 1;">
-                    <p style="color: var(--text-muted); font-size: 0.75rem;">Movimientos Hoy</p>
-                    <p style="color: var(--text-primary); font-size: 1.5rem; font-weight: 600;">
+                    <p style="color: var(--text-muted); font-size: 0.7rem;">Movimientos Hoy</p>
+                    <p style="color: var(--text-primary); font-size: 1.25rem; font-weight: 600;">
                         {{ \App\Models\Movimiento::whereDate('fecha', today())->count() ?? 0 }}
                     </p>
                 </div>
-                <i class="fas fa-calendar-day" style="color: var(--accent); font-size: 1.5rem; opacity: 0.3;"></i>
+                <i class="fas fa-calendar-day" style="color: var(--accent); font-size: 1.25rem; opacity: 0.3;"></i>
             </div>
         </div>
 
-        <div class="gray-card" style="padding: 1rem; min-height: 70px;">
+        <div class="gray-card" style="padding: 0.5rem; min-height: 60px;">
             <div class="flex items-center justify-between">
                 <div style="flex: 1;">
-                    <p style="color: var(--text-muted); font-size: 0.75rem;">Balance Neto</p>
-                    <p style="color: {{ ($totalIngresos - $totalEgresos) >= 0 ? '#22c55e' : '#ef4444' }}; font-size: 1.125rem; font-weight: 600; word-break: break-all;">
+                    <p style="color: var(--text-muted); font-size: 0.7rem;">Balance Neto</p>
+                    <p style="color: {{ ($totalIngresos - $totalEgresos) >= 0 ? '#22c55e' : '#ef4444' }}; font-size: 1rem; font-weight: 600; word-break: break-all;">
                         ${{ number_format($totalIngresos - $totalEgresos, 0) }}
                     </p>
                 </div>
-                <i class="fas fa-balance-scale" style="color: var(--accent); font-size: 1.5rem; opacity: 0.3;"></i>
+                <i class="fas fa-balance-scale" style="color: var(--accent); font-size: 1.25rem; opacity: 0.3;"></i>
             </div>
         </div>
 
-        <div class="gray-card" style="padding: 1rem; min-height: 70px;">
+        <div class="gray-card" style="padding: 0.5rem; min-height: 60px;">
             <div class="flex items-center justify-between">
                 <div style="flex: 1;">
                     <p style="color: var(--text-muted); font-size: 0.75rem;">Total Bancos</p>
@@ -532,7 +688,7 @@
 
     <!-- Recent Activity Section -->
     <div class="gray-card">
-        <h3 class="text-xl font-semibold mb-4" style="color: var(--text-primary);">
+        <h3 class="text-base font-semibold mb-2" style="color: var(--text-primary);">
             <i class="fas fa-clock mr-2" style="color: var(--accent);"></i>
             Actividad Reciente
         </h3>
@@ -587,32 +743,6 @@
                 <p>No hay movimientos recientes</p>
             </div>
         @endif
-    </div>
-
-    <!-- Quick Actions -->
-    <div class="gray-card mt-6">
-        <h3 class="text-xl font-semibold mb-4" style="color: var(--text-primary);">
-            <i class="fas fa-bolt mr-2" style="color: var(--accent);"></i>
-            Acciones Rápidas
-        </h3>
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <a href="{{ url('/cuentas/create') }}" class="btn-gray text-center" style="display: block; text-decoration: none;">
-                <i class="fas fa-plus mr-2"></i>
-                Nueva Cuenta
-            </a>
-            <a href="{{ url('/movimientos/create') }}" class="btn-gray-outline text-center" style="display: block; text-decoration: none;">
-                <i class="fas fa-plus mr-2"></i>
-                Nuevo Movimiento
-            </a>
-            <a href="{{ url('/conciliaciones/create') }}" class="btn-gray-outline text-center" style="display: block; text-decoration: none;">
-                <i class="fas fa-check mr-2"></i>
-                Nueva Conciliación
-            </a>
-            <a href="{{ url('/auxiliar-gray') }}" class="btn-gray-outline text-center" style="display: block; text-decoration: none;">
-                <i class="fas fa-file-export mr-2"></i>
-                Generar Auxiliar
-            </a>
-        </div>
     </div>
 @endsection
 
@@ -673,7 +803,7 @@ document.addEventListener('click', function(event) {
 }
 
 .badge-gray {
-    padding: 0.25rem 0.5rem;
+    padding: 0 0.5rem;
     background-color: var(--bg-tertiary);
     color: var(--text-primary);
     border-radius: 0.375rem;
@@ -704,6 +834,11 @@ document.addEventListener('click', function(event) {
 
 .gray-table td {
     font-size: 0.875rem;
+}
+
+.module-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
 }
 </style>
 @endpush

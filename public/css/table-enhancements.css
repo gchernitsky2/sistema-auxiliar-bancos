@@ -1,0 +1,587 @@
+/* ============================================
+   TABLE ENHANCEMENTS CSS
+   Sistema global de mejoras para tablas
+   ============================================ */
+
+/* ============================================
+   1. PESTAÑAS STICKY (SIEMPRE VISIBLES)
+   ============================================ */
+
+/* Contenedor de pestañas sticky */
+.tabs-sticky-container {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg-primary, #ffffff);
+    border-bottom: 2px solid var(--border-primary, #e5e7eb);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 1rem;
+}
+
+/* Headers de tabla sticky */
+thead.sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+}
+
+/* Para tablas dentro de contenedores con scroll */
+.table-container {
+    position: relative;
+    overflow-x: auto;
+    max-height: 75vh;
+}
+
+.table-container thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* ============================================
+   2. AJUSTES DE COLUMNAS (ESTILO LIQUIDACIONES)
+   ============================================ */
+
+/* Tabla base con ajustes compactos */
+.table-enhanced {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    table-layout: fixed;
+}
+
+.table-enhanced th {
+    padding: 0.5rem;
+    text-align: left;
+    font-weight: 600;
+    color: #1e293b;
+    border-bottom: 2px solid #cbd5e1;
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.table-enhanced td {
+    padding: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.813rem;
+}
+
+.table-enhanced tbody tr:hover {
+    background-color: #f8fafc;
+    transform: scale(1.001);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Opciones de ajuste de texto */
+.text-wrap {
+    white-space: normal !important;
+    word-wrap: break-word;
+}
+
+.text-shrink {
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.7rem !important;
+}
+
+.text-normal {
+    white-space: nowrap !important;
+}
+
+/* ============================================
+   3. SELECTOR DE GAMAS DE COLORES
+   ============================================ */
+
+/* Contenedor del selector de colores */
+.color-scheme-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    min-width: 200px;
+}
+
+.color-scheme-selector label {
+    font-size: 0.75rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.color-scheme-selector select {
+    flex: 1;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+/* Esquemas de color para filas alternas */
+.color-scheme-blue tbody tr:nth-child(even):not(.fila-totales) {
+    background-color: #eff6ff;
+}
+.color-scheme-blue tbody tr:nth-child(odd):not(.fila-totales) {
+    background-color: #dbeafe;
+}
+.color-scheme-blue thead th {
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe) !important;
+}
+
+.color-scheme-green tbody tr:nth-child(even):not(.fila-totales) {
+    background-color: #f0fdf4;
+}
+.color-scheme-green tbody tr:nth-child(odd):not(.fila-totales) {
+    background-color: #dcfce7;
+}
+.color-scheme-green thead th {
+    background: linear-gradient(135deg, #dcfce7, #bbf7d0) !important;
+}
+
+.color-scheme-purple tbody tr:nth-child(even):not(.fila-totales) {
+    background-color: #faf5ff;
+}
+.color-scheme-purple tbody tr:nth-child(odd):not(.fila-totales) {
+    background-color: #f3e8ff;
+}
+.color-scheme-purple thead th {
+    background: linear-gradient(135deg, #f3e8ff, #e9d5ff) !important;
+}
+
+.color-scheme-orange tbody tr:nth-child(even):not(.fila-totales) {
+    background-color: #fff7ed;
+}
+.color-scheme-orange tbody tr:nth-child(odd):not(.fila-totales) {
+    background-color: #ffedd5;
+}
+.color-scheme-orange thead th {
+    background: linear-gradient(135deg, #ffedd5, #fed7aa) !important;
+}
+
+.color-scheme-red tbody tr:nth-child(even):not(.fila-totales) {
+    background-color: #fef2f2;
+}
+.color-scheme-red tbody tr:nth-child(odd):not(.fila-totales) {
+    background-color: #fee2e2;
+}
+.color-scheme-red thead th {
+    background: linear-gradient(135deg, #fee2e2, #fecaca) !important;
+}
+
+.color-scheme-gray tbody tr:nth-child(even):not(.fila-totales) {
+    background-color: #f8fafc;
+}
+.color-scheme-gray tbody tr:nth-child(odd):not(.fila-totales) {
+    background-color: #f1f5f9;
+}
+.color-scheme-gray thead th {
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0) !important;
+}
+
+/* Botones con colores dinámicos */
+.btn-primary-dynamic {
+    background: var(--primary-color, #3b82f6);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary-dynamic:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* ============================================
+   4. BOTÓN BORRAR DUPLICADOS
+   ============================================ */
+
+.btn-delete-duplicates {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    border: none;
+    padding: 0.65rem 1.25rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+}
+
+.btn-delete-duplicates:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(239, 68, 68, 0.4);
+}
+
+.btn-delete-duplicates:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   5. FORMATO CONTABILIDAD
+   ============================================ */
+
+.monto-contable {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.monto-positivo {
+    color: #10b981;
+}
+
+.monto-negativo {
+    color: #ef4444;
+}
+
+.monto-neutro {
+    color: #3b82f6;
+}
+
+/* Recuadros de estadísticas con formato contable */
+.stat-card-enhanced {
+    background: white;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border-left: 3px solid;
+}
+
+.stat-value-enhanced {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+    font-family: 'Courier New', monospace;
+}
+
+.stat-label-enhanced {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin: 0;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+/* ============================================
+   6. SELECTOR DE MESES CON CHECKBOXES
+   ============================================ */
+
+.month-selector-container {
+    position: relative;
+}
+
+.month-selector-button {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    border: 1px solid var(--border-primary, #e5e7eb);
+    border-radius: 6px;
+    background: var(--bg-primary, white);
+    color: var(--text-primary, #111827);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+.month-selector-button:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.month-selector-dropdown {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    max-height: 300px;
+    overflow-y: auto;
+    background: var(--bg-primary, white);
+    border: 1px solid var(--border-primary, #e5e7eb);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    display: none;
+}
+
+.month-selector-dropdown.active {
+    display: block;
+}
+
+.month-selector-option {
+    padding: 0.65rem 0.75rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border-primary, #e5e7eb);
+    transition: background 0.15s;
+}
+
+.month-selector-option:last-child {
+    border-bottom: none;
+}
+
+.month-selector-option:hover {
+    background: rgba(59, 130, 246, 0.08);
+}
+
+.month-selector-option input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.month-selector-option.select-all {
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    font-weight: 600;
+    border-bottom: 2px solid var(--border-secondary, #d1d5db);
+}
+
+/* ============================================
+   7. RESPONSIVE Y MOBILE
+   ============================================ */
+
+@media (max-width: 768px) {
+    .table-enhanced {
+        font-size: 0.75rem;
+    }
+
+    .table-enhanced th,
+    .table-enhanced td {
+        padding: 0.4rem;
+    }
+
+    .color-scheme-selector {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .stat-card-enhanced {
+        padding: 0.5rem 0.75rem;
+    }
+
+    .stat-value-enhanced {
+        font-size: 1rem;
+    }
+}
+
+/* ============================================
+   8. CONTROLES DE TABLA
+   ============================================ */
+
+.table-controls {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.control-btn {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+    border: 1px solid #cbd5e1;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.control-btn:hover {
+    background: #f8fafc;
+    border-color: #3b82f6;
+}
+
+.control-btn.active {
+    background: #3b82f6;
+    color: white;
+    border-color: #3b82f6;
+}
+
+/* ============================================
+   9. SISTEMA DE RESIZE DE COLUMNAS
+   ============================================ */
+
+.table-enhanced th {
+    position: relative;
+    user-select: none;
+}
+
+.resize-handle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 5px;
+    height: 100%;
+    cursor: col-resize;
+    background: transparent;
+    z-index: 1;
+}
+
+.resize-handle:hover {
+    background: rgba(59, 130, 246, 0.3);
+}
+
+.resizing {
+    background: rgba(59, 130, 246, 0.1) !important;
+}
+
+/* ============================================
+   10. BADGES Y ESTADOS
+   ============================================ */
+
+.badge-enhanced {
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.badge-ingreso {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge-egreso {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.badge-pendiente {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge-pagado {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+/* ============================================
+   11. FILAS TOTALES
+   ============================================ */
+
+.fila-totales {
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0) !important;
+    font-weight: 700 !important;
+    border-top: 2px solid #cbd5e1;
+    border-bottom: 2px solid #cbd5e1;
+}
+
+.fila-totales td {
+    padding: 0.75rem 0.5rem !important;
+    font-size: 0.875rem !important;
+}
+
+/* ============================================
+   12. ANIMACIONES
+   ============================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-enhanced {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* ============================================
+   13. UTILIDADES
+   ============================================ */
+
+.text-right {
+    text-align: right !important;
+}
+
+.text-center {
+    text-align: center !important;
+}
+
+.text-left {
+    text-align: left !important;
+}
+
+.font-bold {
+    font-weight: 700 !important;
+}
+
+.font-semibold {
+    font-weight: 600 !important;
+}
+
+/* ============================================
+   14. TOOLTIPS
+   ============================================ */
+
+[data-tooltip] {
+    position: relative;
+    cursor: help;
+}
+
+[data-tooltip]:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.5rem 0.75rem;
+    background: #1e293b;
+    color: white;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   15. LOADING STATES
+   ============================================ */
+
+.loading-skeleton {
+    background: linear-gradient(
+        90deg,
+        #f0f0f0 25%,
+        #e0e0e0 50%,
+        #f0f0f0 75%
+    );
+    background-size: 200% 100%;
+    animation: loading 1.5s ease-in-out infinite;
+    border-radius: 4px;
+    height: 1rem;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}

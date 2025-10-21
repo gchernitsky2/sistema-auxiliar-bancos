@@ -24,7 +24,9 @@ class Adeudo extends Model
         'notas',
         'recurrente',
         'frecuencia',
-        'dias_alerta'
+        'dias_alerta',
+        'propiedad_id',
+        'inquilino_id'
     ];
 
     protected $casts = [
@@ -115,5 +117,16 @@ class Adeudo extends Model
             'gas' => 'fa-fire',
             default => 'fa-file-invoice-dollar'
         };
+    }
+
+    // Relaciones
+    public function propiedad()
+    {
+        return $this->belongsTo(Propiedad::class);
+    }
+
+    public function inquilino()
+    {
+        return $this->belongsTo(Inquilino::class);
     }
 }

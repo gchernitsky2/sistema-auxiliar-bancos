@@ -8,11 +8,11 @@
     <!-- Header -->
     <div class="mb-6">
         <h2 class="text-2xl font-semibold" style="color: var(--text-primary);">
-            <i class="fas fa-exchange-alt mr-2" style="color: var(--accent);"></i>
-            Movimientos Bancarios
+            <i class="fas fa-chart-line mr-2" style="color: var(--accent);"></i>
+            Reporte de Movimientos
         </h2>
         <p style="color: var(--text-muted); margin-top: 0.25rem;">
-            Genera reportes detallados de movimientos bancarios por período
+            Analiza y exporta movimientos bancarios por cuenta y período
         </p>
     </div>
 
@@ -210,18 +210,10 @@
             <table class="gray-table" id="tablaReportes">
                 <thead>
                     <tr>
-                        <th class="sortable" onclick="sortTableReportes(0)" style="cursor: pointer;">
-                            Fecha Generación <i class="fas fa-sort" style="opacity: 0.5; font-size: 0.75rem;"></i>
-                        </th>
-                        <th class="sortable" onclick="sortTableReportes(1)" style="cursor: pointer;">
-                            Cuenta <i class="fas fa-sort" style="opacity: 0.5; font-size: 0.75rem;"></i>
-                        </th>
-                        <th class="sortable" onclick="sortTableReportes(2)" style="cursor: pointer;">
-                            Período <i class="fas fa-sort" style="opacity: 0.5; font-size: 0.75rem;"></i>
-                        </th>
-                        <th class="sortable" onclick="sortTableReportes(3)" style="cursor: pointer;">
-                            Formato <i class="fas fa-sort" style="opacity: 0.5; font-size: 0.75rem;"></i>
-                        </th>
+                        <th>Fecha Generación</th>
+                        <th>Cuenta</th>
+                        <th>Período</th>
+                        <th>Formato</th>
                         <th>Acciones</th>
                     </tr>
                 </thead>
@@ -306,76 +298,3 @@
     </div>
 @endsection
 
-@push('scripts')
-<script>
-    // Función para ordenar la tabla de reportes
-    let sortDirectionReportes = {};
-    
-    function sortTableReportes(columnIndex) {
-        const table = document.getElementById('tablaReportes');
-        const tbody = table.querySelector('tbody');
-        const rows = Array.from(tbody.querySelectorAll('tr'));
-        const header = table.querySelectorAll('th')[columnIndex];
-        
-        // Cambiar dirección de ordenamiento
-        if (!sortDirectionReportes[columnIndex]) {
-            sortDirectionReportes[columnIndex] = 'asc';
-        } else {
-            sortDirectionReportes[columnIndex] = sortDirectionReportes[columnIndex] === 'asc' ? 'desc' : 'asc';
-        }
-        
-        // Actualizar iconos
-        table.querySelectorAll('th i').forEach(icon => {
-            icon.className = 'fas fa-sort';
-            icon.style.opacity = '0.5';
-        });
-        
-        const icon = header.querySelector('i');
-        if (sortDirectionReportes[columnIndex] === 'asc') {
-            icon.className = 'fas fa-sort-up';
-            icon.style.opacity = '1';
-        } else {
-            icon.className = 'fas fa-sort-down';
-            icon.style.opacity = '1';
-        }
-        
-        // Ordenar filas
-        rows.sort((a, b) => {
-            let aValue = a.cells[columnIndex].textContent.trim();
-            let bValue = b.cells[columnIndex].textContent.trim();
-            
-            // Manejar fechas
-            if (columnIndex === 0) {
-                // Convertir fecha yyyy-mm-dd o dd-mm-yyyy a objeto Date
-                if (aValue.includes('-')) {
-                    if (aValue.split('-')[0].length === 4) {
-                        // Formato yyyy-mm-dd
-                        aValue = new Date(aValue);
-                        bValue = new Date(bValue);
-                    } else {
-                        // Formato dd-mm-yyyy
-                        const [aDay, aMonth, aYear] = aValue.split('-');
-                        const [bDay, bMonth, bYear] = bValue.split('-');
-                        aValue = new Date(aYear, aMonth - 1, aDay);
-                        bValue = new Date(bYear, bMonth - 1, bDay);
-                    }
-                }
-            }
-            
-            if (sortDirectionReportes[columnIndex] === 'asc') {
-                if (aValue < bValue) return -1;
-                if (aValue > bValue) return 1;
-                return 0;
-            } else {
-                if (aValue < bValue) return 1;
-                if (aValue > bValue) return -1;
-                return 0;
-            }
-        });
-        
-        // Actualizar la tabla
-        tbody.innerHTML = '';
-        rows.forEach(row => tbody.appendChild(row));
-    }
-</script>
-@endpush

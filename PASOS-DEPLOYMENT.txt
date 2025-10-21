@@ -1,0 +1,72 @@
+═══════════════════════════════════════════════════════════
+🚀 CÓMO SUBIR TU SISTEMA A INTERNET (2 MINUTOS)
+═══════════════════════════════════════════════════════════
+
+MÉTODO 1: RAILWAY (MÁS FÁCIL - RECOMENDADO)
+───────────────────────────────────────────────────────────
+
+1. Abre esta URL en tu navegador:
+   https://railway.app/new
+
+2. Haz login con GitHub (botón azul)
+
+3. Click en "Deploy from GitHub repo"
+
+4. Busca y selecciona: "sistema-auxiliar-bancos"
+
+5. Railway detectará Laravel automáticamente y comenzará a desplegar
+
+6. Click en "+ New" → "Database" → "Add MySQL"
+
+7. Espera 2-3 minutos
+
+8. Railway te dará una URL pública como:
+   https://sistema-auxiliar-bancos-production.up.railway.app
+
+¡LISTO! Tu sistema estará en internet.
+
+═══════════════════════════════════════════════════════════
+
+MÉTODO 2: DESDE TERMINAL (ALTERNATIVO)
+───────────────────────────────────────────────────────────
+
+Abre una NUEVA terminal y ejecuta:
+
+cd /Users/gabrielchernitsky/App/sistema-auxiliar-bancos
+railway login
+
+Se abrirá tu navegador → Login con GitHub
+
+Luego ejecuta:
+
+./deploy.sh
+
+El script hará todo automáticamente.
+
+═══════════════════════════════════════════════════════════
+
+MÉTODO 3: RENDER (ALTERNATIVA GRATIS)
+───────────────────────────────────────────────────────────
+
+1. Ve a: https://render.com
+
+2. Signup/Login con GitHub
+
+3. Click "New +" → "Web Service"
+
+4. Conecta el repo: gchernitsky2/sistema-auxiliar-bancos
+
+5. Render auto-detecta Laravel
+
+6. Click "Create Web Service"
+
+¡Listo en 3 minutos!
+
+═══════════════════════════════════════════════════════════
+
+RECOMENDACIÓN: Usa MÉTODO 1 (Railway)
+Es el más simple y confiable.
+
+Tu repositorio ya está listo en:
+https://github.com/gchernitsky2/sistema-auxiliar-bancos
+

@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Movimiento;
 use App\Models\CuentaBancaria;
 use App\Models\TipoMovimiento;
+use App\Models\Adeudo;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -15,13 +16,24 @@ class ReportesController extends Controller
     {
         $cuentas = CuentaBancaria::with('banco')->get();
         $tiposMovimiento = TipoMovimiento::all();
-        
+
         // Inicializar datos de reporte
         $reportData = [];
         $chartData = [];
-        
-        if ($request->filled('tipo_reporte')) {
-            switch ($request->tipo_reporte) {
+
+        // Si no se especifica tipo de reporte, usar flujo_fechas por defecto
+        $tipoReporte = $request->filled('tipo_reporte') ? $request->tipo_reporte : 'flujo_fechas';
+
+        // Si no hay fechas especificadas, usar desde el inicio del año hasta hoy
+        if (!$request->filled('fecha_desde')) {
+            $request->merge(['fecha_desde' => Carbon::now()->startOfYear()->format('Y-m-d')]);
+        }
+        if (!$request->filled('fecha_hasta')) {
+            $request->merge(['fecha_hasta' => Carbon::now()->format('Y-m-d')]);
+        }
+
+        if ($request->filled('tipo_reporte') || $tipoReporte) {
+            switch ($tipoReporte) {
                 case 'flujo_fechas':
                     $reportData = $this->reporteFlujoFechas($request);
                     break;
@@ -56,6 +68,12 @@ class ReportesController extends Controller
                     break;
                 case 'iva_desglosado':
                     $reportData = $this->reporteIVADesglosado($request);
+                    break;
+                case 'adeudo_agua':
+                    $reportData = $this->reporteAdeudoAgua($request);
+                    break;
+                case 'adeudo_predial':
+                    $reportData = $this->reporteAdeudoPredial($request);
                     break;
             }
         }
@@ -203,11 +221,28 @@ class ReportesController extends Controller
     {
         $query = Movimiento::where('es_prestamo_socio', true)
             ->with(['cuentaBancaria', 'tipoMovimiento']);
-            
+
         $this->applyDateFilters($query, $request);
         $this->applyAccountFilter($query, $request);
-        
-        return $query->orderBy('fecha_movimiento', 'desc')->get();
+
+        $prestamos = $query->orderBy('fecha_movimiento', 'desc')->get();
+
+        // Calcular totales - filtrar solo egresos (dinero entregado a socios)
+        $prestamosEgresos = $prestamos->filter(function($movimiento) {
+            return optional($movimiento->tipoMovimiento)->tipo === 'egreso';
+        });
+
+        $prestamosIngresos = $prestamos->filter(function($movimiento) {
+            return optional($movimiento->tipoMovimiento)->tipo === 'ingreso';
+        });
+
+        $prestamos->totalEntregado = $prestamosEgresos->sum('monto');
+        $prestamos->totalRecuperado = $prestamosIngresos->sum('monto');
+        $prestamos->saldoPendiente = $prestamos->totalEntregado - $prestamos->totalRecuperado;
+        $prestamos->cantidadEgresos = $prestamosEgresos->count();
+        $prestamos->cantidadIngresos = $prestamosIngresos->count();
+
+        return $prestamos;
     }
     
     private function reporteIVADesglosado(Request $request)
@@ -230,7 +265,59 @@ class ReportesController extends Controller
         
         return $query->orderBy('fecha_movimiento', 'desc')->get();
     }
-    
+
+    private function reporteAdeudoAgua(Request $request)
+    {
+        $query = Adeudo::where('tipo', 'agua')
+            ->with(['propiedad', 'inquilino']);
+
+        // Aplicar filtros de fecha si están presentes
+        if ($request->filled('fecha_desde')) {
+            $query->where('fecha_vencimiento', '>=', $request->fecha_desde);
+        }
+
+        if ($request->filled('fecha_hasta')) {
+            $query->where('fecha_vencimiento', '<=', $request->fecha_hasta);
+        }
+
+        $adeudos = $query->orderBy('fecha_vencimiento', 'asc')->get();
+
+        // Calcular totales
+        $adeudos->totalGeneral = $adeudos->sum('monto');
+        $adeudos->totalPendiente = $adeudos->where('estado', '!=', 'pagado')->sum('monto');
+        $adeudos->totalPagado = $adeudos->where('estado', 'pagado')->sum('monto');
+        $adeudos->cantidadPendiente = $adeudos->where('estado', '!=', 'pagado')->count();
+        $adeudos->cantidadPagado = $adeudos->where('estado', 'pagado')->count();
+
+        return $adeudos;
+    }
+
+    private function reporteAdeudoPredial(Request $request)
+    {
+        $query = Adeudo::where('tipo', 'predial')
+            ->with(['propiedad', 'inquilino']);
+
+        // Aplicar filtros de fecha si están presentes
+        if ($request->filled('fecha_desde')) {
+            $query->where('fecha_vencimiento', '>=', $request->fecha_desde);
+        }
+
+        if ($request->filled('fecha_hasta')) {
+            $query->where('fecha_vencimiento', '<=', $request->fecha_hasta);
+        }
+
+        $adeudos = $query->orderBy('fecha_vencimiento', 'asc')->get();
+
+        // Calcular totales
+        $adeudos->totalGeneral = $adeudos->sum('monto');
+        $adeudos->totalPendiente = $adeudos->where('estado', '!=', 'pagado')->sum('monto');
+        $adeudos->totalPagado = $adeudos->where('estado', 'pagado')->sum('monto');
+        $adeudos->cantidadPendiente = $adeudos->where('estado', '!=', 'pagado')->count();
+        $adeudos->cantidadPagado = $adeudos->where('estado', 'pagado')->count();
+
+        return $adeudos;
+    }
+
     private function applyDateFilters($query, Request $request)
     {
         if ($request->filled('fecha_desde')) {

@@ -1018,12 +1018,15 @@
                 input.addEventListener('focus', function() {
                     this.parentElement.classList.add('ring-2', 'ring-blue-400/50');
                 });
-                
+
                 input.addEventListener('blur', function() {
                     this.parentElement.classList.remove('ring-2', 'ring-blue-400/50');
                 });
             });
         });
     </script>
+
+    <!-- Sistema Global de Formato Contable -->
+    <script src="{{ asset('js/accounting-format.js') }}"></script>
 </body>
 </html>

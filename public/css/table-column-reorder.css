@@ -1,0 +1,166 @@
+/**
+ * Estilos para el Sistema de Reordenamiento de Columnas
+ * Drag & Drop visual feedback
+ */
+
+/* Columnas arrastrables */
+.draggable-column {
+    cursor: move;
+    cursor: grab;
+    transition: all 0.2s ease;
+}
+
+.draggable-column:active {
+    cursor: grabbing;
+}
+
+/* Handle de arrastre */
+.drag-handle {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 0.5rem;
+    opacity: 0.4;
+    transition: opacity 0.2s;
+    color: #64748b;
+    font-size: 0.75rem;
+    cursor: grab;
+}
+
+.draggable-column:hover .drag-handle {
+    opacity: 0.8;
+}
+
+.draggable-column:active .drag-handle {
+    cursor: grabbing;
+}
+
+/* Estado durante el arrastre */
+.dragging {
+    opacity: 0.4 !important;
+    background: rgba(59, 130, 246, 0.1) !important;
+    border: 2px dashed #3b82f6 !important;
+}
+
+/* Columna sobre la que se está pasando */
+.drag-over {
+    background: rgba(59, 130, 246, 0.15) !important;
+    border-left: 3px solid #3b82f6 !important;
+    border-right: 3px solid #3b82f6 !important;
+    transform: scale(1.02);
+}
+
+/* Indicador de drop */
+.column-drop-indicator {
+    position: fixed;
+    width: 4px;
+    background: #3b82f6;
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.6);
+    z-index: 9999;
+    pointer-events: none;
+    animation: pulse-indicator 0.8s ease-in-out infinite;
+}
+
+@keyframes pulse-indicator {
+    0%, 100% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scaleX(1.5);
+    }
+}
+
+/* Feedback visual mejorado */
+th.draggable-column::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: transparent;
+    transition: background 0.2s;
+    pointer-events: none;
+}
+
+th.draggable-column:hover::before {
+    background: rgba(59, 130, 246, 0.05);
+}
+
+/* Sección de controles de reordenamiento */
+.reorder-section {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 1rem;
+    margin-top: 0.5rem;
+}
+
+/* Animaciones suaves */
+th {
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+/* Estilos para modo oscuro (opcional) */
+@media (prefers-color-scheme: dark) {
+    .drag-handle {
+        color: #94a3b8;
+    }
+
+    .dragging {
+        background: rgba(96, 165, 250, 0.2) !important;
+        border-color: #60a5fa !important;
+    }
+
+    .drag-over {
+        background: rgba(96, 165, 250, 0.25) !important;
+        border-color: #60a5fa !important;
+    }
+
+    .column-drop-indicator {
+        background: #60a5fa;
+        box-shadow: 0 0 8px rgba(96, 165, 250, 0.8);
+    }
+}
+
+/* Responsive: Deshabilitar drag en móviles */
+@media (max-width: 768px) {
+    .drag-handle {
+        display: none;
+    }
+
+    .draggable-column {
+        cursor: default;
+    }
+
+    .reorder-section {
+        display: none;
+    }
+}
+
+/* Mejoras de accesibilidad */
+.draggable-column:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+/* Tooltip de ayuda */
+.drag-handle::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.25rem 0.5rem;
+    background: #1e293b;
+    color: white;
+    font-size: 0.7rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+.drag-handle:hover::after {
+    opacity: 1;
+}

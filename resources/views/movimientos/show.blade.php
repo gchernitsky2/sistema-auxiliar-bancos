@@ -1,28 +1,24 @@
-@extends('layouts.app-modern')
-
-@section('header')
-    Detalle del Movimiento #{{ $movimiento->id }}
-@endsection
+@extends('layouts.app-gray')
 
 @section('content')
-<div class="max-w-5xl mx-auto space-y-6">
+<div class="max-w-7xl mx-auto space-y-6" style="padding: 2rem;">
     <!-- Botones de Acción -->
     <div class="flex justify-between items-center">
-        <a href="{{ route('movimientos.index') }}" class="btn-secondary flex items-center">
+        <a href="{{ url()->previous() }}" class="px-6 py-3 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition flex items-center font-semibold">
             <i class="fas fa-arrow-left mr-2"></i>
-            Volver a Movimientos
+            Volver
         </a>
         <div class="flex space-x-3">
             @if($movimiento->estado != 'conciliado')
-            <a href="{{ route('movimientos.edit', $movimiento) }}" class="btn-primary flex items-center">
+            <button onclick="toggleEditMode()" id="btnToggleEdit" class="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition flex items-center font-semibold">
                 <i class="fas fa-edit mr-2"></i>
-                Editar Movimiento
-            </a>
+                <span id="editModeText">Editar Movimiento</span>
+            </button>
             <form action="{{ route('movimientos.destroy', $movimiento) }}" method="POST" class="inline">
                 @csrf
                 @method('DELETE')
-                <button type="submit" 
-                        class="px-6 py-3 bg-red-500 text-gray-900 rounded-lg hover:bg-red-600 transition flex items-center"
+                <button type="submit"
+                        class="px-6 py-3 bg-red-500 text-white rounded-lg hover:bg-red-600 transition flex items-center font-semibold"
                         onclick="return confirm('¿Está seguro de eliminar este movimiento?')">
                     <i class="fas fa-trash mr-2"></i>
                     Eliminar
@@ -36,22 +32,22 @@
     <div class="bg-surface card-shadow rounded-xl overflow-hidden">
         <div class="gradient-header p-6">
             <div class="flex justify-between items-start">
-                <div>
-                    <h3 class="text-2xl font-bold text-gray-900 flex items-center">
+                <div style="flex: 1;">
+                    <h3 class="text-4xl font-bold text-gray-900 flex items-center">
                         @if($movimiento->tipo == 'cargo')
-                            <div class="w-12 h-12 bg-red-500/20 rounded-xl flex items-center justify-center mr-3">
-                                <i class="fas fa-arrow-up text-red-300 text-xl"></i>
+                            <div class="w-16 h-16 bg-red-500/20 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fas fa-arrow-up text-red-500 text-2xl"></i>
                             </div>
                         @else
-                            <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center mr-3">
-                                <i class="fas fa-arrow-down text-green-300 text-xl"></i>
+                            <div class="w-16 h-16 bg-green-500/20 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fas fa-arrow-down text-green-500 text-2xl"></i>
                             </div>
                         @endif
-                        {{ $movimiento->concepto }}
+                        <span class="editable-field" data-field="concepto" style="cursor: pointer;">{{ $movimiento->concepto }}</span>
                     </h3>
-                    <p class="text-gray-800 mt-2">
+                    <p class="text-gray-800 mt-3 text-xl">
                         <i class="fas fa-calendar mr-2"></i>
-                        {{ $movimiento->fecha_movimiento->format('d \d\e F \d\e Y') }}
+                        <span class="editable-field" data-field="fecha_movimiento" style="cursor: pointer;">{{ $movimiento->fecha_movimiento->format('d/m/Y') }}</span>
                     </p>
                 </div>
                 <div class="text-right">
@@ -121,28 +117,28 @@
                         <div class="flex items-start">
                             <i class="fas fa-hashtag text-gray-400 mt-1 mr-3 w-5"></i>
                             <div class="flex-1">
-                                <p class="text-sm text-gray-600">Número de Documento</p>
-                                <p class="font-semibold">{{ $movimiento->numero_documento }}</p>
+                                <p class="text-base text-gray-600 mb-1">Número de Documento</p>
+                                <p class="font-semibold text-lg editable-field" data-field="numero_documento" style="cursor: pointer;">{{ $movimiento->numero_documento }}</p>
                             </div>
                         </div>
                         @endif
-                        
+
                         @if($movimiento->referencia)
                         <div class="flex items-start">
                             <i class="fas fa-link text-gray-400 mt-1 mr-3 w-5"></i>
                             <div class="flex-1">
-                                <p class="text-sm text-gray-600">Referencia</p>
-                                <p class="font-mono font-semibold">{{ $movimiento->referencia }}</p>
+                                <p class="text-base text-gray-600 mb-1">Referencia</p>
+                                <p class="font-mono font-semibold text-lg editable-field" data-field="referencia" style="cursor: pointer;">{{ $movimiento->referencia }}</p>
                             </div>
                         </div>
                         @endif
-                        
+
                         @if($movimiento->beneficiario)
                         <div class="flex items-start">
                             <i class="fas fa-user text-gray-400 mt-1 mr-3 w-5"></i>
                             <div class="flex-1">
-                                <p class="text-sm text-gray-600">{{ $movimiento->tipo == 'cargo' ? 'Beneficiario' : 'Emisor' }}</p>
-                                <p class="font-semibold">{{ $movimiento->beneficiario }}</p>
+                                <p class="text-base text-gray-600 mb-1">{{ $movimiento->tipo == 'cargo' ? 'Beneficiario' : 'Emisor' }}</p>
+                                <p class="font-semibold text-lg editable-field" data-field="beneficiario" style="cursor: pointer;">{{ $movimiento->beneficiario }}</p>
                             </div>
                         </div>
                         @endif
@@ -264,5 +260,137 @@
             </button>
         </div>
     </div>
+
+    <!-- Formulario de Edición (oculto) -->
+    <form id="editForm" action="{{ route('movimientos.update', $movimiento) }}" method="POST" style="display: none;">
+        @csrf
+        @method('PUT')
+        <input type="hidden" name="field" id="field_name">
+        <input type="hidden" name="value" id="field_value">
+    </form>
 </div>
+
+<style>
+    .editable-field {
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: all 0.2s;
+    }
+    .editable-field:hover {
+        background: rgba(59, 130, 246, 0.1);
+        outline: 2px solid rgba(59, 130, 246, 0.3);
+    }
+    .editable-field.editing {
+        background: white;
+        outline: 2px solid #3b82f6;
+    }
+</style>
+
+<script>
+let editMode = false;
+
+function toggleEditMode() {
+    editMode = !editMode;
+    const btn = document.getElementById('btnToggleEdit');
+    const text = document.getElementById('editModeText');
+
+    if (editMode) {
+        btn.classList.remove('bg-blue-500', 'hover:bg-blue-600');
+        btn.classList.add('bg-green-500', 'hover:bg-green-600');
+        text.textContent = 'Modo Edición Activo';
+        alert('Modo de edición activado. Haga clic en cualquier campo para editarlo.');
+    } else {
+        btn.classList.remove('bg-green-500', 'hover:bg-green-600');
+        btn.classList.add('bg-blue-500', 'hover:bg-blue-600');
+        text.textContent = 'Editar Movimiento';
+    }
+}
+
+// Hacer campos editables al hacer click
+document.addEventListener('DOMContentLoaded', function() {
+    const editableFields = document.querySelectorAll('.editable-field');
+
+    editableFields.forEach(field => {
+        field.addEventListener('click', function() {
+            if (!editMode) return;
+
+            const fieldName = this.dataset.field;
+            const currentValue = this.textContent.trim();
+
+            // Crear input temporal
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.value = currentValue;
+            input.style.cssText = `
+                width: 100%;
+                padding: 8px;
+                border: 2px solid #3b82f6;
+                border-radius: 6px;
+                font-size: inherit;
+                font-weight: inherit;
+                background: white;
+            `;
+
+            // Reemplazar contenido con input
+            const originalHTML = this.innerHTML;
+            this.innerHTML = '';
+            this.appendChild(input);
+            this.classList.add('editing');
+            input.focus();
+            input.select();
+
+            // Guardar al perder foco o presionar Enter
+            const saveChanges = () => {
+                const newValue = input.value.trim();
+
+                if (newValue && newValue !== currentValue) {
+                    // Guardar cambio
+                    fetch('{{ route("movimientos.updateField", $movimiento) }}', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                        },
+                        body: JSON.stringify({
+                            field: fieldName,
+                            value: newValue
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            field.textContent = newValue;
+                            field.classList.remove('editing');
+                            alert('Campo actualizado exitosamente');
+                        } else {
+                            alert('Error: ' + data.message);
+                            field.innerHTML = originalHTML;
+                            field.classList.remove('editing');
+                        }
+                    })
+                    .catch(error => {
+                        alert('Error al actualizar: ' + error.message);
+                        field.innerHTML = originalHTML;
+                        field.classList.remove('editing');
+                    });
+                } else {
+                    field.innerHTML = originalHTML;
+                    field.classList.remove('editing');
+                }
+            };
+
+            input.addEventListener('blur', saveChanges);
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    saveChanges();
+                } else if (e.key === 'Escape') {
+                    field.innerHTML = originalHTML;
+                    field.classList.remove('editing');
+                }
+            });
+        });
+    });
+});
+</script>
 @endsection

@@ -1,5 +1,26 @@
 @extends('layouts.app-gray')
 
+@push('styles')
+<style>
+    /* Ocultar sidebar en la página de bancos */
+    .app-sidebar {
+        display: none !important;
+    }
+
+    /* Expandir contenido principal para usar todo el ancho */
+    .app-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Ocultar botón de menú móvil */
+    .mobile-menu-toggle {
+        display: none !important;
+    }
+</style>
+@endpush
+
 @section('content')
     @php
         $header = 'Gestión de Bancos';

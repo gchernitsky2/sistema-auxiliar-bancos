@@ -1,0 +1,231 @@
+/**
+ * Estilos para el Sistema de Resize de Columnas
+ * Compartido entre todas las tablas del sistema
+ */
+
+/* Sistema de Resize de Columnas */
+th {
+    position: relative;
+    user-select: none;
+}
+
+.resize-handle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 5px;
+    height: 100%;
+    cursor: col-resize;
+    background: transparent;
+    z-index: 1;
+}
+
+.resize-handle:hover {
+    background: rgba(59, 130, 246, 0.3);
+}
+
+.resizing {
+    background: rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Opciones de ajuste de texto */
+.text-wrap {
+    white-space: normal !important;
+    word-wrap: break-word;
+}
+
+.text-shrink {
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.7rem !important;
+}
+
+/* Botones de control */
+.control-btn {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+    border: 1px solid #cbd5e1;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.control-btn:hover {
+    background: #f8fafc;
+    border-color: #3b82f6;
+}
+
+.control-btn.active {
+    background: #3b82f6;
+    color: white;
+    border-color: #3b82f6;
+}
+
+.control-btn i {
+    font-size: 0.75rem;
+}
+
+/* Card de controles */
+.card-controles-tabla {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 1.5rem;
+}
+
+/* Estilos de tabla mejorados */
+.table-container {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 70vh;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+thead {
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+th {
+    padding: 0.5rem;
+    text-align: left;
+    font-weight: 600;
+    color: #1e293b;
+    border-bottom: 2px solid #cbd5e1;
+    font-size: 0.75rem;
+}
+
+td {
+    padding: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.813rem;
+}
+
+tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Filas de totales */
+.fila-totales {
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0) !important;
+    font-weight: 700 !important;
+    border-top: 2px solid #cbd5e1;
+    border-bottom: 2px solid #cbd5e1;
+}
+
+.fila-totales td {
+    padding: 0.75rem 0.5rem !important;
+    font-size: 0.875rem !important;
+}
+
+/* Colores alternados para filas */
+.color-scheme-blue tbody tr:nth-child(even):not(.fila-totales) {
+    background-color: #eff6ff;
+}
+.color-scheme-blue tbody tr:nth-child(odd):not(.fila-totales) {
+    background-color: #dbeafe;
+}
+
+.color-scheme-green tbody tr:nth-child(even):not(.fila-totales) {
+    background-color: #f0fdf4;
+}
+.color-scheme-green tbody tr:nth-child(odd):not(.fila-totales) {
+    background-color: #dcfce7;
+}
+
+.color-scheme-gray tbody tr:nth-child(even):not(.fila-totales) {
+    background-color: #f8fafc;
+}
+.color-scheme-gray tbody tr:nth-child(odd):not(.fila-totales) {
+    background-color: #f1f5f9;
+}
+
+.color-scheme-orange tbody tr:nth-child(even):not(.fila-totales) {
+    background-color: #fff7ed;
+}
+.color-scheme-orange tbody tr:nth-child(odd):not(.fila-totales) {
+    background-color: #ffedd5;
+}
+
+.color-scheme-purple tbody tr:nth-child(even):not(.fila-totales) {
+    background-color: #faf5ff;
+}
+.color-scheme-purple tbody tr:nth-child(odd):not(.fila-totales) {
+    background-color: #f3e8ff;
+}
+
+.color-scheme-pink tbody tr:nth-child(even):not(.fila-totales) {
+    background-color: #fdf2f8;
+}
+.color-scheme-pink tbody tr:nth-child(odd):not(.fila-totales) {
+    background-color: #fce7f3;
+}
+
+/* Badges */
+.badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.badge-ingreso {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge-egreso {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Scrollbar personalizada */
+.table-container::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 5px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 5px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .card-controles-tabla {
+        padding: 1rem;
+    }
+
+    .control-btn {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.7rem;
+    }
+
+    th, td {
+        padding: 0.375rem;
+        font-size: 0.75rem;
+    }
+}

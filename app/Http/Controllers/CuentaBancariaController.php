@@ -140,23 +140,63 @@ class CuentaBancariaController extends Controller
     {
         try {
             $cuenta = CuentaBancaria::findOrFail($id);
-            
+
             // Desmarcar todas las otras cuentas como principal
             CuentaBancaria::where('id', '!=', $id)->update(['es_principal' => false]);
-            
+
             // Marcar esta cuenta como principal
             $cuenta->es_principal = true;
             $cuenta->save();
-            
+
             return response()->json([
                 'success' => true,
                 'message' => 'Cuenta principal actualizada exitosamente'
             ]);
-            
+
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
                 'message' => 'Error al actualizar la cuenta principal: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Set account as default (por defecto)
+     */
+    public function setPorDefecto(Request $request, string $id)
+    {
+        try {
+            $cuenta = CuentaBancaria::findOrFail($id);
+            $esCuentaPorDefecto = $request->input('es_cuenta_por_defecto', false);
+
+            if ($esCuentaPorDefecto) {
+                // Desmarcar todas las otras cuentas como por defecto
+                CuentaBancaria::where('id', '!=', $id)->update(['es_cuenta_por_defecto' => false]);
+
+                // Marcar esta cuenta como por defecto
+                $cuenta->es_cuenta_por_defecto = true;
+                $cuenta->save();
+
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Cuenta por defecto actualizada exitosamente'
+                ]);
+            } else {
+                // Solo desmarcar esta cuenta
+                $cuenta->es_cuenta_por_defecto = false;
+                $cuenta->save();
+
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Cuenta desmarcada como por defecto'
+                ]);
+            }
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Error al actualizar la cuenta por defecto: ' . $e->getMessage()
             ], 500);
         }
     }

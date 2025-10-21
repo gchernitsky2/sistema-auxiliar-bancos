@@ -21,12 +21,14 @@ class CuentaBancaria extends Model
         'clabe',
         'descripcion',
         'activa',
-        'es_principal'
+        'es_principal',
+        'es_cuenta_por_defecto'
     ];
 
     protected $casts = [
         'activa' => 'boolean',
         'es_principal' => 'boolean',
+        'es_cuenta_por_defecto' => 'boolean',
         'saldo_inicial' => 'decimal:2',
         'saldo_actual' => 'decimal:2',
         'fecha_apertura' => 'date'
@@ -55,6 +57,11 @@ class CuentaBancaria extends Model
     public function scopePrincipal($query)
     {
         return $query->where('es_principal', true);
+    }
+
+    public function scopePorDefecto($query)
+    {
+        return $query->where('es_cuenta_por_defecto', true);
     }
 
     public function actualizarSaldo()

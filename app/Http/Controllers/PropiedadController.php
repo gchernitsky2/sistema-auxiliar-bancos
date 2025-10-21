@@ -103,10 +103,17 @@ class PropiedadController extends Controller
     public function updateField(Request $request, $id)
     {
         $propiedad = Propiedad::findOrFail($id);
-        $field = $request->input('field');
-        $value = $request->input('value');
 
-        $propiedad->update([$field => $value]);
+        // Si viene un solo campo
+        if ($request->has('field')) {
+            $field = $request->input('field');
+            $value = $request->input('value');
+            $propiedad->update([$field => $value]);
+        } else {
+            // Si vienen múltiples campos (por ejemplo desde la tabla editable de rentas)
+            $data = $request->only(['renta_neto', 'iva_porcentaje', 'incluye_iva', 'renta_total', 'dia_pago', 'proxima_fecha_pago']);
+            $propiedad->update($data);
+        }
 
         return response()->json(['success' => true, 'message' => 'Campo actualizado exitosamente']);
     }

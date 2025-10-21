@@ -19,7 +19,7 @@
         <div class="gradient-header p-6">
             <h3 class="text-xl font-bold text-gray-900 flex items-center">
                 <i class="fas fa-plus-circle mr-3"></i>
-                Registrar Nuevo Movimiento Bancario
+                Nuevo Movimiento Bancario (Opcion 1)
             </h3>
         </div>
         
@@ -139,6 +139,155 @@
                 @error('concepto')
                     <p class="text-red-500 text-xs italic mt-1">{{ $message }}</p>
                 @enderror
+            </div>
+
+            <!-- Línea separadora -->
+            <div class="border-t border-gray-300"></div>
+
+            <!-- Sección de Clasificación y Rentas en dos columnas -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Columna Izquierda: Clasificación y Categorías -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-bold text-gray-700 uppercase tracking-wide mb-4 flex items-center">
+                        <i class="fas fa-tags mr-2 text-primary"></i>
+                        Clasificación y Categorías
+                    </h4>
+
+                    <!-- Clase -->
+                    <div>
+                        <label for="clase" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Clase
+                        </label>
+                        <input type="text" name="clase" id="clase" value="{{ old('clase') }}" maxlength="255"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition @error('clase') border-red-500 @enderror"
+                            placeholder="Ej: Operacional, Administrativa">
+                        @error('clase')
+                            <p class="text-red-500 text-xs italic mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Categoría -->
+                    <div>
+                        <label for="categoria" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Categoría
+                        </label>
+                        <input type="text" name="categoria" id="categoria" value="{{ old('categoria') }}" maxlength="255"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition @error('categoria') border-red-500 @enderror"
+                            placeholder="Ej: Servicios, Compras">
+                        @error('categoria')
+                            <p class="text-red-500 text-xs italic mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Es WWW -->
+                    <div>
+                        <label class="flex items-center cursor-pointer">
+                            <input type="checkbox" name="es_www" id="es_www" value="1" {{ old('es_www') ? 'checked' : '' }}
+                                class="mr-2 rounded text-primary focus:ring-primary">
+                            <span class="text-sm font-semibold text-gray-700">
+                                <i class="fas fa-globe mr-1 text-primary"></i>
+                                Es WWW (Web/Online)
+                            </span>
+                        </label>
+                        @error('es_www')
+                            <p class="text-red-500 text-xs italic mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Es Préstamo Socio -->
+                    <div>
+                        <label class="flex items-center cursor-pointer">
+                            <input type="checkbox" name="es_prestamo_socio" id="es_prestamo_socio" value="1" {{ old('es_prestamo_socio') ? 'checked' : '' }}
+                                class="mr-2 rounded text-primary focus:ring-primary">
+                            <span class="text-sm font-semibold text-gray-700">
+                                <i class="fas fa-handshake mr-1 text-primary"></i>
+                                Es Préstamo a Socio
+                            </span>
+                        </label>
+                        @error('es_prestamo_socio')
+                            <p class="text-red-500 text-xs italic mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- IVA Desglosado -->
+                    <div>
+                        <label class="flex items-center cursor-pointer mb-2">
+                            <input type="checkbox" name="iva_desglosado" id="iva_desglosado" value="1" {{ old('iva_desglosado') ? 'checked' : '' }}
+                                class="mr-2 rounded text-primary focus:ring-primary">
+                            <span class="text-sm font-semibold text-gray-700">
+                                <i class="fas fa-receipt mr-1 text-primary"></i>
+                                Tiene IVA Desglosado (16%)
+                            </span>
+                        </label>
+                        <p class="text-xs text-gray-500 mt-1">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            El monto incluye IVA. Se calculará automáticamente el monto neto y el IVA.
+                        </p>
+                        @error('iva_desglosado')
+                            <p class="text-red-500 text-xs italic mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Cobro de Rentas -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-bold text-gray-700 uppercase tracking-wide mb-4 flex items-center">
+                        <i class="fas fa-building mr-2 text-primary"></i>
+                        Cobro de Rentas
+                    </h4>
+
+                    <!-- Cliente -->
+                    <div>
+                        <label for="cliente" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Cliente
+                        </label>
+                        <input type="text" name="cliente" id="cliente" value="{{ old('cliente') }}" maxlength="255"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition @error('cliente') border-red-500 @enderror"
+                            placeholder="Nombre del cliente">
+                        @error('cliente')
+                            <p class="text-red-500 text-xs italic mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Inmueble -->
+                    <div>
+                        <label for="inmueble" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Inmueble
+                        </label>
+                        <input type="text" name="inmueble" id="inmueble" value="{{ old('inmueble') }}" maxlength="255"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition @error('inmueble') border-red-500 @enderror"
+                            placeholder="Nombre o dirección del inmueble">
+                        @error('inmueble')
+                            <p class="text-red-500 text-xs italic mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Oficina/Local -->
+                    <div>
+                        <label for="oficina_local" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Oficina / Local
+                        </label>
+                        <input type="text" name="oficina_local" id="oficina_local" value="{{ old('oficina_local') }}" maxlength="255"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition @error('oficina_local') border-red-500 @enderror"
+                            placeholder="Número de oficina o local">
+                        @error('oficina_local')
+                            <p class="text-red-500 text-xs italic mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Método de Pago -->
+                    <div>
+                        <label for="metodo_pago" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Método de Pago
+                        </label>
+                        <input type="text" name="metodo_pago" id="metodo_pago" value="{{ old('metodo_pago') }}" maxlength="255"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition @error('metodo_pago') border-red-500 @enderror"
+                            placeholder="Ej: Transferencia, Efectivo, Cheque">
+                        @error('metodo_pago')
+                            <p class="text-red-500 text-xs italic mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">

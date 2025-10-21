@@ -70,20 +70,151 @@
                 </div>
                 
                 <div class="flex items-end space-x-2">
-                    <button type="submit" 
-                            class="flex-1 bg-blue-500 text-gray-900 px-4 py-2 rounded-lg hover:bg-blue-600 transition flex items-center justify-center text-sm font-medium">
+                    <button type="submit"
+                            class="flex-1 bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition flex items-center justify-center text-sm font-medium">
                         <i class="fas fa-search mr-2"></i>
                         Generar
                     </button>
                     @if($auxiliar)
                     <button type="button" onclick="window.print()"
-                            class="bg-green-500 text-gray-900 px-3 py-2 rounded-lg hover:bg-green-600 transition">
+                            class="bg-gray-500 text-white px-3 py-2 rounded-lg hover:bg-gray-600 transition"
+                            title="Imprimir">
                         <i class="fas fa-print"></i>
                     </button>
                     @endif
                 </div>
             </form>
+
+            <!-- Filtros Avanzados Desplegables -->
+            <div x-data="{ showAdvanced: false }" class="mt-3">
+                <button @click="showAdvanced = !showAdvanced" type="button"
+                        class="w-full bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-lg transition flex items-center justify-between text-sm font-medium text-gray-700">
+                    <span class="flex items-center gap-2">
+                        <i class="fas fa-sliders-h"></i>
+                        Filtros Avanzados
+                    </span>
+                    <i class="fas fa-chevron-down transition-transform" :class="showAdvanced ? 'rotate-180' : ''"></i>
+                </button>
+
+                <div x-show="showAdvanced" x-collapse class="bg-gray-50 rounded-lg p-4 mt-2 border border-gray-200">
+                    <form method="GET" action="{{ route('auxiliar.index') }}" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <!-- Mantener filtros principales -->
+                        <input type="hidden" name="cuenta_id" value="{{ $cuentaId }}">
+                        <input type="hidden" name="fecha_desde" value="{{ $fechaDesde }}">
+                        <input type="hidden" name="fecha_hasta" value="{{ $fechaHasta }}">
+
+                        <!-- Búsqueda -->
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-medium text-gray-600 mb-1">
+                                <i class="fas fa-search mr-1"></i> Buscar en Concepto/Beneficiario
+                            </label>
+                            <input type="text" name="busqueda" value="{{ $busqueda }}"
+                                   placeholder="Buscar..."
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 text-sm">
+                        </div>
+
+                        <!-- Tipo de Movimiento -->
+                        <div>
+                            <label class="block text-xs font-medium text-gray-600 mb-1">
+                                <i class="fas fa-exchange-alt mr-1"></i> Tipo
+                            </label>
+                            <select name="tipo_filtro"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 text-sm">
+                                <option value="todos" {{ $tipoFiltro == 'todos' ? 'selected' : '' }}>Todos</option>
+                                <option value="abono" {{ $tipoFiltro == 'abono' ? 'selected' : '' }}>Ingresos</option>
+                                <option value="cargo" {{ $tipoFiltro == 'cargo' ? 'selected' : '' }}>Egresos</option>
+                            </select>
+                        </div>
+
+                        <!-- Monto Mínimo -->
+                        <div>
+                            <label class="block text-xs font-medium text-gray-600 mb-1">
+                                <i class="fas fa-dollar-sign mr-1"></i> Monto Mínimo
+                            </label>
+                            <input type="number" name="monto_min" value="{{ $montoMin }}" step="0.01"
+                                   placeholder="0.00"
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 text-sm">
+                        </div>
+
+                        <!-- Monto Máximo -->
+                        <div>
+                            <label class="block text-xs font-medium text-gray-600 mb-1">
+                                <i class="fas fa-dollar-sign mr-1"></i> Monto Máximo
+                            </label>
+                            <input type="number" name="monto_max" value="{{ $montoMax }}" step="0.01"
+                                   placeholder="99999.99"
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 text-sm">
+                        </div>
+
+                        <!-- Estado de Conciliación -->
+                        <div>
+                            <label class="block text-xs font-medium text-gray-600 mb-1">
+                                <i class="fas fa-check-circle mr-1"></i> Conciliación
+                            </label>
+                            <select name="estado_conciliacion"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 text-sm">
+                                <option value="todos" {{ $estadoConciliacion == 'todos' ? 'selected' : '' }}>Todos</option>
+                                <option value="conciliado" {{ $estadoConciliacion == 'conciliado' ? 'selected' : '' }}>Conciliados</option>
+                                <option value="pendiente" {{ $estadoConciliacion == 'pendiente' ? 'selected' : '' }}>Pendientes</option>
+                            </select>
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="md:col-span-3 lg:col-span-6 flex gap-2 justify-end">
+                            <a href="{{ route('auxiliar.index', ['cuenta_id' => $cuentaId]) }}"
+                               class="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition text-sm font-medium">
+                                <i class="fas fa-times mr-2"></i>
+                                Limpiar Filtros
+                            </a>
+                            <button type="submit"
+                                    class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition text-sm font-medium">
+                                <i class="fas fa-filter mr-2"></i>
+                                Aplicar Filtros
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
+
+        @if($auxiliar)
+        <!-- Botones de Exportación -->
+        <div class="bg-white rounded-lg shadow-md p-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-download text-blue-600"></i>
+                    <span class="text-sm font-medium text-gray-700">Exportar Auxiliar Bancario:</span>
+                </div>
+                <div class="flex gap-2">
+                    <form action="{{ route('auxiliar.exportar') }}" method="POST" class="inline">
+                        @csrf
+                        <input type="hidden" name="cuenta_id" value="{{ $cuentaId }}">
+                        <input type="hidden" name="fecha_desde" value="{{ $fechaDesde }}">
+                        <input type="hidden" name="fecha_hasta" value="{{ $fechaHasta }}">
+                        <input type="hidden" name="formato" value="excel">
+                        <button type="submit"
+                                class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition flex items-center gap-2 text-sm font-medium shadow-sm">
+                            <i class="fas fa-file-excel"></i>
+                            Exportar a Excel
+                        </button>
+                    </form>
+
+                    <form action="{{ route('auxiliar.exportar') }}" method="POST" class="inline">
+                        @csrf
+                        <input type="hidden" name="cuenta_id" value="{{ $cuentaId }}">
+                        <input type="hidden" name="fecha_desde" value="{{ $fechaDesde }}">
+                        <input type="hidden" name="fecha_hasta" value="{{ $fechaHasta }}">
+                        <input type="hidden" name="formato" value="pdf">
+                        <button type="submit"
+                                class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition flex items-center gap-2 text-sm font-medium shadow-sm">
+                            <i class="fas fa-file-pdf"></i>
+                            Exportar a PDF
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        @endif
 
         @if($auxiliar)
         <!-- Recuadros de Resumen - Igual que Movimientos -->
@@ -199,6 +330,27 @@
             </div>
         </div>
 
+        <!-- Gráficos de Visualización -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+            <!-- Gráfico de Ingresos vs Egresos -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                    <i class="fas fa-chart-pie text-blue-600"></i>
+                    Ingresos vs Egresos
+                </h3>
+                <canvas id="ingresosEgresosChart" style="max-height: 300px;"></canvas>
+            </div>
+
+            <!-- Gráfico de Flujo de Efectivo -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                    <i class="fas fa-chart-line text-green-600"></i>
+                    Flujo de Efectivo Acumulado
+                </h3>
+                <canvas id="flujoEfectivoChart" style="max-height: 300px;"></canvas>
+            </div>
+        </div>
+
         <!-- Desglose de IVA si hay movimientos con IVA -->
         @if($totalIVA > 0)
         <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
@@ -227,11 +379,41 @@
         </div>
         @endif
 
+        <!-- Botones de Conciliación Masiva -->
+        @if($auxiliar && count($movimientos) > 0)
+        <div class="bg-white rounded-lg shadow-md p-4" x-data="conciliacionMasiva()">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" @change="toggleAll($event.target.checked)"
+                               class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500">
+                        <span class="text-sm font-medium text-gray-700">Seleccionar todos</span>
+                    </label>
+                    <span class="text-sm text-gray-600" x-show="seleccionados.length > 0">
+                        (<span x-text="seleccionados.length"></span> seleccionados)
+                    </span>
+                </div>
+                <div class="flex gap-2" x-show="seleccionados.length > 0">
+                    <button @click="conciliarMasivo('conciliar')" type="button"
+                            class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition flex items-center gap-2 text-sm font-medium">
+                        <i class="fas fa-check-double"></i>
+                        Marcar como Conciliado
+                    </button>
+                    <button @click="conciliarMasivo('desconciliar')" type="button"
+                            class="bg-yellow-600 text-white px-4 py-2 rounded-lg hover:bg-yellow-700 transition flex items-center gap-2 text-sm font-medium">
+                        <i class="fas fa-undo"></i>
+                        Marcar como Pendiente
+                    </button>
+                </div>
+            </div>
+        </div>
+        @endif
+
         <!-- Tabla de Movimientos Detallada con Colores Alternados -->
         <div class="bg-white rounded-xl shadow-lg overflow-hidden"
              :class="{
                  'aux-gray': colorScheme === 'gray',
-                 'aux-aqua': colorScheme === 'aqua', 
+                 'aux-aqua': colorScheme === 'aqua',
                  'aux-green': colorScheme === 'green',
                  'aux-blue': colorScheme === 'blue',
                  'aux-purple': colorScheme === 'purple',
@@ -241,6 +423,9 @@
                 <table class="min-w-full">
                     <thead class="table-header">
                         <tr>
+                            <th class="px-4 py-3 text-center text-xs font-bold uppercase tracking-wider w-12">
+                                <i class="fas fa-check-square"></i>
+                            </th>
                             <th class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider">
                                 Fecha
                             </th>
@@ -263,6 +448,9 @@
                                 Saldo
                             </th>
                             <th class="px-4 py-3 text-center text-xs font-bold uppercase tracking-wider">
+                                Estado
+                            </th>
+                            <th class="px-4 py-3 text-center text-xs font-bold uppercase tracking-wider">
                                 Marcadores
                             </th>
                         </tr>
@@ -271,18 +459,26 @@
                         <!-- Fila de saldo inicial -->
                         @if($auxiliar['saldo_inicial'] != 0)
                         <tr class="row-initial">
-                            <td class="px-4 py-3 text-sm font-bold" colspan="6">
+                            <td></td>
+                            <td class="px-4 py-3 text-sm font-bold" colspan="7">
                                 SALDO INICIAL
                             </td>
                             <td class="px-4 py-3 text-right text-sm font-bold">
                                 ${{ number_format($auxiliar['saldo_inicial'], 2) }}
                             </td>
                             <td></td>
+                            <td></td>
                         </tr>
                         @endif
-                        
+
                         @foreach($movimientos as $index => $movimiento)
-                        <tr class="{{ $index % 2 == 0 ? 'row-even' : 'row-odd' }}">
+                        <tr class="{{ $index % 2 == 0 ? 'row-even' : 'row-odd' }}" data-movimiento-id="{{ $movimiento->id }}">
+                            <td class="px-4 py-3 text-center">
+                                <input type="checkbox"
+                                       class="movimiento-checkbox w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
+                                       value="{{ $movimiento->id }}"
+                                       @change="toggleMovimiento({{ $movimiento->id }}, $event.target.checked)">
+                            </td>
                             <td class="px-4 py-3 text-sm">
                                 {{ $movimiento->fecha_movimiento->format('d/m/Y') }}
                             </td>
@@ -326,6 +522,15 @@
                                 ${{ number_format($movimiento->saldo_acumulado, 2) }}
                             </td>
                             <td class="px-4 py-3 text-center text-sm">
+                                <button type="button"
+                                        onclick="toggleConciliacion({{ $movimiento->id }})"
+                                        class="px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer estado-conciliacion-{{ $movimiento->id }}
+                                        {{ ($movimiento->estado ?? 'pendiente') === 'conciliado' ? 'bg-green-100 text-green-800 hover:bg-green-200' : 'bg-yellow-100 text-yellow-800 hover:bg-yellow-200' }}">
+                                    <i class="fas {{ ($movimiento->estado ?? 'pendiente') === 'conciliado' ? 'fa-check-circle' : 'fa-clock' }} mr-1"></i>
+                                    <span class="estado-texto-{{ $movimiento->id }}">{{ ($movimiento->estado ?? 'pendiente') === 'conciliado' ? 'Conciliado' : 'Pendiente' }}</span>
+                                </button>
+                            </td>
+                            <td class="px-4 py-3 text-center text-sm">
                                 <div class="flex items-center justify-center gap-1">
                                     @if($movimiento->es_www ?? false)
                                         <span class="px-2 py-1 badge-www rounded text-xs font-semibold" title="WWW">
@@ -346,9 +551,10 @@
                             </td>
                         </tr>
                         @endforeach
-                        
+
                         <!-- Fila de totales -->
                         <tr class="row-total">
+                            <td></td>
                             <td class="px-4 py-3 text-sm font-bold" colspan="4">
                                 TOTALES
                             </td>
@@ -361,6 +567,7 @@
                             <td class="px-4 py-3 text-right text-sm font-bold text-saldo">
                                 ${{ number_format($auxiliar['saldo_final'], 2) }}
                             </td>
+                            <td></td>
                             <td></td>
                         </tr>
                     </tbody>
@@ -494,4 +701,265 @@
             }
         }
     </style>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    @if($auxiliar)
+    <script>
+        // Gráfico de Ingresos vs Egresos (Pie Chart)
+        const ingresosEgresosCtx = document.getElementById('ingresosEgresosChart');
+        if (ingresosEgresosCtx) {
+            new Chart(ingresosEgresosCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Ingresos', 'Egresos'],
+                    datasets: [{
+                        label: 'Monto',
+                        data: [{{ $auxiliar['total_ingresos'] }}, {{ $auxiliar['total_egresos'] }}],
+                        backgroundColor: [
+                            'rgba(16, 185, 129, 0.8)', // Verde para ingresos
+                            'rgba(239, 68, 68, 0.8)'   // Rojo para egresos
+                        ],
+                        borderColor: [
+                            'rgba(16, 185, 129, 1)',
+                            'rgba(239, 68, 68, 1)'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 15,
+                                font: {
+                                    size: 12,
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    label += '$' + context.parsed.toLocaleString('es-MX', {minimumFractionDigits: 2});
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Gráfico de Flujo de Efectivo (Line Chart)
+        const flujoEfectivoCtx = document.getElementById('flujoEfectivoChart');
+        if (flujoEfectivoCtx) {
+            const fechas = [];
+            const saldos = [];
+
+            @foreach($movimientos as $mov)
+                fechas.push('{{ $mov->fecha_movimiento ? $mov->fecha_movimiento->format("d/m") : "" }}');
+                saldos.push({{ $mov->saldo_acumulado }});
+            @endforeach
+
+            new Chart(flujoEfectivoCtx, {
+                type: 'line',
+                data: {
+                    labels: fechas,
+                    datasets: [{
+                        label: 'Saldo Acumulado',
+                        data: saldos,
+                        fill: true,
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        pointBackgroundColor: 'rgba(59, 130, 246, 1)',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    interaction: {
+                        intersect: false,
+                        mode: 'index'
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'bottom',
+                            labels: {
+                                padding: 15,
+                                font: {
+                                    size: 12,
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Saldo: $' + context.parsed.y.toLocaleString('es-MX', {minimumFractionDigits: 2});
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + value.toLocaleString('es-MX');
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+    @endif
+
+    <!-- Scripts de Conciliación Bancaria -->
+    <script>
+        // Alpine.js component para conciliación masiva
+        function conciliacionMasiva() {
+            return {
+                seleccionados: [],
+
+                toggleMovimiento(id, checked) {
+                    if (checked) {
+                        if (!this.seleccionados.includes(id)) {
+                            this.seleccionados.push(id);
+                        }
+                    } else {
+                        this.seleccionados = this.seleccionados.filter(item => item !== id);
+                    }
+                },
+
+                toggleAll(checked) {
+                    const checkboxes = document.querySelectorAll('.movimiento-checkbox');
+                    checkboxes.forEach(checkbox => {
+                        checkbox.checked = checked;
+                        const id = parseInt(checkbox.value);
+                        if (checked) {
+                            if (!this.seleccionados.includes(id)) {
+                                this.seleccionados.push(id);
+                            }
+                        } else {
+                            this.seleccionados = [];
+                        }
+                    });
+                },
+
+                async conciliarMasivo(accion) {
+                    if (this.seleccionados.length === 0) {
+                        alert('Debe seleccionar al menos un movimiento');
+                        return;
+                    }
+
+                    try {
+                        const response = await fetch('{{ route('auxiliar.conciliar-masivo') }}', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                            },
+                            body: JSON.stringify({
+                                movimiento_ids: this.seleccionados,
+                                accion: accion
+                            })
+                        });
+
+                        const data = await response.json();
+
+                        if (data.success) {
+                            // Actualizar UI de todos los movimientos seleccionados
+                            const nuevoEstado = accion === 'conciliar' ? 'conciliado' : 'pendiente';
+                            this.seleccionados.forEach(id => {
+                                actualizarEstadoUI(id, nuevoEstado);
+                            });
+
+                            // Limpiar selección
+                            this.seleccionados = [];
+                            document.querySelectorAll('.movimiento-checkbox').forEach(cb => cb.checked = false);
+
+                            // Mostrar mensaje
+                            alert(data.message);
+                        } else {
+                            alert('Error: ' + data.message);
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        alert('Error al actualizar los movimientos');
+                    }
+                }
+            }
+        }
+
+        // Función para toggle individual de conciliación
+        async function toggleConciliacion(movimientoId) {
+            try {
+                const response = await fetch(`/auxiliar/movimiento/${movimientoId}/toggle-conciliacion`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    actualizarEstadoUI(movimientoId, data.estado);
+                } else {
+                    alert('Error al actualizar el estado');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error al actualizar el estado');
+            }
+        }
+
+        // Función para actualizar la UI del estado
+        function actualizarEstadoUI(movimientoId, nuevoEstado) {
+            const boton = document.querySelector(`.estado-conciliacion-${movimientoId}`);
+            const textoEstado = document.querySelector(`.estado-texto-${movimientoId}`);
+            const icono = boton.querySelector('i');
+
+            if (nuevoEstado === 'conciliado') {
+                boton.classList.remove('bg-yellow-100', 'text-yellow-800', 'hover:bg-yellow-200');
+                boton.classList.add('bg-green-100', 'text-green-800', 'hover:bg-green-200');
+                icono.classList.remove('fa-clock');
+                icono.classList.add('fa-check-circle');
+                textoEstado.textContent = 'Conciliado';
+            } else {
+                boton.classList.remove('bg-green-100', 'text-green-800', 'hover:bg-green-200');
+                boton.classList.add('bg-yellow-100', 'text-yellow-800', 'hover:bg-yellow-200');
+                icono.classList.remove('fa-check-circle');
+                icono.classList.add('fa-clock');
+                textoEstado.textContent = 'Pendiente';
+            }
+        }
+    </script>
 @endsection

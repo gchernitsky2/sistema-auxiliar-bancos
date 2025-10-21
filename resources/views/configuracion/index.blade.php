@@ -28,26 +28,47 @@
     <!-- Tabs -->
     <div class="gray-card mb-6">
         <div class="flex gap-4" style="border-bottom: 2px solid var(--border-primary); padding: 0;">
-            <button onclick="showTab('listas')" id="tab-listas" 
-                    class="tab-button active" 
-                    style="padding: 1rem 1.5rem; background: none; border: none; color: var(--text-secondary); 
+            <button onclick="showTab('listas')" id="tab-listas"
+                    class="tab-button active"
+                    style="padding: 1rem 1.5rem; background: none; border: none; color: var(--text-secondary);
                            cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.3s;">
                 <i class="fas fa-list mr-2"></i>
                 Listas Desplegables
             </button>
-            <button onclick="showTab('general')" id="tab-general" 
-                    class="tab-button" 
-                    style="padding: 1rem 1.5rem; background: none; border: none; color: var(--text-secondary); 
+            <button onclick="showTab('bancos')" id="tab-bancos"
+                    class="tab-button"
+                    style="padding: 1rem 1.5rem; background: none; border: none; color: var(--text-secondary);
+                           cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.3s;">
+                <i class="fas fa-building mr-2"></i>
+                Bancos
+            </button>
+            <button onclick="showTab('cuentas')" id="tab-cuentas"
+                    class="tab-button"
+                    style="padding: 1rem 1.5rem; background: none; border: none; color: var(--text-secondary);
+                           cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.3s;">
+                <i class="fas fa-wallet mr-2"></i>
+                Cuentas Bancarias
+            </button>
+            <button onclick="showTab('general')" id="tab-general"
+                    class="tab-button"
+                    style="padding: 1rem 1.5rem; background: none; border: none; color: var(--text-secondary);
                            cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.3s;">
                 <i class="fas fa-cog mr-2"></i>
                 General
             </button>
-            <button onclick="showTab('usuarios')" id="tab-usuarios" 
-                    class="tab-button" 
-                    style="padding: 1rem 1.5rem; background: none; border: none; color: var(--text-secondary); 
+            <button onclick="showTab('usuarios')" id="tab-usuarios"
+                    class="tab-button"
+                    style="padding: 1rem 1.5rem; background: none; border: none; color: var(--text-secondary);
                            cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.3s;">
                 <i class="fas fa-users mr-2"></i>
                 Usuarios
+            </button>
+            <button onclick="showTab('rentas')" id="tab-rentas"
+                    class="tab-button"
+                    style="padding: 1rem 1.5rem; background: none; border: none; color: var(--text-secondary);
+                           cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.3s;">
+                <i class="fas fa-home mr-2"></i>
+                Rentas
             </button>
         </div>
     </div>
@@ -277,7 +298,7 @@
                         Agregar
                     </button>
                 </div>
-                
+
                 <div class="list-container" style="max-height: 400px; overflow-y: auto;">
                     <div class="list-items" id="beneficiarios-list">
                         @forelse($beneficiarios as $item)
@@ -311,6 +332,50 @@
                 </div>
             </div>
 
+            <!-- Socios -->
+            <div class="gray-card">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-semibold" style="color: var(--text-primary);">
+                        <i class="fas fa-handshake mr-2" style="color: var(--accent);"></i>
+                        Socios
+                    </h3>
+                    <button onclick="addSocio()" class="btn-gray" style="padding: 0.375rem 0.75rem; font-size: 0.875rem;">
+                        <i class="fas fa-plus mr-1"></i>
+                        Agregar
+                    </button>
+                </div>
+
+                <div class="list-container" style="max-height: 400px; overflow-y: auto;">
+                    <div class="list-items" id="socios-list">
+                        @forelse($socios as $socio)
+                            <div class="list-item" data-id="{{ $socio->id }}">
+                                <div class="flex justify-between items-center">
+                                    <div style="display: flex; flex-direction: column; gap: 0.25rem;">
+                                        <span class="item-name">{{ $socio->nombre }}</span>
+                                        <span style="color: var(--text-muted); font-size: 0.75rem;">
+                                            <i class="fas fa-percentage mr-1"></i>
+                                            {{ number_format($socio->porcentaje, 2) }}%
+                                        </span>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button onclick="editSocio({{ $socio->id }})" class="text-blue-600 hover:text-blue-800" title="Editar">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button onclick="deleteSocio({{ $socio->id }})" class="text-red-600 hover:text-red-800" title="Eliminar">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        @empty
+                            <div class="text-center py-4" style="color: var(--text-muted);">
+                                No hay socios registrados
+                            </div>
+                        @endforelse
+                    </div>
+                </div>
+            </div>
+
             <!-- Métodos de Pago -->
             <div class="gray-card">
                 <div class="flex justify-between items-center mb-4">
@@ -323,7 +388,7 @@
                         Agregar
                     </button>
                 </div>
-                
+
                 <div class="list-container" style="max-height: 400px; overflow-y: auto;">
                     <div class="list-items" id="metodos-pago-list">
                         @forelse($metodosPago as $item)
@@ -348,6 +413,169 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Tipos de Movimiento -->
+            <div class="gray-card">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-semibold" style="color: var(--text-primary);">
+                        <i class="fas fa-exchange-alt mr-2" style="color: var(--accent);"></i>
+                        Tipos de Movimiento
+                    </h3>
+                    <button onclick="addItem('tipo_movimiento')" class="btn-gray" style="padding: 0.375rem 0.75rem; font-size: 0.875rem;">
+                        <i class="fas fa-plus mr-1"></i>
+                        Agregar
+                    </button>
+                </div>
+
+                <div class="list-container" style="max-height: 400px; overflow-y: auto;">
+                    <div class="list-items" id="tipos-movimiento-list">
+                        @forelse($tiposMovimiento as $item)
+                            <div class="list-item" data-id="{{ $item->id }}">
+                                <div class="flex justify-between items-center">
+                                    <span class="item-name">{{ $item->valor }}</span>
+                                    <div class="flex gap-2">
+                                        <button onclick="editItem({{ $item->id }}, 'tipo_movimiento')" class="text-blue-600 hover:text-blue-800" title="Editar">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button onclick="deleteItem({{ $item->id }}, 'tipo_movimiento')" class="text-red-600 hover:text-red-800" title="Eliminar">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        @empty
+                            <div class="text-center py-4" style="color: var(--text-muted);">
+                                No hay tipos de movimiento registrados
+                            </div>
+                        @endforelse
+                    </div>
+                </div>
+            </div>
+
+            <!-- Referencias -->
+            <div class="gray-card">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-semibold" style="color: var(--text-primary);">
+                        <i class="fas fa-hashtag mr-2" style="color: var(--accent);"></i>
+                        No. de Referencia
+                    </h3>
+                    <button onclick="addItem('referencia')" class="btn-gray" style="padding: 0.375rem 0.75rem; font-size: 0.875rem;">
+                        <i class="fas fa-plus mr-1"></i>
+                        Agregar
+                    </button>
+                </div>
+
+                <div class="list-container" style="max-height: 400px; overflow-y: auto;">
+                    <div class="list-items" id="referencias-list">
+                        @forelse($referencias as $item)
+                            <div class="list-item" data-id="{{ $item->id }}">
+                                <div class="flex justify-between items-center">
+                                    <span class="item-name">{{ $item->valor }}</span>
+                                    <div class="flex gap-2">
+                                        <button onclick="editItem({{ $item->id }}, 'referencia')" class="text-blue-600 hover:text-blue-800" title="Editar">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button onclick="deleteItem({{ $item->id }}, 'referencia')" class="text-red-600 hover:text-red-800" title="Eliminar">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        @empty
+                            <div class="text-center py-4" style="color: var(--text-muted);">
+                                No hay referencias registradas
+                            </div>
+                        @endforelse
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documentos por Tema -->
+            <div class="gray-card">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-semibold" style="color: var(--text-primary);">
+                        <i class="fas fa-folder-open mr-2" style="color: var(--accent);"></i>
+                        Documentos por Tema
+                    </h3>
+                    <button onclick="addDocumentoTema()" class="btn-gray" style="padding: 0.375rem 0.75rem; font-size: 0.875rem;">
+                        <i class="fas fa-plus mr-1"></i>
+                        Agregar
+                    </button>
+                </div>
+
+                <div class="list-container" style="max-height: 400px; overflow-y: auto;">
+                    <div class="list-items" id="documentos-temas-list">
+                        @forelse($documentosTemas as $tema => $documentos)
+                            <div style="margin-bottom: 1rem;">
+                                <div style="background: var(--bg-secondary); padding: 0.5rem; border-radius: 4px; margin-bottom: 0.5rem;">
+                                    <strong style="color: var(--accent); font-size: 0.875rem;">
+                                        <i class="fas fa-folder mr-1"></i>
+                                        {{ $tema }}
+                                    </strong>
+                                </div>
+                                @foreach($documentos as $item)
+                                    <div class="list-item" data-id="{{ $item->id }}" data-tema="{{ $tema }}" style="padding-left: 2rem;">
+                                        <div class="flex justify-between items-center">
+                                            <span class="item-name">
+                                                <i class="fas fa-file mr-1" style="color: var(--text-muted); font-size: 0.75rem;"></i>
+                                                {{ $item->valor }}
+                                            </span>
+                                            <div class="flex gap-2">
+                                                <button onclick="editItem({{ $item->id }}, 'documento_tema')" class="text-blue-600 hover:text-blue-800" title="Editar">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button onclick="deleteItem({{ $item->id }}, 'documento_tema')" class="text-red-600 hover:text-red-800" title="Eliminar">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @empty
+                            <div class="text-center py-4" style="color: var(--text-muted);">
+                                No hay documentos registrados
+                            </div>
+                        @endforelse
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-content-bancos" class="tab-content" style="display: none;">
+        <div style="background: var(--bg-primary); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 1.5rem;">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold" style="color: var(--text-primary);">
+                    <i class="fas fa-building mr-2" style="color: var(--accent);"></i>
+                    Gestión de Bancos
+                </h3>
+                <a href="{{ url('/bancos-gray') }}" target="_blank" class="btn-gray" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+                    <i class="fas fa-external-link-alt mr-2"></i>
+                    Abrir en ventana completa
+                </a>
+            </div>
+            <iframe src="{{ url('/bancos-gray') }}"
+                    style="width: 100%; height: 600px; border: 1px solid var(--border-primary); border-radius: 8px; background: var(--bg-primary);">
+            </iframe>
+        </div>
+    </div>
+
+    <div id="tab-content-cuentas" class="tab-content" style="display: none;">
+        <div style="background: var(--bg-primary); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 1.5rem;">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold" style="color: var(--text-primary);">
+                    <i class="fas fa-wallet mr-2" style="color: var(--accent);"></i>
+                    Gestión de Cuentas Bancarias
+                </h3>
+                <a href="{{ url('/cuentas-gray') }}" target="_blank" class="btn-gray" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+                    <i class="fas fa-external-link-alt mr-2"></i>
+                    Abrir en ventana completa
+                </a>
+            </div>
+            <iframe src="{{ url('/cuentas-gray') }}"
+                    style="width: 100%; height: 600px; border: 1px solid var(--border-primary); border-radius: 8px; background: var(--bg-primary);">
+            </iframe>
         </div>
     </div>
 
@@ -368,6 +596,24 @@
                 Gestión de Usuarios
             </h3>
             <p style="color: var(--text-muted);">Próximamente...</p>
+        </div>
+    </div>
+
+    <div id="tab-content-rentas" class="tab-content" style="display: none;">
+        <div style="background: var(--bg-primary); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 1.5rem;">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold" style="color: var(--text-primary);">
+                    <i class="fas fa-home mr-2" style="color: var(--accent);"></i>
+                    Configuración de Rentas
+                </h3>
+                <a href="{{ url('/rentas/configuracion') }}" target="_blank" class="btn-gray" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+                    <i class="fas fa-external-link-alt mr-2"></i>
+                    Abrir en ventana completa
+                </a>
+            </div>
+            <iframe src="{{ url('/rentas/configuracion') }}"
+                    style="width: 100%; height: 600px; border: 1px solid var(--border-primary); border-radius: 8px; background: var(--bg-primary);">
+            </iframe>
         </div>
     </div>
 @endsection
@@ -435,8 +681,11 @@
 <script>
     const breadcrumbText = {
         'listas': 'Listas Desplegables',
+        'bancos': 'Bancos',
+        'cuentas': 'Cuentas Bancarias',
         'general': 'General',
-        'usuarios': 'Usuarios'
+        'usuarios': 'Usuarios',
+        'rentas': 'Configuración de Rentas'
     };
 
     function showTab(tabName) {
@@ -465,29 +714,133 @@
             'inmueble': 'Inmueble',
             'cliente': 'Cliente',
             'beneficiario': 'Beneficiario',
-            'metodo_pago': 'Método de Pago'
+            'metodo_pago': 'Método de Pago',
+            'tipo_movimiento': 'Tipo de Movimiento',
+            'referencia': 'No. de Referencia'
         };
-        
-        const nombre = prompt(`Ingrese el nombre del nuevo ${typeNames[type]}:`);
-        
-        if (nombre && nombre.trim()) {
-            fetch('{{ route("configuracion.store") }}', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                },
-                body: JSON.stringify({
-                    tipo: type,
-                    valor: nombre.trim()
+
+        quickAdd({
+            type: type,
+            label: typeNames[type],
+            onAdd: (nombre, force = false) => {
+                return fetch('{{ route("configuracion.store") }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    body: JSON.stringify({
+                        tipo: type,
+                        valor: nombre.trim(),
+                        force: force
+                    })
                 })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    location.reload();
-                }
-            });
+                .then(response => response.json());
+            }
+        });
+    }
+
+    function addDocumentoTema() {
+        // Obtenertemas existentes
+        const temasExistentes = @json($documentosTemas->keys());
+
+        const modalHtml = `
+            <div id="addDocModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                <div class="bg-white dark:bg-gray-800 rounded-lg p-6 max-w-md w-full mx-4">
+                    <h3 class="text-xl font-semibold mb-4" style="color: var(--text-primary);">
+                        Agregar Documento
+                    </h3>
+                    <label class="block mb-2" style="color: var(--text-secondary);">Tema/Categoría:</label>
+                    <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                        <select id="tema-select" class="input-gray" style="flex: 1;">
+                            <option value="">Seleccionar tema existente</option>
+                            ${temasExistentes.map(t => `<option value="${t}">${t}</option>`).join('')}
+                        </select>
+                        <button onclick="document.getElementById('tema-select').value = ''; document.getElementById('tema-nuevo').focus();"
+                                class="btn-gray-outline" style="padding: 0.5rem; white-space: nowrap;">
+                            <i class="fas fa-plus mr-1"></i>Nuevo
+                        </button>
+                    </div>
+                    <input type="text" id="tema-nuevo" class="input-gray w-full mb-4" placeholder="O escriba un nuevo tema">
+
+                    <label class="block mb-2" style="color: var(--text-secondary);">Nombre del Documento:</label>
+                    <input type="text" id="documento-nombre" class="input-gray w-full mb-4" placeholder="Ej: Factura, Contrato, Recibo">
+
+                    <div class="flex justify-end gap-2">
+                        <button onclick="closeAddDocModal()" class="btn-gray-outline">
+                            Cancelar
+                        </button>
+                        <button onclick="saveDocumentoTema()" class="btn-gray">
+                            Guardar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+    }
+
+    function closeAddDocModal() {
+        document.getElementById('addDocModal').remove();
+    }
+
+    function saveDocumentoTema() {
+        const temaSelect = document.getElementById('tema-select').value;
+        const temaNuevo = document.getElementById('tema-nuevo').value;
+        const tema = temaNuevo.trim() || temaSelect;
+        const nombre = document.getElementById('documento-nombre').value;
+
+        if (!tema) {
+            alert('Debe seleccionar o ingresar un tema');
+            return;
+        }
+
+        if (nombre && nombre.trim()) {
+            closeAddDocModal();
+            showLoading('Agregando documento...');
+
+            const saveWithForce = (force = false) => {
+                return fetch('{{ route("configuracion.store") }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    body: JSON.stringify({
+                        tipo: 'documento_tema',
+                        valor: nombre.trim(),
+                        padre: tema,
+                        force: force
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    hideLoading();
+
+                    if (data.requires_confirmation && data.similares) {
+                        showSimilarityWarning(nombre, data.similares, 'Documento', () => {
+                            showLoading('Agregando documento...');
+                            saveWithForce(true).then(result => {
+                                if (result.success) {
+                                    showNotification('Documento agregado exitosamente', 'success');
+                                    setTimeout(() => location.reload(), 1000);
+                                } else {
+                                    showNotification(result.message || 'Error al agregar', 'error');
+                                }
+                            });
+                        });
+                    } else if (data.success) {
+                        showNotification('Documento agregado exitosamente', 'success');
+                        setTimeout(() => location.reload(), 1000);
+                    } else {
+                        showNotification(data.message || 'Error al agregar', 'error');
+                    }
+                });
+            };
+
+            saveWithForce();
+        } else {
+            alert('Debe ingresar el nombre del documento');
         }
     }
     
@@ -853,7 +1206,7 @@
             direccion: document.getElementById('edit-direccion').value,
             notas: document.getElementById('edit-notas').value
         };
-        
+
         fetch(`/configuracion/${id}`, {
             method: 'PUT',
             headers: {
@@ -867,6 +1220,232 @@
             if (result.success) {
                 location.reload();
             }
+        });
+    }
+
+    // Socios Functions
+    function addSocio() {
+        const modalHtml = `
+            <div id="socioModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                <div class="bg-white dark:bg-gray-800 rounded-lg p-6 max-w-md w-full mx-4">
+                    <h3 class="text-xl font-semibold mb-4" style="color: var(--text-primary);">
+                        <i class="fas fa-handshake mr-2" style="color: var(--accent);"></i>
+                        Agregar Socio
+                    </h3>
+                    <div class="mb-4">
+                        <label class="block mb-2" style="color: var(--text-secondary);">
+                            <i class="fas fa-user mr-1"></i>Nombre:
+                        </label>
+                        <input type="text" id="socio-nombre" class="input-gray w-full" placeholder="Nombre del socio">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block mb-2" style="color: var(--text-secondary);">
+                            <i class="fas fa-percentage mr-1"></i>Porcentaje:
+                        </label>
+                        <input type="number" id="socio-porcentaje" class="input-gray w-full" placeholder="0.00" step="0.01" min="0" max="100">
+                    </div>
+                    <div class="flex justify-end gap-2">
+                        <button onclick="closeSocioModal()" class="btn-gray-outline">
+                            Cancelar
+                        </button>
+                        <button onclick="saveSocio()" class="btn-gray">
+                            <i class="fas fa-save mr-2"></i>Guardar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+    }
+
+    function editSocio(id) {
+        fetch(`/socios`)
+            .then(response => response.json())
+            .then(data => {
+                const socio = data.socios.find(s => s.id === id);
+                if (!socio) return;
+
+                const modalHtml = `
+                    <div id="socioModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                        <div class="bg-white dark:bg-gray-800 rounded-lg p-6 max-w-md w-full mx-4">
+                            <h3 class="text-xl font-semibold mb-4" style="color: var(--text-primary);">
+                                <i class="fas fa-edit mr-2" style="color: var(--accent);"></i>
+                                Editar Socio
+                            </h3>
+                            <div class="mb-4">
+                                <label class="block mb-2" style="color: var(--text-secondary);">
+                                    <i class="fas fa-user mr-1"></i>Nombre:
+                                </label>
+                                <input type="text" id="socio-nombre" class="input-gray w-full" value="${socio.nombre}">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block mb-2" style="color: var(--text-secondary);">
+                                    <i class="fas fa-percentage mr-1"></i>Porcentaje:
+                                </label>
+                                <input type="number" id="socio-porcentaje" class="input-gray w-full" value="${socio.porcentaje}" step="0.01" min="0" max="100">
+                            </div>
+                            <div class="flex justify-end gap-2">
+                                <button onclick="closeSocioModal()" class="btn-gray-outline">
+                                    Cancelar
+                                </button>
+                                <button onclick="updateSocio(${id})" class="btn-gray">
+                                    <i class="fas fa-save mr-2"></i>Actualizar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.body.insertAdjacentHTML('beforeend', modalHtml);
+            });
+    }
+
+    function closeSocioModal() {
+        const modal = document.getElementById('socioModal');
+        if (modal) modal.remove();
+    }
+
+    function saveSocio() {
+        const nombre = document.getElementById('socio-nombre').value.trim();
+        const porcentaje = parseFloat(document.getElementById('socio-porcentaje').value);
+
+        if (!nombre) {
+            alert('El nombre es requerido');
+            return;
+        }
+
+        if (isNaN(porcentaje) || porcentaje < 0 || porcentaje > 100) {
+            alert('El porcentaje debe estar entre 0 y 100');
+            return;
+        }
+
+        fetch('/socios', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+            },
+            body: JSON.stringify({
+                nombre: nombre,
+                porcentaje: porcentaje,
+                activo: true
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                closeSocioModal();
+                location.reload();
+            } else {
+                alert(data.message || 'Error al guardar el socio');
+            }
+        })
+        .catch(error => {
+            alert('Error al guardar el socio');
+            console.error(error);
+        });
+    }
+
+    function updateSocio(id) {
+        const nombre = document.getElementById('socio-nombre').value.trim();
+        const porcentaje = parseFloat(document.getElementById('socio-porcentaje').value);
+
+        if (!nombre) {
+            alert('El nombre es requerido');
+            return;
+        }
+
+        if (isNaN(porcentaje) || porcentaje < 0 || porcentaje > 100) {
+            alert('El porcentaje debe estar entre 0 y 100');
+            return;
+        }
+
+        fetch(`/socios/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+            },
+            body: JSON.stringify({
+                nombre: nombre,
+                porcentaje: porcentaje,
+                activo: true
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                closeSocioModal();
+                location.reload();
+            } else {
+                alert(data.message || 'Error al actualizar el socio');
+            }
+        })
+        .catch(error => {
+            alert('Error al actualizar el socio');
+            console.error(error);
+        });
+    }
+
+    function deleteSocio(id) {
+        const modalHtml = `
+            <div id="deleteSocioModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                <div class="bg-white dark:bg-gray-800 rounded-lg p-6 max-w-md w-full mx-4">
+                    <h3 class="text-xl font-semibold mb-4" style="color: var(--text-primary);">
+                        <i class="fas fa-exclamation-triangle text-red-600 mr-2"></i>
+                        Confirmar eliminación
+                    </h3>
+                    <p class="mb-4" style="color: var(--text-secondary);">
+                        ¿Está seguro que desea eliminar este socio? Esta acción no se puede deshacer.
+                    </p>
+                    <p class="mb-4" style="color: var(--text-secondary);">
+                        Para confirmar, escribe <strong>BORRAR</strong>:
+                    </p>
+                    <input type="text" id="deleteConfirmationSocio" class="input-gray w-full mb-4" placeholder="Escribe BORRAR">
+                    <div class="flex justify-end gap-2">
+                        <button onclick="cancelDeleteSocio()" class="btn-gray-outline">
+                            <i class="fas fa-times mr-2"></i>Cancelar
+                        </button>
+                        <button onclick="confirmDeleteSocio(${id})" class="btn-gray bg-red-600 hover:bg-red-700">
+                            <i class="fas fa-trash mr-2"></i>Eliminar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+    }
+
+    function cancelDeleteSocio() {
+        const modal = document.getElementById('deleteSocioModal');
+        if (modal) modal.remove();
+    }
+
+    function confirmDeleteSocio(id) {
+        const confirmation = document.getElementById('deleteConfirmationSocio').value;
+
+        if (confirmation !== 'BORRAR') {
+            alert('Debes escribir BORRAR para confirmar la eliminación');
+            return;
+        }
+
+        fetch(`/socios/${id}`, {
+            method: 'DELETE',
+            headers: {
+                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                cancelDeleteSocio();
+                location.reload();
+            } else {
+                alert(data.message || 'Error al eliminar el socio');
+            }
+        })
+        .catch(error => {
+            alert('Error al eliminar el socio');
+            console.error(error);
         });
     }
 </script>

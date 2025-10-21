@@ -24,8 +24,22 @@
         </div>
     </div>
 
-    <!-- Stats Cards -->
-    <div class="grid grid-cols-2 lg:grid-cols-6 gap-3 mb-6">
+    <!-- Tabs -->
+    <div class="gray-card mb-6" style="padding: 0;">
+        <div style="display: flex; border-bottom: 2px solid var(--border-primary);">
+            <button id="tab-pagos" class="tab-button active" onclick="switchTab('pagos')" style="flex: 1; padding: 1rem; background: transparent; border: none; color: var(--text-muted); font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.3s;">
+                <i class="fas fa-calendar-check mr-2"></i>Pagos por Realizar
+            </button>
+            <button id="tab-relacion" class="tab-button" onclick="switchTab('relacion')" style="flex: 1; padding: 1rem; background: transparent; border: none; color: var(--text-muted); font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.3s;">
+                <i class="fas fa-link mr-2"></i>RENTAS GENERADAS VS PAGADAS
+            </button>
+        </div>
+    </div>
+
+    <!-- Tab Content: Pagos por Realizar -->
+    <div id="content-pagos" class="tab-content">
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-6 gap-3 mb-6">
         <div class="gray-card" style="border-left: 4px solid #ef4444; padding: 1rem;">
             <div class="text-center">
                 <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 0.5rem;">
@@ -99,7 +113,235 @@
         </div>
     </div>
 
-    <!-- Financial Analytics Dashboard -->
+    <!-- Filters & Search -->
+    <div class="gray-card mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <div>
+                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                    <i class="fas fa-search mr-1"></i>Buscar
+                </label>
+                <input type="text" class="input-gray" id="search_pagos" placeholder="Buscar por concepto, beneficiario..." onkeyup="filtrarPagos()">
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                    <i class="fas fa-calendar mr-1"></i>Fecha desde
+                </label>
+                <input type="date" class="input-gray" id="fecha_desde_pagos" onchange="filtrarPagos()">
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                    <i class="fas fa-calendar-check mr-1"></i>Fecha hasta
+                </label>
+                <input type="date" class="input-gray" id="fecha_hasta_pagos" onchange="filtrarPagos()">
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                    <i class="fas fa-flag mr-1"></i>Estado
+                </label>
+                <select class="input-gray" id="estado_filter_pagos" onchange="filtrarPagos()">
+                    <option value="">Todos</option>
+                    <option value="vencido">Vencido</option>
+                    <option value="hoy">Vence Hoy</option>
+                    <option value="pendiente">Próximo</option>
+                    <option value="pagado">Pagado</option>
+                </select>
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                    <i class="fas fa-tag mr-1"></i>Categoría
+                </label>
+                <select class="input-gray" id="categoria_filter_pagos" onchange="filtrarPagos()">
+                    <option value="">Todas</option>
+                    <option value="renta">Renta</option>
+                    <option value="servicios">Servicios</option>
+                    <option value="nomina">Nómina</option>
+                    <option value="impuestos">Impuestos</option>
+                    <option value="proveedores">Proveedores</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payments Table -->
+    <div class="gray-card">
+        <div class="overflow-x-auto">
+            <table class="gray-table" id="tablaPagos">
+                <thead>
+                    <tr>
+                        <th class="sortable" onclick="sortTablePagos(0)" style="cursor: pointer;">
+                            ID <i class="fas fa-sort" style="opacity: 0.5; font-size: 0.75rem;"></i>
+                        </th>
+                        <th class="sortable" onclick="sortTablePagos(1)" style="cursor: pointer;">
+                            Fecha de Pago <i class="fas fa-sort" style="opacity: 0.5; font-size: 0.75rem;"></i>
+                        </th>
+                        <th class="sortable" onclick="sortTablePagos(2)" style="cursor: pointer;">
+                            Concepto <i class="fas fa-sort" style="opacity: 0.5; font-size: 0.75rem;"></i>
+                        </th>
+                        <th class="sortable" onclick="sortTablePagos(3)" style="cursor: pointer;">
+                            Categoría <i class="fas fa-sort" style="opacity: 0.5; font-size: 0.75rem;"></i>
+                        </th>
+                        <th class="sortable" onclick="sortTablePagos(4)" style="cursor: pointer;">
+                            Beneficiario <i class="fas fa-sort" style="opacity: 0.5; font-size: 0.75rem;"></i>
+                        </th>
+                        <th class="sortable" onclick="sortTablePagos(5)" style="cursor: pointer;">
+                            Importe <i class="fas fa-sort" style="opacity: 0.5; font-size: 0.75rem;"></i>
+                        </th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($pagos as $pago)
+                        <tr class="pago-row" onclick="verDetallePago({{ $pago->id }}, event)" style="cursor: pointer;"
+                            data-pago-id="{{ $pago->id }}"
+                            data-fecha="{{ $pago->fecha_pago->format('Y-m-d') }}"
+                            data-concepto="{{ $pago->concepto }}"
+                            data-beneficiario="{{ $pago->beneficiario ?? '' }}"
+                            data-categoria="{{ $pago->categoria ?? '' }}"
+                            data-importe="{{ $pago->importe }}"
+                            data-estado="{{ $pago->estado }}">
+                            <td>{{ $pago->id }}</td>
+                            <td>
+                                @php
+                                    $fecha = $pago->fecha_pago;
+                                    $hoy = \Carbon\Carbon::today();
+                                    $diasDiff = $fecha->diffInDays($hoy, false);
+                                @endphp
+                                <span style="font-weight: 500;">{{ $fecha->format('d/m/Y') }}</span>
+                                @if($diasDiff > 0)
+                                    <small style="color: #ef4444; display: block;">Vencido hace {{ $diasDiff }} días</small>
+                                @elseif($diasDiff == 0)
+                                    <small style="color: #f59e0b; display: block;">Vence hoy</small>
+                                @else
+                                    <small style="color: var(--text-muted); display: block;">En {{ abs($diasDiff) }} días</small>
+                                @endif
+                            </td>
+                            <td>{{ $pago->concepto }}</td>
+                            <td>
+                                <span class="badge-gray">{{ $pago->categoria ?? 'Sin categoría' }}</span>
+                            </td>
+                            <td>{{ $pago->beneficiario ?? '-' }}</td>
+                            <td style="font-weight: 600; color: var(--text-primary);">
+                                ${{ number_format($pago->importe, 2) }}
+                            </td>
+                            <td>
+                                @if($pago->estado == 'vencido')
+                                    <span style="color: #ef4444; font-weight: 500;">
+                                        <i class="fas fa-exclamation-circle mr-1"></i>Vencido
+                                    </span>
+                                @elseif($pago->estado == 'hoy')
+                                    <span style="color: #f59e0b; font-weight: 500;">
+                                        <i class="fas fa-clock mr-1"></i>Vence Hoy
+                                    </span>
+                                @elseif($pago->estado == 'pendiente')
+                                    <span style="color: var(--accent); font-weight: 500;">
+                                        <i class="fas fa-calendar mr-1"></i>Próximo
+                                    </span>
+                                @else
+                                    <span style="color: #22c55e; font-weight: 500;">
+                                        <i class="fas fa-check-circle mr-1"></i>Pagado
+                                    </span>
+                                @endif
+                            </td>
+                            <td onclick="event.stopPropagation()">
+                                <div class="flex gap-2">
+                                    <button onclick="editarPago({{ $pago->id }})"
+                                            class="text-blue-600 hover:text-blue-800"
+                                            title="Editar"
+                                            style="padding: 0.25rem 0.5rem; background: transparent; border: none; cursor: pointer;">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button onclick="marcarPagado({{ $pago->id }})"
+                                            class="text-green-600 hover:text-green-800"
+                                            title="Marcar como pagado"
+                                            style="padding: 0.25rem 0.5rem; background: transparent; border: none; cursor: pointer;">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button onclick="eliminarPago({{ $pago->id }})"
+                                            class="text-red-600 hover:text-red-800"
+                                            title="Eliminar"
+                                            style="padding: 0.25rem 0.5rem; background: transparent; border: none; cursor: pointer;">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Tab Content: RENTAS GENERADAS VS PAGADAS -->
+<div id="content-relacion" class="tab-content" style="display: none;">
+    <div class="gray-card">
+        <h3 style="color: var(--text-primary); font-weight: 600; font-size: 1.125rem; margin-bottom: 1.5rem;">
+            <i class="fas fa-link mr-2" style="color: var(--accent);"></i>
+            Relación entre Rentas Generadas y Rentas Cobradas
+        </h3>
+
+        <!-- Filters for Relación -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div>
+                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                    <i class="fas fa-calendar mr-1"></i>Mes
+                </label>
+                <select class="input-gray" id="mes_relacion" onchange="cargarRelacionPagos()">
+                    @for($i = 1; $i <= 12; $i++)
+                        <option value="{{ $i }}" {{ $i == date('n') ? 'selected' : '' }}>
+                            {{ DateTime::createFromFormat('!m', $i)->format('F') }}
+                        </option>
+                    @endfor
+                </select>
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                    <i class="fas fa-calendar-alt mr-1"></i>Año
+                </label>
+                <select class="input-gray" id="ano_relacion" onchange="cargarRelacionPagos()">
+                    @for($i = date('Y'); $i >= date('Y') - 5; $i--)
+                        <option value="{{ $i }}">{{ $i }}</option>
+                    @endfor
+                </select>
+            </div>
+            <div class="flex items-end">
+                <button class="btn-gray w-full" onclick="cargarRelacionPagos()">
+                    <i class="fas fa-sync mr-2"></i>
+                    Actualizar
+                </button>
+            </div>
+        </div>
+
+        <!-- Relación Table -->
+        <div class="overflow-x-auto">
+            <table class="gray-table" id="tablaRelacion">
+                <thead>
+                    <tr>
+                        <th>Inmueble</th>
+                        <th>Inquilino</th>
+                        <th>Renta Generada</th>
+                        <th>Fecha Generada</th>
+                        <th>Renta Cobrada</th>
+                        <th>Fecha Cobro</th>
+                        <th>Diferencia</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-relacion">
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                            <i class="fas fa-spinner fa-spin mr-2"></i>
+                            Cargando datos...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+    <!-- Financial Analytics Dashboard (moved down) -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         <!-- Gráfico de Flujo de Caja -->
         <div class="gray-card" style="padding: 1.5rem;">
@@ -206,56 +448,7 @@
         </div>
     </div>
 
-    <!-- Filters -->
-    <div class="gray-card mb-6">
-        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
-            <div>
-                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
-                    <i class="fas fa-calendar mr-1"></i>Fecha desde
-                </label>
-                <input type="date" class="input-gray" id="fecha_desde" value="{{ date('Y-m-d') }}">
-            </div>
-            <div>
-                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
-                    <i class="fas fa-calendar-check mr-1"></i>Fecha hasta
-                </label>
-                <input type="date" class="input-gray" id="fecha_hasta" value="{{ date('Y-m-d') }}">
-            </div>
-            <div>
-                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
-                    <i class="fas fa-flag mr-1"></i>Estado
-                </label>
-                <select class="input-gray" id="estado_filter">
-                    <option value="">Todos</option>
-                    <option value="vencido">Vencido</option>
-                    <option value="hoy">Vence Hoy</option>
-                    <option value="proximo">Próximo</option>
-                    <option value="pagado">Pagado</option>
-                </select>
-            </div>
-            <div>
-                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
-                    <i class="fas fa-tag mr-1"></i>Categoría
-                </label>
-                <select class="input-gray" id="categoria_filter">
-                    <option value="">Todas</option>
-                    <option value="renta">Renta</option>
-                    <option value="servicios">Servicios</option>
-                    <option value="nomina">Nómina</option>
-                    <option value="impuestos">Impuestos</option>
-                    <option value="proveedores">Proveedores</option>
-                </select>
-            </div>
-            <div class="flex items-end">
-                <button class="btn-gray-outline w-full" onclick="aplicarFiltros()">
-                    <i class="fas fa-filter mr-2"></i>
-                    Aplicar
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Provider/Beneficiary Management -->
+    <!-- Provider/Beneficiary Management (moved down) -->
     <div class="gray-card mb-6" style="padding: 1.5rem;">
         <div class="flex justify-between items-center mb-4">
             <h3 style="color: var(--text-primary); font-weight: 600; font-size: 1.125rem;">
@@ -519,107 +712,6 @@
         </div>
     </div>
 
-    <!-- Payments Table -->
-    <div class="gray-card">
-
-        <div class="overflow-x-auto">
-            <table class="gray-table" id="tablaPagos">
-                <thead>
-                    <tr>
-                        <th class="sortable" onclick="sortTablePagos(0)" style="cursor: pointer;">
-                            ID <i class="fas fa-sort" style="opacity: 0.5; font-size: 0.75rem;"></i>
-                        </th>
-                        <th class="sortable" onclick="sortTablePagos(1)" style="cursor: pointer;">
-                            Fecha de Pago <i class="fas fa-sort" style="opacity: 0.5; font-size: 0.75rem;"></i>
-                        </th>
-                        <th class="sortable" onclick="sortTablePagos(2)" style="cursor: pointer;">
-                            Concepto <i class="fas fa-sort" style="opacity: 0.5; font-size: 0.75rem;"></i>
-                        </th>
-                        <th class="sortable" onclick="sortTablePagos(3)" style="cursor: pointer;">
-                            Categoría <i class="fas fa-sort" style="opacity: 0.5; font-size: 0.75rem;"></i>
-                        </th>
-                        <th class="sortable" onclick="sortTablePagos(4)" style="cursor: pointer;">
-                            Beneficiario <i class="fas fa-sort" style="opacity: 0.5; font-size: 0.75rem;"></i>
-                        </th>
-                        <th class="sortable" onclick="sortTablePagos(5)" style="cursor: pointer;">
-                            Importe <i class="fas fa-sort" style="opacity: 0.5; font-size: 0.75rem;"></i>
-                        </th>
-                        <th>Estado</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach($pagos as $pago)
-                        <tr>
-                            <td>{{ $pago->id }}</td>
-                            <td>
-                                @php
-                                    $fecha = $pago->fecha_pago;
-                                    $hoy = \Carbon\Carbon::today();
-                                    $diasDiff = $fecha->diffInDays($hoy, false);
-                                @endphp
-                                <span style="font-weight: 500;">{{ $fecha->format('d/m/Y') }}</span>
-                                @if($diasDiff > 0)
-                                    <small style="color: #ef4444; display: block;">Vencido hace {{ $diasDiff }} días</small>
-                                @elseif($diasDiff == 0)
-                                    <small style="color: #f59e0b; display: block;">Vence hoy</small>
-                                @else
-                                    <small style="color: var(--text-muted); display: block;">En {{ abs($diasDiff) }} días</small>
-                                @endif
-                            </td>
-                            <td>{{ $pago->concepto }}</td>
-                            <td>
-                                <span class="badge-gray">{{ $pago->categoria ?? 'Sin categoría' }}</span>
-                            </td>
-                            <td>{{ $pago->beneficiario ?? '-' }}</td>
-                            <td style="font-weight: 600; color: var(--text-primary);">
-                                ${{ number_format($pago->importe, 2) }}
-                            </td>
-                            <td>
-                                @if($pago->estado == 'vencido')
-                                    <span style="color: #ef4444; font-weight: 500;">
-                                        <i class="fas fa-exclamation-circle mr-1"></i>Vencido
-                                    </span>
-                                @elseif($pago->estado == 'hoy')
-                                    <span style="color: #f59e0b; font-weight: 500;">
-                                        <i class="fas fa-clock mr-1"></i>Vence Hoy
-                                    </span>
-                                @elseif($pago->estado == 'pendiente')
-                                    <span style="color: var(--accent); font-weight: 500;">
-                                        <i class="fas fa-calendar mr-1"></i>Próximo
-                                    </span>
-                                @else
-                                    <span style="color: #22c55e; font-weight: 500;">
-                                        <i class="fas fa-check-circle mr-1"></i>Pagado
-                                    </span>
-                                @endif
-                            </td>
-                            <td>
-                                <div class="flex gap-2">
-                                    <button onclick="marcarPagado({{ $pago->id }})" 
-                                            class="text-green-600 hover:text-green-800"
-                                            title="Marcar como pagado">
-                                        <i class="fas fa-check"></i>
-                                    </button>
-                                    <button onclick="editarPago({{ $pago->id }})" 
-                                            class="text-blue-600 hover:text-blue-800"
-                                            title="Editar">
-                                        <i class="fas fa-edit"></i>
-                                    </button>
-                                    <button onclick="eliminarPago({{ $pago->id }})" 
-                                            class="text-red-600 hover:text-red-800"
-                                            title="Eliminar">
-                                        <i class="fas fa-trash"></i>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
-    </div>
-
     <!-- Modal for Adding Payment -->
     <div id="payment-modal" class="modal-overlay" style="display: none;">
         <div class="modal-content">
@@ -738,6 +830,22 @@
 
 @push('styles')
 <style>
+    /* Tabs styling */
+    .tab-button.active {
+        color: var(--accent) !important;
+        border-bottom-color: var(--accent) !important;
+    }
+
+    /* Table row hover effect */
+    .pago-row:hover {
+        background-color: rgba(139, 92, 246, 0.1) !important;
+        transition: background-color 0.2s ease;
+    }
+
+    .pago-row {
+        transition: background-color 0.2s ease;
+    }
+
     .modal-overlay {
         position: fixed;
         top: 0;
@@ -849,24 +957,26 @@
             icon.className = 'fas fa-sort-down';
             icon.style.opacity = '1';
         }
-        
         // Sort rows
         rows.sort((a, b) => {
-            let aValue = a.cells[columnIndex].textContent.trim();
-            let bValue = b.cells[columnIndex].textContent.trim();
+            let aValue, bValue;
             
-            // Handle numeric values
-            if (columnIndex === 0 || columnIndex === 5) { // ID or Amount
-                aValue = parseFloat(aValue.replace(/[$,]/g, '')) || 0;
-                bValue = parseFloat(bValue.replace(/[$,]/g, '')) || 0;
-            } else if (columnIndex === 1) { // Date
-                const [aDay, aMonth, aYear] = aValue.split('/');
-                const [bDay, bMonth, bYear] = bValue.split('/');
-                aValue = new Date(aYear, aMonth - 1, aDay);
-                bValue = new Date(bYear, bMonth - 1, bDay);
+            // Handle date column using data attribute
+            if (columnIndex === 1) { // Date
+                aValue = new Date(a.dataset.fecha);
+                bValue = new Date(b.dataset.fecha);
+            } else {
+                aValue = a.cells[columnIndex].textContent.trim();
+                bValue = b.cells[columnIndex].textContent.trim();
+                
+                // Handle numeric values
+                if (columnIndex === 0 || columnIndex === 5) { // ID or Amount
+                    aValue = parseFloat(aValue.replace(/[$,]/g, "")) || 0;
+                    bValue = parseFloat(bValue.replace(/[$,]/g, "")) || 0;
+                }
             }
             
-            if (sortDirectionPagos[columnIndex] === 'asc') {
+            if (sortDirectionPagos[columnIndex] === "asc") {
                 if (aValue < bValue) return -1;
                 if (aValue > bValue) return 1;
                 return 0;
@@ -969,10 +1079,213 @@
         }
     }
     
-    function aplicarFiltros() {
-        // TODO: Implement filters
+    // Switch between tabs
+    function switchTab(tabName) {
+        // Hide all tab contents
+        document.querySelectorAll('.tab-content').forEach(content => {
+            content.style.display = 'none';
+        });
+
+        // Remove active class from all tab buttons
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.style.color = 'var(--text-muted)';
+            button.style.borderBottom = '3px solid transparent';
+        });
+
+        // Show selected tab content
+        document.getElementById('content-' + tabName).style.display = 'block';
+
+        // Add active class to selected tab button
+        const activeButton = document.getElementById('tab-' + tabName);
+        activeButton.style.color = 'var(--accent)';
+        activeButton.style.borderBottom = '3px solid var(--accent)';
+
+        // Load data if needed
+        if (tabName === 'relacion') {
+            cargarRelacionPagos();
+        }
     }
-    
+
+    // Filter pagos
+    function filtrarPagos() {
+        const search = document.getElementById('search_pagos').value.toLowerCase();
+        const fechaDesde = document.getElementById('fecha_desde_pagos').value;
+        const fechaHasta = document.getElementById('fecha_hasta_pagos').value;
+        const estado = document.getElementById('estado_filter_pagos').value;
+        const categoria = document.getElementById('categoria_filter_pagos').value;
+
+        const rows = document.querySelectorAll('#tablaPagos tbody tr');
+
+        rows.forEach(row => {
+            const concepto = row.querySelector('td:nth-child(3)').textContent.toLowerCase();
+            const beneficiario = row.querySelector('td:nth-child(5)').textContent.toLowerCase();
+            const rowCategoria = row.dataset.categoria || '';
+            const rowEstado = row.dataset.estado || '';
+            const rowFecha = row.dataset.fecha || '';
+
+            let show = true;
+
+            // Filter by search
+            if (search && !concepto.includes(search) && !beneficiario.includes(search)) {
+                show = false;
+            }
+
+            // Filter by fecha desde
+            if (fechaDesde && rowFecha < fechaDesde) {
+                show = false;
+            }
+
+            // Filter by fecha hasta
+            if (fechaHasta && rowFecha > fechaHasta) {
+                show = false;
+            }
+
+            // Filter by estado
+            if (estado && rowEstado !== estado) {
+                show = false;
+            }
+
+            // Filter by categoria
+            if (categoria && rowCategoria !== categoria) {
+                show = false;
+            }
+
+            row.style.display = show ? '' : 'none';
+        });
+    }
+
+    // Ver detalle de pago al hacer click
+    function verDetallePago(id, event) {
+        // Si se hizo click en la columna de acciones, no mostrar el detalle
+        if (event.target.closest('td:last-child')) {
+            return;
+        }
+
+        const row = event.currentTarget;
+        const fecha = row.dataset.fecha;
+        const concepto = row.dataset.concepto;
+        const beneficiario = row.dataset.beneficiario || 'No especificado';
+        const categoria = row.dataset.categoria || 'Sin categoría';
+        const importe = row.dataset.importe;
+        const estado = row.dataset.estado;
+
+        const modal = document.createElement('div');
+        modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 10000;';
+
+        modal.innerHTML = `
+            <div style="background: var(--bg-primary); border-radius: 12px; padding: 2rem; max-width: 600px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3 style="font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin: 0;">
+                        <i class="fas fa-file-invoice mr-2" style="color: var(--accent);"></i>
+                        Detalle del Pago #${id}
+                    </h3>
+                    <button onclick="this.closest('div[style*=fixed]').remove()"
+                            style="padding: 0.5rem 0.75rem; background: transparent; border: none; color: var(--text-muted); cursor: pointer; border-radius: 6px; transition: all 0.2s; font-size: 1.5rem;"
+                            onmouseover="this.style.background='var(--bg-secondary)'"
+                            onmouseout="this.style.background='transparent'">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <div>
+                        <label style="display: block; color: var(--text-muted); font-size: 0.875rem; margin-bottom: 0.25rem;">Fecha de Pago</label>
+                        <p style="color: var(--text-primary); font-weight: 600; margin: 0;">${new Date(fecha).toLocaleDateString()}</p>
+                    </div>
+                    <div>
+                        <label style="display: block; color: var(--text-muted); font-size: 0.875rem; margin-bottom: 0.25rem;">Importe</label>
+                        <p style="color: var(--text-primary); font-weight: 700; font-size: 1.25rem; margin: 0;">$${parseFloat(importe).toLocaleString('en-US', {minimumFractionDigits: 2})}</p>
+                    </div>
+                    <div style="grid-column: 1 / -1;">
+                        <label style="display: block; color: var(--text-muted); font-size: 0.875rem; margin-bottom: 0.25rem;">Concepto</label>
+                        <p style="color: var(--text-primary); font-weight: 600; margin: 0;">${concepto}</p>
+                    </div>
+                    <div>
+                        <label style="display: block; color: var(--text-muted); font-size: 0.875rem; margin-bottom: 0.25rem;">Beneficiario</label>
+                        <p style="color: var(--text-primary); font-weight: 600; margin: 0;">${beneficiario}</p>
+                    </div>
+                    <div>
+                        <label style="display: block; color: var(--text-muted); font-size: 0.875rem; margin-bottom: 0.25rem;">Categoría</label>
+                        <p style="color: var(--text-primary); font-weight: 600; margin: 0;">${categoria}</p>
+                    </div>
+                    <div style="grid-column: 1 / -1;">
+                        <label style="display: block; color: var(--text-muted); font-size: 0.875rem; margin-bottom: 0.25rem;">Estado</label>
+                        <p style="color: var(--text-primary); font-weight: 600; margin: 0; text-transform: capitalize;">${estado}</p>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-primary); display: flex; justify-content: flex-end; gap: 0.75rem;">
+                    <button onclick="this.closest('div[style*=fixed]').remove()"
+                            style="padding: 0.75rem 1.5rem; background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-primary); border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.2s;"
+                            onmouseover="this.style.background='var(--bg-tertiary)'"
+                            onmouseout="this.style.background='var(--bg-secondary)'">
+                        Cerrar
+                    </button>
+                    <button onclick="this.closest('div[style*=fixed]').remove(); editarPago(${id});"
+                            style="padding: 0.75rem 1.5rem; background: #8b5cf6; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.2s;"
+                            onmouseover="this.style.background='#7c3aed'"
+                            onmouseout="this.style.background='#8b5cf6'">
+                        <i class="fas fa-edit mr-2"></i>
+                        Editar
+                    </button>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(modal);
+    }
+
+    // Cargar relación de pagos (rentas generadas vs cobradas)
+    function cargarRelacionPagos() {
+        const mes = document.getElementById('mes_relacion').value;
+        const ano = document.getElementById('ano_relacion').value;
+
+        const tbody = document.getElementById('tbody-relacion');
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 2rem; color: var(--text-muted);"><i class="fas fa-spinner fa-spin mr-2"></i>Cargando datos...</td></tr>';
+
+        // Fetch data from backend
+        fetch(`/api/relacion-rentas?mes=${mes}&ano=${ano}`, {
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success && data.relaciones.length > 0) {
+                tbody.innerHTML = data.relaciones.map(rel => {
+                    const diferencia = rel.renta_cobrada - rel.renta_generada;
+                    const estadoColor = rel.estado === 'cobrado' ? '#22c55e' : (rel.estado === 'parcial' ? '#f59e0b' : '#ef4444');
+                    const estadoTexto = rel.estado === 'cobrado' ? 'Cobrado' : (rel.estado === 'parcial' ? 'Parcial' : 'Pendiente');
+
+                    return `
+                        <tr>
+                            <td>${rel.inmueble}</td>
+                            <td>${rel.inquilino}</td>
+                            <td style="font-weight: 600;">$${parseFloat(rel.renta_generada).toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
+                            <td>${rel.fecha_generada}</td>
+                            <td style="font-weight: 600; color: ${rel.renta_cobrada > 0 ? '#22c55e' : 'var(--text-muted)'};">
+                                $${parseFloat(rel.renta_cobrada).toLocaleString('en-US', {minimumFractionDigits: 2})}
+                            </td>
+                            <td>${rel.fecha_cobro || '-'}</td>
+                            <td style="font-weight: 600; color: ${diferencia >= 0 ? '#22c55e' : '#ef4444'};">
+                                ${diferencia >= 0 ? '+' : ''}$${Math.abs(diferencia).toLocaleString('en-US', {minimumFractionDigits: 2})}
+                            </td>
+                            <td>
+                                <span style="color: ${estadoColor}; font-weight: 500;">
+                                    <i class="fas fa-circle mr-1" style="font-size: 0.5rem;"></i>${estadoTexto}
+                                </span>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            } else {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 2rem; color: var(--text-muted);">No se encontraron datos para este período</td></tr>';
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 2rem; color: #ef4444;">Error al cargar los datos</td></tr>';
+        });
+    }
+
     function exportPayments() {
         alert('Exportando pagos pendientes (próximamente)');
     }

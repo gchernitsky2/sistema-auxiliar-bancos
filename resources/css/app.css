@@ -9,6 +9,9 @@
 @import './professional-banking.css';
 @import './modern-dark.css';
 
+/* ULTRA AGGRESSIVE ZERO SPACING - IMPORTADO AL FINAL PARA MÁXIMA PRIORIDAD */
+@import './zero-spacing.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

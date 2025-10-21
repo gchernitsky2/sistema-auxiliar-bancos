@@ -1,0 +1,291 @@
+/**
+ * Estilos para Modal Flotante y Movible
+ */
+
+.floating-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 9998;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.floating-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    transform: translate(100px, 100px) scale(0.9);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.floating-modal.show {
+    opacity: 1;
+    transform: translate(var(--x, 100px), var(--y, 100px)) scale(1);
+}
+
+/* Header del modal */
+.floating-modal-header {
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+}
+
+.floating-modal-header h3 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.floating-modal-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 1rem;
+}
+
+.floating-modal-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* Contenido del modal */
+.floating-modal-content {
+    flex: 1;
+    padding: 0;
+    overflow-y: auto;
+    max-height: calc(80vh - 180px);
+}
+
+.floating-modal-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.floating-modal-content::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.floating-modal-content::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.floating-modal-content::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Footer del modal */
+.floating-modal-footer {
+    padding: 1rem 1.5rem;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.floating-modal-btn {
+    padding: 0.625rem 1.25rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.floating-modal-btn.btn-primary {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.floating-modal-btn.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.floating-modal-btn.btn-primary:active {
+    transform: translateY(0);
+}
+
+.floating-modal-btn.btn-secondary {
+    background: white;
+    color: #64748b;
+    border: 2px solid #e2e8f0;
+}
+
+.floating-modal-btn.btn-secondary:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.floating-modal-btn.btn-danger {
+    background: #ef4444;
+    color: white;
+}
+
+.floating-modal-btn.btn-danger:hover {
+    background: #dc2626;
+    transform: translateY(-1px);
+}
+
+.floating-modal-btn.btn-success {
+    background: #10b981;
+    color: white;
+}
+
+.floating-modal-btn.btn-success:hover {
+    background: #059669;
+    transform: translateY(-1px);
+}
+
+/* Botón flotante para abrir el modal */
+.floating-action-button {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 16px rgba(139, 92, 246, 0.4);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 9997;
+}
+
+.floating-action-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 24px rgba(139, 92, 246, 0.5);
+}
+
+.floating-action-button:active {
+    transform: scale(0.95);
+}
+
+/* Tooltip para el botón flotante */
+.floating-action-button::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    right: 70px;
+    background: #1e293b;
+    color: white;
+    padding: 0.5rem 0.875rem;
+    border-radius: 6px;
+    font-size: 0.813rem;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+.floating-action-button:hover::before {
+    opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .floating-modal {
+        width: 95% !important;
+        max-width: 95%;
+        left: 50% !important;
+        top: 50% !important;
+        transform: translate(-50%, -50%) !important;
+    }
+
+    .floating-modal.show {
+        transform: translate(-50%, -50%) scale(1) !important;
+    }
+
+    .floating-modal-header {
+        padding: 1rem;
+    }
+
+    .floating-modal-content {
+        max-height: calc(80vh - 160px);
+    }
+
+    .floating-modal-footer {
+        padding: 0.875rem;
+        flex-direction: column;
+    }
+
+    .floating-modal-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .floating-action-button {
+        width: 54px;
+        height: 54px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 1.25rem;
+    }
+
+    .floating-action-button::before {
+        display: none;
+    }
+}
+
+/* Animaciones */
+@keyframes slideInFromTop {
+    from {
+        opacity: 0;
+        transform: translate(var(--x, 100px), calc(var(--y, 100px) - 20px)) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translate(var(--x, 100px), var(--y, 100px)) scale(1);
+    }
+}
+
+/* Estilo para cuando se está arrastrando */
+.floating-modal.dragging {
+    cursor: move;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+}
+
+/* Estilos de impresión */
+@media print {
+    .floating-modal,
+    .floating-modal-overlay,
+    .floating-action-button {
+        display: none !important;
+    }
+}

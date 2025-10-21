@@ -82,6 +82,7 @@
                             <th>Tipo</th>
                             <th>Saldo Inicial</th>
                             <th>Estado</th>
+                            <th>Cuenta por Defecto</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
@@ -112,6 +113,13 @@
                                             Inactiva
                                         </span>
                                     @endif
+                                </td>
+                                <td class="text-center">
+                                    <input type="checkbox"
+                                           class="w-5 h-5 text-blue-600 cursor-pointer"
+                                           {{ $cuenta->es_cuenta_por_defecto ? 'checked' : '' }}
+                                           onchange="toggleCuentaPorDefecto({{ $cuenta->id }}, this.checked)"
+                                           title="Marcar como cuenta por defecto">
                                 </td>
                                 <td class="actions">
                                     <div class="flex gap-2">
@@ -154,4 +162,44 @@
             </div>
         @endif
     </div>
+
+    <script>
+    function toggleCuentaPorDefecto(cuentaId, isChecked) {
+        fetch(`/cuentas/${cuentaId}/set-por-defecto`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            },
+            body: JSON.stringify({ es_cuenta_por_defecto: isChecked })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if(data.success) {
+                // Si se marcó como por defecto, desmarcar todos los demás checkboxes
+                if(isChecked) {
+                    document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                        if(checkbox.onchange && checkbox.onchange.toString().includes('toggleCuentaPorDefecto')) {
+                            if(!checkbox.onchange.toString().includes(`${cuentaId},`)) {
+                                checkbox.checked = false;
+                            }
+                        }
+                    });
+                }
+                // Mostrar mensaje de éxito
+                alert(data.message || 'Cuenta actualizada correctamente');
+            } else {
+                alert('Error al actualizar la cuenta');
+                // Revertir el checkbox
+                event.target.checked = !isChecked;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error al actualizar la cuenta');
+            // Revertir el checkbox
+            event.target.checked = !isChecked;
+        });
+    }
+    </script>
 @endsection

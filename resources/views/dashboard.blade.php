@@ -60,8 +60,54 @@
                 </div>
             </div>
 
+            <!-- Acciones Rápidas - Estilo Property Sync -->
+            <div class="mt-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Acciones Rápidas</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <!-- Nueva Propiedad -->
+                    <a href="{{ route('propiedades.create') }}" class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-all duration-300 border-2 border-orange-200 hover:border-orange-400 group">
+                        <div class="flex flex-col items-center text-center space-y-4">
+                            <div class="w-16 h-16 rounded-full bg-orange-100 group-hover:bg-orange-500 flex items-center justify-center transition-colors duration-300">
+                                <i class="fas fa-plus text-orange-600 group-hover:text-white text-2xl transition-colors duration-300"></i>
+                            </div>
+                            <span class="font-semibold text-gray-900">Nueva Propiedad</span>
+                        </div>
+                    </a>
+
+                    <!-- Nuevo Inquilino -->
+                    <a href="{{ route('inquilinos.create') }}" class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-all duration-300 border-2 border-teal-200 hover:border-teal-400 group">
+                        <div class="flex flex-col items-center text-center space-y-4">
+                            <div class="w-16 h-16 rounded-full bg-teal-100 group-hover:bg-teal-600 flex items-center justify-center transition-colors duration-300">
+                                <i class="fas fa-user-plus text-teal-600 group-hover:text-white text-2xl transition-colors duration-300"></i>
+                            </div>
+                            <span class="font-semibold text-gray-900">Nuevo Inquilino</span>
+                        </div>
+                    </a>
+
+                    <!-- Registrar Pago -->
+                    <a href="{{ route('movimientos.create') }}" class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-all duration-300 border-2 border-blue-200 hover:border-blue-400 group">
+                        <div class="flex flex-col items-center text-center space-y-4">
+                            <div class="w-16 h-16 rounded-full bg-blue-100 group-hover:bg-blue-600 flex items-center justify-center transition-colors duration-300">
+                                <i class="fas fa-credit-card text-blue-600 group-hover:text-white text-2xl transition-colors duration-300"></i>
+                            </div>
+                            <span class="font-semibold text-gray-900">Registrar Pago</span>
+                        </div>
+                    </a>
+
+                    <!-- Nueva Solicitud -->
+                    <a href="{{ route('solicitudes.create') }}" class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-all duration-300 border-2 border-amber-200 hover:border-amber-400 group">
+                        <div class="flex flex-col items-center text-center space-y-4">
+                            <div class="w-16 h-16 rounded-full bg-amber-100 group-hover:bg-amber-600 flex items-center justify-center transition-colors duration-300">
+                                <i class="fas fa-wrench text-amber-600 group-hover:text-white text-2xl transition-colors duration-300"></i>
+                            </div>
+                            <span class="font-semibold text-gray-900">Nueva Solicitud</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
             <!-- Tablas -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
                 <!-- Cuentas Bancarias -->
                 <div class="bg-surface card-shadow rounded-xl overflow-hidden">
                     <div class="gradient-header p-4">

@@ -1,607 +1,422 @@
 @extends('layouts.app-gray')
 
+@section('title', 'Flujo de Caja')
+
 @section('content')
-    <!-- Header -->
-    <div class="mb-6">
-        <h2 class="text-2xl font-semibold" style="color: var(--text-primary);">
-            <i class="fas fa-chart-line mr-2" style="color: var(--accent);"></i>
-            Flujo y Proyecciones Financieras
-        </h2>
-        <p style="color: var(--text-muted); margin-top: 0.25rem;">
-            Análisis de flujo de efectivo y proyecciones mensuales y anuales
-        </p>
+<style>
+    .card-modern {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .balance-card {
+        padding: 2rem;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .balance-label {
+        font-size: 0.9rem;
+        opacity: 0.9;
+        margin-bottom: 0.5rem;
+    }
+
+    .balance-amount {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin: 0.5rem 0;
+    }
+
+    .accordion {
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        overflow: hidden;
+    }
+
+    .accordion-header {
+        padding: 1.25rem 1.5rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 700;
+        transition: all 0.3s;
+        user-select: none;
+    }
+
+    .accordion-header:hover {
+        background: #f8fafc;
+    }
+
+    .accordion-header.ingreso {
+        background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+        color: #047857;
+    }
+
+    .accordion-header.egreso {
+        background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+        color: #c2410c;
+    }
+
+    .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+
+    .accordion-content.open {
+        max-height: 2000px;
+    }
+
+    .accordion-body {
+        padding: 1.5rem;
+        background: #fafafa;
+    }
+
+    .movement-item {
+        display: grid;
+        grid-template-columns: 100px 1fr 150px 120px;
+        gap: 1rem;
+        padding: 0.75rem 1rem;
+        background: white;
+        border-radius: 8px;
+        margin-bottom: 0.5rem;
+        align-items: center;
+        border-left: 4px solid transparent;
+        transition: all 0.2s;
+    }
+
+    .movement-item:hover {
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        transform: translateX(4px);
+    }
+
+    .movement-item.ingreso {
+        border-left-color: #10b981;
+    }
+
+    .movement-item.egreso {
+        border-left-color: #ef4444;
+    }
+
+    .filter-input {
+        padding: 0.5rem;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 0.9rem;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+        color: white;
+        border: none;
+        padding: 0.6rem 1.2rem;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    }
+
+    .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+
+    .summary-card {
+        padding: 1.5rem;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .summary-card.inicial {
+        background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+        border: 2px solid #6366f1;
+    }
+
+    .summary-card.ingresos {
+        background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+        border: 2px solid #10b981;
+    }
+
+    .summary-card.egresos {
+        background: linear-gradient(135deg, #fee2e2, #fecaca);
+        border: 2px solid #ef4444;
+    }
+
+    .summary-card.final {
+        background: linear-gradient(135deg, #fef3c7, #fde68a);
+        border: 2px solid #f59e0b;
+    }
+
+    .summary-amount {
+        font-size: 2rem;
+        font-weight: 800;
+        margin: 0.5rem 0;
+    }
+
+    .chevron {
+        transition: transform 0.3s;
+    }
+
+    .chevron.rotate {
+        transform: rotate(180deg);
+    }
+</style>
+
+<div style="padding: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <div>
+            <h1 style="font-size: 2rem; font-weight: 700; color: #1e293b; margin: 0;">
+                <i class="fas fa-chart-line"></i> Flujo de Caja
+            </h1>
+            <p style="color: #64748b; margin-top: 0.5rem;">Análisis detallado de ingresos y egresos del mes</p>
+        </div>
+        <button onclick="exportarFlujo()" class="btn-primary">
+            <i class="fas fa-download"></i> Exportar
+        </button>
     </div>
 
-    @php
-        use App\Models\Movimiento;
-        use App\Models\CuentaBancaria;
-        use Carbon\Carbon;
-        
-        $saldoActual = CuentaBancaria::sum('saldo_actual');
-        $hoy = Carbon::now();
-        
-        // Datos para proyección mensual
-        $mesActual = $hoy->month;
-        $anioActual = $hoy->year;
-        
-        // Calcular promedio de ingresos y egresos de los últimos 3 meses
-        $inicioAnalisis = $hoy->copy()->subMonths(3)->startOfMonth();
-        
-        $ingresosPromedio = Movimiento::where('tipo', 'abono')
-            ->where('fecha_movimiento', '>=', $inicioAnalisis)
-            ->avg('monto') ?? 0;
-            
-        $egresosPromedio = Movimiento::where('tipo', 'cargo')
-            ->where('fecha_movimiento', '>=', $inicioAnalisis)
-            ->avg('monto') ?? 0;
-    @endphp
+    <!-- Filtros -->
+    <div class="card-modern">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+            <select class="filter-input" id="filtroMes" onchange="cargarFlujo()">
+                <option value="1">Enero</option>
+                <option value="2">Febrero</option>
+                <option value="3">Marzo</option>
+                <option value="4">Abril</option>
+                <option value="5">Mayo</option>
+                <option value="6">Junio</option>
+                <option value="7">Julio</option>
+                <option value="8">Agosto</option>
+                <option value="9">Septiembre</option>
+                <option value="10">Octubre</option>
+                <option value="11">Noviembre</option>
+                <option value="12">Diciembre</option>
+            </select>
 
-    <!-- Tabs -->
-    <div class="mb-6">
-        <div class="border-b border-gray-200">
-            <nav class="-mb-px flex space-x-8" aria-label="Tabs">
-                <button onclick="switchTab('mensual')" id="tab-mensual" 
-                        class="tab-active py-2 px-1 border-b-2 font-medium text-sm"
-                        style="border-color: var(--accent); color: var(--text-primary);">
-                    <i class="fas fa-calendar-alt mr-2"></i>
-                    Proyección Mensual
-                </button>
-                <button onclick="switchTab('anual')" id="tab-anual" 
-                        class="py-2 px-1 border-b-2 border-transparent font-medium text-sm hover:border-gray-300"
-                        style="color: var(--text-muted);">
-                    <i class="fas fa-calendar mr-2"></i>
-                    Proyección Anual
-                </button>
-            </nav>
-        </div>
-    </div>
+            <select class="filter-input" id="filtroAnio" onchange="cargarFlujo()">
+                <option value="2024">2024</option>
+                <option value="2025" selected>2025</option>
+                <option value="2026">2026</option>
+            </select>
 
-    <!-- Proyección Mensual Tab -->
-    <div id="content-mensual" class="tab-content">
-        <!-- Resumen del Mes Actual -->
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-            @php
-                $inicioMes = $hoy->copy()->startOfMonth();
-                $finMes = $hoy->copy()->endOfMonth();
-                
-                $ingresosMes = Movimiento::where('tipo', 'abono')
-                    ->whereBetween('fecha_movimiento', [$inicioMes, $finMes])
-                    ->sum('monto') ?? 0;
-                    
-                $egresosMes = Movimiento::where('tipo', 'cargo')
-                    ->whereBetween('fecha_movimiento', [$inicioMes, $finMes])
-                    ->sum('monto') ?? 0;
-                    
-                $flujoNetoMes = $ingresosMes - $egresosMes;
-                $saldoProyectadoMes = $saldoActual + $flujoNetoMes;
-            @endphp
-            
-            <div class="gray-card" style="border-left: 4px solid var(--primary);">
-                <div>
-                    <p style="color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase;">
-                        Mes Actual
-                    </p>
-                    <p style="color: var(--text-primary); font-size: 1.5rem; font-weight: 600;">
-                        {{ $hoy->format('F Y') }}
-                    </p>
-                    <p style="color: var(--text-muted); font-size: 0.75rem;">
-                        Día {{ $hoy->day }} de {{ $finMes->day }}
-                    </p>
-                </div>
-            </div>
-            
-            <div class="gray-card" style="border-left: 4px solid #22c55e;">
-                <div>
-                    <p style="color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase;">
-                        Ingresos del Mes
-                    </p>
-                    <p style="color: #22c55e; font-size: 1.5rem; font-weight: 600;">
-                        ${{ number_format($ingresosMes, 2) }}
-                    </p>
-                    <p style="color: var(--text-muted); font-size: 0.75rem;">
-                        Promedio: ${{ number_format($ingresosPromedio, 0) }}
-                    </p>
-                </div>
-            </div>
-            
-            <div class="gray-card" style="border-left: 4px solid #ef4444;">
-                <div>
-                    <p style="color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase;">
-                        Egresos del Mes
-                    </p>
-                    <p style="color: #ef4444; font-size: 1.5rem; font-weight: 600;">
-                        ${{ number_format($egresosMes, 2) }}
-                    </p>
-                    <p style="color: var(--text-muted); font-size: 0.75rem;">
-                        Promedio: ${{ number_format($egresosPromedio, 0) }}
-                    </p>
-                </div>
-            </div>
-            
-            <div class="gray-card" style="border-left: 4px solid {{ $flujoNetoMes >= 0 ? '#3b82f6' : '#f59e0b' }};">
-                <div>
-                    <p style="color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase;">
-                        Flujo Neto
-                    </p>
-                    <p style="color: {{ $flujoNetoMes >= 0 ? '#3b82f6' : '#f59e0b' }}; font-size: 1.5rem; font-weight: 600;">
-                        ${{ number_format(abs($flujoNetoMes), 2) }}
-                    </p>
-                    <p style="color: var(--text-muted); font-size: 0.75rem;">
-                        {{ $flujoNetoMes >= 0 ? 'Positivo' : 'Negativo' }}
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Proyección Próximos 6 Meses -->
-        <div class="gray-card mb-6">
-            <h3 class="text-lg font-semibold mb-4" style="color: var(--text-primary);">
-                <i class="fas fa-forward mr-2" style="color: var(--accent);"></i>
-                Proyección Próximos 6 Meses
-            </h3>
-            
-            <div class="overflow-x-auto">
-                <table class="gray-table">
-                    <thead>
-                        <tr>
-                            <th>Mes</th>
-                            <th>Ingresos Proyectados</th>
-                            <th>Egresos Proyectados</th>
-                            <th>Flujo Neto</th>
-                            <th>Saldo Proyectado</th>
-                            <th>Variación</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @php
-                            $saldoProyectado = $saldoActual;
-                            $meses = [];
-                            
-                            // Calcular promedios históricos por mes
-                            for ($i = 1; $i <= 6; $i++) {
-                                $mes = $hoy->copy()->addMonths($i);
-                                
-                                // Usar datos históricos del mismo mes del año anterior
-                                $mesAnterior = $mes->copy()->subYear();
-                                $ingresosHistoricos = Movimiento::where('tipo', 'abono')
-                                    ->whereMonth('fecha_movimiento', $mes->month)
-                                    ->whereYear('fecha_movimiento', $mesAnterior->year)
-                                    ->sum('monto');
-                                    
-                                $egresosHistoricos = Movimiento::where('tipo', 'cargo')
-                                    ->whereMonth('fecha_movimiento', $mes->month)
-                                    ->whereYear('fecha_movimiento', $mesAnterior->year)
-                                    ->sum('monto');
-                                
-                                // Si no hay datos históricos, usar promedio general
-                                $ingresosProyectados = $ingresosHistoricos ?: ($ingresosPromedio * 30);
-                                $egresosProyectados = $egresosHistoricos ?: ($egresosPromedio * 30);
-                                
-                                // Aplicar factor de crecimiento del 3%
-                                $ingresosProyectados *= 1.03;
-                                $egresosProyectados *= 1.02;
-                                
-                                $flujoNeto = $ingresosProyectados - $egresosProyectados;
-                                $saldoProyectado += $flujoNeto;
-                                
-                                $meses[] = [
-                                    'mes' => $mes,
-                                    'ingresos' => $ingresosProyectados,
-                                    'egresos' => $egresosProyectados,
-                                    'flujo' => $flujoNeto,
-                                    'saldo' => $saldoProyectado
-                                ];
-                            }
-                        @endphp
-                        
-                        @foreach($meses as $index => $proyeccion)
-                            <tr>
-                                <td style="font-weight: 600;">
-                                    {{ $proyeccion['mes']->format('M Y') }}
-                                </td>
-                                <td style="color: #22c55e;">
-                                    ${{ number_format($proyeccion['ingresos'], 2) }}
-                                </td>
-                                <td style="color: #ef4444;">
-                                    ${{ number_format($proyeccion['egresos'], 2) }}
-                                </td>
-                                <td style="color: {{ $proyeccion['flujo'] >= 0 ? '#3b82f6' : '#f59e0b' }}; font-weight: 600;">
-                                    {{ $proyeccion['flujo'] >= 0 ? '+' : '-' }}${{ number_format(abs($proyeccion['flujo']), 2) }}
-                                </td>
-                                <td style="font-weight: 600;">
-                                    ${{ number_format($proyeccion['saldo'], 2) }}
-                                </td>
-                                <td>
-                                    @php
-                                        $variacion = $index == 0 
-                                            ? (($proyeccion['saldo'] - $saldoActual) / $saldoActual) * 100
-                                            : (($proyeccion['saldo'] - $meses[$index-1]['saldo']) / $meses[$index-1]['saldo']) * 100;
-                                    @endphp
-                                    <span style="color: {{ $variacion >= 0 ? '#22c55e' : '#ef4444' }};">
-                                        <i class="fas fa-{{ $variacion >= 0 ? 'arrow-up' : 'arrow-down' }}"></i>
-                                        {{ number_format(abs($variacion), 1) }}%
-                                    </span>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- Gráfico de Proyección Mensual -->
-        <div class="gray-card">
-            <h3 class="text-lg font-semibold mb-4" style="color: var(--text-primary);">
-                <i class="fas fa-chart-area mr-2" style="color: var(--accent);"></i>
-                Gráfico de Proyección Mensual
-            </h3>
-            <div style="position: relative; height: 300px;">
-                <canvas id="chartMensual"></canvas>
-            </div>
+            <select class="filter-input" id="filtroCuenta" onchange="cargarFlujo()">
+                <option value="">Todas las cuentas</option>
+            </select>
         </div>
     </div>
 
-    <!-- Proyección Anual Tab -->
-    <div id="content-anual" class="tab-content hidden">
-        <!-- Resumen Anual -->
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-            @php
-                $inicioAnio = Carbon::now()->startOfYear();
-                $finAnio = Carbon::now()->endOfYear();
-                
-                $ingresosAnio = Movimiento::where('tipo', 'abono')
-                    ->whereBetween('fecha_movimiento', [$inicioAnio, $finAnio])
-                    ->sum('monto') ?? 0;
-                    
-                $egresosAnio = Movimiento::where('tipo', 'cargo')
-                    ->whereBetween('fecha_movimiento', [$inicioAnio, $finAnio])
-                    ->sum('monto') ?? 0;
-                    
-                $flujoNetoAnio = $ingresosAnio - $egresosAnio;
-            @endphp
-            
-            <div class="gray-card" style="border-left: 4px solid var(--primary);">
-                <div>
-                    <p style="color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase;">
-                        Año Actual
-                    </p>
-                    <p style="color: var(--text-primary); font-size: 1.5rem; font-weight: 600;">
-                        {{ $anioActual }}
-                    </p>
-                    <p style="color: var(--text-muted); font-size: 0.75rem;">
-                        {{ $hoy->format('d M') }}
-                    </p>
-                </div>
-            </div>
-            
-            <div class="gray-card" style="border-left: 4px solid #22c55e;">
-                <div>
-                    <p style="color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase;">
-                        Ingresos Acumulados
-                    </p>
-                    <p style="color: #22c55e; font-size: 1.5rem; font-weight: 600;">
-                        ${{ number_format($ingresosAnio, 0) }}
-                    </p>
-                    <p style="color: var(--text-muted); font-size: 0.75rem;">
-                        {{ $hoy->format('M') }} YTD
-                    </p>
-                </div>
-            </div>
-            
-            <div class="gray-card" style="border-left: 4px solid #ef4444;">
-                <div>
-                    <p style="color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase;">
-                        Egresos Acumulados
-                    </p>
-                    <p style="color: #ef4444; font-size: 1.5rem; font-weight: 600;">
-                        ${{ number_format($egresosAnio, 0) }}
-                    </p>
-                    <p style="color: var(--text-muted); font-size: 0.75rem;">
-                        {{ $hoy->format('M') }} YTD
-                    </p>
-                </div>
-            </div>
-            
-            <div class="gray-card" style="border-left: 4px solid {{ $flujoNetoAnio >= 0 ? '#3b82f6' : '#f59e0b' }};">
-                <div>
-                    <p style="color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase;">
-                        Balance Anual
-                    </p>
-                    <p style="color: {{ $flujoNetoAnio >= 0 ? '#3b82f6' : '#f59e0b' }}; font-size: 1.5rem; font-weight: 600;">
-                        ${{ number_format(abs($flujoNetoAnio), 0) }}
-                    </p>
-                    <p style="color: var(--text-muted); font-size: 0.75rem;">
-                        {{ $flujoNetoAnio >= 0 ? 'Positivo' : 'Negativo' }}
-                    </p>
-                </div>
-            </div>
+    <!-- Resumen -->
+    <div class="summary-grid">
+        <div class="summary-card inicial">
+            <div class="balance-label">💰 Saldo Inicial</div>
+            <div class="summary-amount" style="color: #6366f1;">$<span id="saldoInicial">0.00</span></div>
+            <small style="font-weight: 600;">Al inicio del mes</small>
         </div>
-
-        <!-- Proyección por Trimestre -->
-        <div class="gray-card mb-6">
-            <h3 class="text-lg font-semibold mb-4" style="color: var(--text-primary);">
-                <i class="fas fa-calendar-check mr-2" style="color: var(--accent);"></i>
-                Proyección por Trimestre - Año {{ $anioActual + 1 }}
-            </h3>
-            
-            <div class="overflow-x-auto">
-                <table class="gray-table">
-                    <thead>
-                        <tr>
-                            <th>Trimestre</th>
-                            <th>Meses</th>
-                            <th>Ingresos Proyectados</th>
-                            <th>Egresos Proyectados</th>
-                            <th>Flujo Neto</th>
-                            <th>% Margen</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @php
-                            $trimestres = [
-                                'Q1' => ['meses' => 'Ene-Feb-Mar', 'factor' => 1.0],
-                                'Q2' => ['meses' => 'Abr-May-Jun', 'factor' => 1.05],
-                                'Q3' => ['meses' => 'Jul-Ago-Sep', 'factor' => 0.95],
-                                'Q4' => ['meses' => 'Oct-Nov-Dic', 'factor' => 1.10]
-                            ];
-                            
-                            $ingresosTrimestralBase = $ingresosPromedio * 90;
-                            $egresosTrimestralBase = $egresosPromedio * 90;
-                        @endphp
-                        
-                        @foreach($trimestres as $q => $data)
-                            @php
-                                $ingresosQ = $ingresosTrimestralBase * $data['factor'] * 1.05;
-                                $egresosQ = $egresosTrimestralBase * $data['factor'] * 1.03;
-                                $flujoQ = $ingresosQ - $egresosQ;
-                                $margen = ($flujoQ / $ingresosQ) * 100;
-                            @endphp
-                            <tr>
-                                <td style="font-weight: 600;">
-                                    {{ $q }} {{ $anioActual + 1 }}
-                                </td>
-                                <td>
-                                    {{ $data['meses'] }}
-                                </td>
-                                <td style="color: #22c55e;">
-                                    ${{ number_format($ingresosQ, 0) }}
-                                </td>
-                                <td style="color: #ef4444;">
-                                    ${{ number_format($egresosQ, 0) }}
-                                </td>
-                                <td style="color: {{ $flujoQ >= 0 ? '#3b82f6' : '#f59e0b' }}; font-weight: 600;">
-                                    {{ $flujoQ >= 0 ? '+' : '-' }}${{ number_format(abs($flujoQ), 0) }}
-                                </td>
-                                <td>
-                                    <span style="color: {{ $margen >= 0 ? '#22c55e' : '#ef4444' }};">
-                                        {{ number_format($margen, 1) }}%
-                                    </span>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                    <tfoot style="background: var(--bg-hover);">
-                        <tr>
-                            <td colspan="2" style="font-weight: 700;">TOTAL PROYECTADO</td>
-                            <td style="color: #22c55e; font-weight: 700;">
-                                ${{ number_format($ingresosTrimestralBase * 4 * 1.05, 0) }}
-                            </td>
-                            <td style="color: #ef4444; font-weight: 700;">
-                                ${{ number_format($egresosTrimestralBase * 4 * 1.03, 0) }}
-                            </td>
-                            <td style="color: #3b82f6; font-weight: 700;">
-                                ${{ number_format(($ingresosTrimestralBase * 4 * 1.05) - ($egresosTrimestralBase * 4 * 1.03), 0) }}
-                            </td>
-                            <td style="font-weight: 700;">
-                                @php
-                                    $totalIngresos = $ingresosTrimestralBase * 4 * 1.05;
-                                    $totalEgresos = $egresosTrimestralBase * 4 * 1.03;
-                                    $margenTotal = (($totalIngresos - $totalEgresos) / $totalIngresos) * 100;
-                                @endphp
-                                <span style="color: {{ $margenTotal >= 0 ? '#22c55e' : '#ef4444' }};">
-                                    {{ number_format($margenTotal, 1) }}%
-                                </span>
-                            </td>
-                        </tr>
-                    </tfoot>
-                </table>
-            </div>
+        <div class="summary-card ingresos">
+            <div class="balance-label">📈 Ingresos</div>
+            <div class="summary-amount" style="color: #10b981;">$<span id="totalIngresos">0.00</span></div>
+            <small style="font-weight: 600;"><span id="cantidadIngresos">0</span> movimientos</small>
         </div>
+        <div class="summary-card egresos">
+            <div class="balance-label">📉 Egresos</div>
+            <div class="summary-amount" style="color: #ef4444;">$<span id="totalEgresos">0.00</span></div>
+            <small style="font-weight: 600;"><span id="cantidadEgresos">0</span> movimientos</small>
+        </div>
+        <div class="summary-card final">
+            <div class="balance-label">💵 Saldo Final</div>
+            <div class="summary-amount" style="color: #f59e0b;">$<span id="saldoFinal">0.00</span></div>
+            <small style="font-weight: 600;">Al final del mes</small>
+        </div>
+    </div>
 
-        <!-- Comparación Anual -->
-        <div class="gray-card">
-            <h3 class="text-lg font-semibold mb-4" style="color: var(--text-primary);">
-                <i class="fas fa-chart-bar mr-2" style="color: var(--accent);"></i>
-                Comparación Últimos 3 Años y Proyección
-            </h3>
-            <div style="position: relative; height: 300px;">
-                <canvas id="chartAnual"></canvas>
+    <!-- Ingresos (Accordion) -->
+    <div class="accordion">
+        <div class="accordion-header ingreso" onclick="toggleAccordion('ingresos')">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <i class="fas fa-arrow-up" style="font-size: 1.5rem;"></i>
+                <div>
+                    <div style="font-size: 1.25rem;">INGRESOS</div>
+                    <small style="opacity: 0.8;"><span id="cantidadIngresosHeader">0</span> movimientos - $<span id="totalIngresosHeader">0.00</span></small>
+                </div>
+            </div>
+            <i class="fas fa-chevron-down chevron" id="chevron-ingresos"></i>
+        </div>
+        <div class="accordion-content" id="content-ingresos">
+            <div class="accordion-body" id="listaIngresos">
+                <p style="text-align: center; color: #64748b;">Cargando...</p>
             </div>
         </div>
     </div>
 
-    <script>
-        // Switch tabs
-        function switchTab(tab) {
-            // Hide all content
-            document.querySelectorAll('.tab-content').forEach(content => {
-                content.classList.add('hidden');
-            });
-            
-            // Reset all tabs
-            document.querySelectorAll('[id^="tab-"]').forEach(tabEl => {
-                tabEl.classList.remove('tab-active');
-                tabEl.style.borderColor = 'transparent';
-                tabEl.style.color = 'var(--text-muted)';
-            });
-            
-            // Show selected content
-            document.getElementById('content-' + tab).classList.remove('hidden');
-            
-            // Activate selected tab
-            const activeTab = document.getElementById('tab-' + tab);
-            activeTab.classList.add('tab-active');
-            activeTab.style.borderColor = 'var(--accent)';
-            activeTab.style.color = 'var(--text-primary)';
+    <!-- Egresos (Accordion) -->
+    <div class="accordion">
+        <div class="accordion-header egreso" onclick="toggleAccordion('egresos')">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <i class="fas fa-arrow-down" style="font-size: 1.5rem;"></i>
+                <div>
+                    <div style="font-size: 1.25rem;">EGRESOS</div>
+                    <small style="opacity: 0.8;"><span id="cantidadEgresosHeader">0</span> movimientos - $<span id="totalEgresosHeader">0.00</span></small>
+                </div>
+            </div>
+            <i class="fas fa-chevron-down chevron" id="chevron-egresos"></i>
+        </div>
+        <div class="accordion-content" id="content-egresos">
+            <div class="accordion-body" id="listaEgresos">
+                <p style="text-align: center; color: #64748b;">Cargando...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let todosMovimientos = [];
+
+function formatoContable(numero) {
+    const num = parseFloat(numero);
+    if (isNaN(num)) return '0.00';
+    return num.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function toggleAccordion(tipo) {
+    const content = document.getElementById(`content-${tipo}`);
+    const chevron = document.getElementById(`chevron-${tipo}`);
+
+    if (content.classList.contains('open')) {
+        content.classList.remove('open');
+        chevron.classList.remove('rotate');
+    } else {
+        content.classList.add('open');
+        chevron.classList.add('rotate');
+    }
+}
+
+async function cargarCuentas() {
+    try {
+        const response = await fetch('/api/cuentas-bancarias');
+        const data = await response.json();
+
+        const select = document.getElementById('filtroCuenta');
+        const optionsHtml = data.cuentas.map(cuenta =>
+            `<option value="${cuenta.id}">${cuenta.banco} - ${cuenta.numero_cuenta}</option>`
+        ).join('');
+
+        select.innerHTML = '<option value="">Todas las cuentas</option>' + optionsHtml;
+    } catch (error) {
+        console.error('Error cargando cuentas:', error);
+    }
+}
+
+async function cargarFlujo() {
+    try {
+        const mes = document.getElementById('filtroMes').value;
+        const anio = document.getElementById('filtroAnio').value;
+        const cuentaId = document.getElementById('filtroCuenta').value;
+
+        const params = new URLSearchParams();
+        params.append('mes', mes);
+        params.append('anio', anio);
+        if (cuentaId) params.append('cuenta_id', cuentaId);
+
+        const response = await fetch(`/flujo-proyecciones/obtener?${params}`);
+        const data = await response.json();
+
+        if (!data.success) {
+            alert('Error al cargar flujo: ' + data.message);
+            return;
         }
 
-        // Chart Mensual
-        const ctxMensual = document.getElementById('chartMensual');
-        if (ctxMensual) {
-            @php
-                $labelsMeses = array_map(function($m) { return $m['mes']->format('M Y'); }, $meses);
-                $dataIngresos = array_column($meses, 'ingresos');
-                $dataEgresos = array_column($meses, 'egresos');
-                $dataSaldos = array_column($meses, 'saldo');
-            @endphp
-            
-            new Chart(ctxMensual, {
-                type: 'line',
-                data: {
-                    labels: {!! json_encode($labelsMeses) !!},
-                    datasets: [{
-                        label: 'Ingresos',
-                        data: {!! json_encode($dataIngresos) !!},
-                        borderColor: '#22c55e',
-                        backgroundColor: 'rgba(34, 197, 94, 0.1)',
-                        tension: 0.3
-                    }, {
-                        label: 'Egresos',
-                        data: {!! json_encode($dataEgresos) !!},
-                        borderColor: '#ef4444',
-                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                        tension: 0.3
-                    }, {
-                        label: 'Saldo Proyectado',
-                        data: {!! json_encode($dataSaldos) !!},
-                        borderColor: '#3b82f6',
-                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
-                        tension: 0.3,
-                        yAxisID: 'y1'
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    interaction: {
-                        mode: 'index',
-                        intersect: false
-                    },
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                padding: 10,
-                                font: { size: 11 }
-                            }
-                        }
-                    },
-                    scales: {
-                        y: {
-                            type: 'linear',
-                            display: true,
-                            position: 'left',
-                            grid: {
-                                drawBorder: false,
-                                color: 'rgba(0, 0, 0, 0.05)'
-                            },
-                            ticks: {
-                                callback: function(value) {
-                                    return '$' + value.toLocaleString();
-                                }
-                            }
-                        },
-                        y1: {
-                            type: 'linear',
-                            display: true,
-                            position: 'right',
-                            grid: {
-                                drawOnChartArea: false
-                            },
-                            ticks: {
-                                callback: function(value) {
-                                    return '$' + value.toLocaleString();
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        }
+        todosMovimientos = data.movimientos || [];
 
-        // Chart Anual
-        const ctxAnual = document.getElementById('chartAnual');
-        if (ctxAnual) {
-            @php
-                $anios = [];
-                for ($i = 2; $i >= 0; $i--) {
-                    $year = $anioActual - $i;
-                    $ingresosYear = Movimiento::where('tipo', 'abono')
-                        ->whereYear('fecha_movimiento', $year)
-                        ->sum('monto');
-                    $egresosYear = Movimiento::where('tipo', 'cargo')
-                        ->whereYear('fecha_movimiento', $year)
-                        ->sum('monto');
-                    
-                    $anios[] = [
-                        'year' => $year,
-                        'ingresos' => $ingresosYear,
-                        'egresos' => $egresosYear
-                    ];
-                }
-                
-                // Agregar proyección
-                $anios[] = [
-                    'year' => $anioActual + 1,
-                    'ingresos' => $ingresosTrimestralBase * 4 * 1.05,
-                    'egresos' => $egresosTrimestralBase * 4 * 1.03
-                ];
-            @endphp
-            
-            new Chart(ctxAnual, {
-                type: 'bar',
-                data: {
-                    labels: {!! json_encode(collect($anios)->pluck('year')) !!},
-                    datasets: [{
-                        label: 'Ingresos',
-                        data: {!! json_encode(collect($anios)->pluck('ingresos')) !!},
-                        backgroundColor: '#22c55e',
-                        borderRadius: 4
-                    }, {
-                        label: 'Egresos',
-                        data: {!! json_encode(collect($anios)->pluck('egresos')) !!},
-                        backgroundColor: '#ef4444',
-                        borderRadius: 4
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                padding: 10,
-                                font: { size: 11 }
-                            }
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            grid: {
-                                drawBorder: false,
-                                color: 'rgba(0, 0, 0, 0.05)'
-                            },
-                            ticks: {
-                                callback: function(value) {
-                                    return '$' + (value/1000000).toFixed(1) + 'M';
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        }
-    </script>
+        // Actualizar saldos
+        document.getElementById('saldoInicial').textContent = formatoContable(data.saldo_inicial || 0);
+
+        // Separar ingresos y egresos
+        const ingresos = todosMovimientos.filter(m => m.tipo === 'ingreso');
+        const egresos = todosMovimientos.filter(m => m.tipo === 'egreso');
+
+        const totalIngresos = ingresos.reduce((sum, m) => sum + parseFloat(m.monto || 0), 0);
+        const totalEgresos = egresos.reduce((sum, m) => sum + parseFloat(m.monto || 0), 0);
+
+        // Actualizar resumen
+        document.getElementById('totalIngresos').textContent = formatoContable(totalIngresos);
+        document.getElementById('cantidadIngresos').textContent = ingresos.length;
+        document.getElementById('totalEgresos').textContent = formatoContable(totalEgresos);
+        document.getElementById('cantidadEgresos').textContent = egresos.length;
+
+        const saldoFinal = parseFloat(data.saldo_inicial || 0) + totalIngresos - totalEgresos;
+        document.getElementById('saldoFinal').textContent = formatoContable(saldoFinal);
+
+        // Actualizar headers
+        document.getElementById('cantidadIngresosHeader').textContent = ingresos.length;
+        document.getElementById('totalIngresosHeader').textContent = formatoContable(totalIngresos);
+        document.getElementById('cantidadEgresosHeader').textContent = egresos.length;
+        document.getElementById('totalEgresosHeader').textContent = formatoContable(totalEgresos);
+
+        // Renderizar listas
+        renderizarMovimientos('ingresos', ingresos);
+        renderizarMovimientos('egresos', egresos);
+
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Error al cargar el flujo de caja');
+    }
+}
+
+function renderizarMovimientos(tipo, movimientos) {
+    const lista = document.getElementById(`lista${tipo.charAt(0).toUpperCase() + tipo.slice(1)}`);
+
+    if (movimientos.length === 0) {
+        lista.innerHTML = '<p style="text-align: center; color: #64748b;">No hay movimientos registrados</p>';
+        return;
+    }
+
+    lista.innerHTML = movimientos.map(mov => `
+        <div class="movement-item ${tipo === 'ingresos' ? 'ingreso' : 'egreso'}">
+            <div style="font-weight: 600; color: #64748b;">
+                ${new Date(mov.fecha_movimiento).toLocaleDateString('es-MX')}
+            </div>
+            <div>
+                <div style="font-weight: 700; margin-bottom: 0.25rem;">${mov.concepto || 'Sin concepto'}</div>
+                <small style="color: #64748b;">
+                    ${mov.categoria || ''} ${mov.clase ? '• ' + mov.clase : ''}
+                </small>
+            </div>
+            <div style="font-weight: 600; color: #64748b;">
+                <i class="fas fa-building"></i> ${mov.banco || 'Sin banco'}
+            </div>
+            <div style="text-align: right; font-size: 1.1rem; font-weight: 800; color: ${tipo === 'ingresos' ? '#10b981' : '#ef4444'};">
+                $${formatoContable(mov.monto || 0)}
+            </div>
+        </div>
+    `).join('');
+}
+
+function exportarFlujo() {
+    alert('Función de exportación en desarrollo.\n\nPróximamente podrás exportar este reporte a PDF y Excel.');
+}
+
+// Inicializar
+window.addEventListener('DOMContentLoaded', () => {
+    // Establecer mes actual
+    const mesActual = new Date().getMonth() + 1;
+    document.getElementById('filtroMes').value = mesActual;
+
+    cargarCuentas();
+    cargarFlujo();
+});
+</script>
+
 @endsection

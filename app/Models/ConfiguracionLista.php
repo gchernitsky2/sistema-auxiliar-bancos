@@ -11,7 +11,7 @@ class ConfiguracionLista extends Model
 
     protected $fillable = [
         'tipo',
-        'clave', 
+        'clave',
         'valor',
         'website',
         'telefono',
@@ -22,7 +22,8 @@ class ConfiguracionLista extends Model
         'notas',
         'padre',
         'orden',
-        'activo'
+        'activo',
+        'synced_id'
     ];
 
     protected $casts = [

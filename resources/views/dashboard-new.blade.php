@@ -308,207 +308,78 @@
                     </div>
                 </div>
 
-                <!-- Resumen Financiero Compacto -->
-                <div class="gray-card" style="padding: 1rem; margin-bottom: 1.5rem; background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(16, 185, 129, 0.05));">
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
-                        <div style="text-align: center; padding: 0.75rem; background: rgba(255,255,255,0.05); border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.1);">
-                            <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem; text-transform: uppercase;">💰 Saldo</div>
-                            <div style="font-size: 1.25rem; font-weight: 700; color: #2563eb;">${{ number_format($saldoTotal, 2) }}</div>
+                <!-- Rentas del Mes - Acceso Rápido -->
+                <div class="gray-card action-card" onclick="window.location.href='/rentas-generadas'" style="padding: 1.5rem; margin-bottom: 1.5rem; border-left: 4px solid #10b981; cursor: pointer;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3 style="font-size: 1.125rem; font-weight: 600; color: var(--text-primary);">
+                            <i class="fas fa-home" style="color: #10b981;"></i> Rentas del Mes
+                        </h3>
+                        <span style="font-size: 0.875rem; color: var(--text-muted);">
+                            Click para gestionar <i class="fas fa-arrow-right"></i>
+                        </span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                        <div style="text-align: center; padding: 1rem; background: rgba(16, 185, 129, 0.1); border-radius: 0.5rem;">
+                            <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem;">Generadas</div>
+                            <div style="font-size: 1.5rem; font-weight: 700; color: #10b981;">${{ number_format($rentasGeneradas, 2) }}</div>
                         </div>
-                        <div style="text-align: center; padding: 0.75rem; background: rgba(255,255,255,0.05); border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.1);">
-                            <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem; text-transform: uppercase;">⬇️ Ingresos</div>
-                            <div style="font-size: 1.25rem; font-weight: 700; color: #10b981;">${{ number_format($ingresos, 2) }}</div>
+                        <div style="text-align: center; padding: 1rem; background: rgba(37, 99, 235, 0.1); border-radius: 0.5rem;">
+                            <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem;">Pagadas</div>
+                            <div style="font-size: 1.5rem; font-weight: 700; color: #2563eb;">${{ number_format($rentasPagadas, 2) }}</div>
                         </div>
-                        <div style="text-align: center; padding: 0.75rem; background: rgba(255,255,255,0.05); border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.1);">
-                            <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem; text-transform: uppercase;">⬆️ Egresos</div>
-                            <div style="font-size: 1.25rem; font-weight: 700; color: #ef4444;">${{ number_format($egresos, 2) }}</div>
-                        </div>
-                        <div style="text-align: center; padding: 0.75rem; background: rgba(255,255,255,0.05); border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.1);">
-                            <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem; text-transform: uppercase;">📊 Flujo Neto</div>
-                            <div style="font-size: 1.25rem; font-weight: 700; color: {{ $flujoNeto >= 0 ? '#10b981' : '#ef4444' }};">${{ number_format(abs($flujoNeto), 2) }}</div>
+                        <div style="text-align: center; padding: 1rem; background: rgba(245, 158, 11, 0.1); border-radius: 0.5rem;">
+                            <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem;">Por Cobrar</div>
+                            <div style="font-size: 1.5rem; font-weight: 700; color: #f59e0b;">${{ number_format($rentasPorPagar, 2) }}</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Módulo de Rentas Generadas -->
-                <div class="gray-card" style="padding: 0; overflow: hidden; margin-bottom: 1.5rem; border: 2px solid #10b981;">
-                    <div style="padding: 1.5rem; background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05)); border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <div>
-                                <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">
-                                    <i class="fas fa-home-lg-alt" style="color: #10b981;"></i> Rentas Generadas del Mes
-                                </h3>
-                                <p style="font-size: 0.875rem; color: var(--text-muted);">Gestión y control de rentas mensuales</p>
-                            </div>
-                            <a href="/rentas-generadas" class="quick-action-btn" style="background: #10b981;">
-                                <i class="fas fa-file-invoice-dollar"></i> Ver Módulo Completo
-                            </a>
-                        </div>
-                    </div>
-                    <div style="padding: 1.5rem;">
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
-                            <div style="text-align: center; padding: 1.5rem; background: rgba(16, 185, 129, 0.1); border-radius: 0.75rem;">
-                                <div style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em;">Generadas</div>
-                                <div style="font-size: 2rem; font-weight: 800; color: #10b981; margin-bottom: 0.25rem;">${{ number_format($rentasGeneradas, 2) }}</div>
-                                <div style="font-size: 0.75rem; color: var(--text-muted);">Este mes</div>
-                            </div>
-                            <div style="text-align: center; padding: 1.5rem; background: rgba(37, 99, 235, 0.1); border-radius: 0.75rem;">
-                                <div style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em;">Pagadas</div>
-                                <div style="font-size: 2rem; font-weight: 800; color: #2563eb; margin-bottom: 0.25rem;">${{ number_format($rentasPagadas, 2) }}</div>
-                                <div style="font-size: 0.75rem; color: var(--text-muted);">Cobradas</div>
-                            </div>
-                            <div style="text-align: center; padding: 1.5rem; background: rgba(245, 158, 11, 0.1); border-radius: 0.75rem;">
-                                <div style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em;">Por Cobrar</div>
-                                <div style="font-size: 2rem; font-weight: 800; color: #f59e0b; margin-bottom: 0.25rem;">${{ number_format($rentasPorPagar, 2) }}</div>
-                                <div style="font-size: 0.75rem; color: var(--text-muted);">Pendiente</div>
-                            </div>
-                        </div>
-                        <!-- Barra de progreso -->
-                        <div style="margin-bottom: 1rem;">
-                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
-                                <span style="font-size: 0.875rem; font-weight: 600; color: var(--text-primary);">Progreso de Cobro</span>
-                                <span style="font-size: 0.875rem; font-weight: 600; color: #10b981;">{{ $rentasGeneradas > 0 ? round(($rentasPagadas / $rentasGeneradas) * 100, 1) : 0 }}%</span>
-                            </div>
-                            <div style="width: 100%; height: 1rem; background: rgba(255,255,255,0.1); border-radius: 0.5rem; overflow: hidden;">
-                                <div style="width: {{ $rentasGeneradas > 0 ? ($rentasPagadas / $rentasGeneradas) * 100 : 0 }}%; height: 100%; background: linear-gradient(90deg, #10b981, #059669); transition: width 0.5s ease;"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Adeudos Detallados por Tipo Section -->
+                <!-- Adeudos por Tipo - Simple -->
                 <div class="gray-card" style="padding: 1.5rem; margin-bottom: 1.5rem;">
                     <h3 style="font-size: 1.125rem; font-weight: 600; color: var(--text-primary); margin-bottom: 1rem;">
-                        <i class="fas fa-file-invoice"></i> Adeudos Detallados por Tipo
+                        <i class="fas fa-list"></i> Resumen de Adeudos
                     </h3>
-
-                    <!-- Rentas -->
-                    <details style="margin-bottom: 1rem; background: rgba(139, 92, 246, 0.05); border-radius: 0.5rem; border-left: 4px solid #8b5cf6; overflow: hidden;">
-                        <summary style="padding: 1rem; cursor: pointer; font-weight: 600; color: var(--text-primary); user-select: none; display: flex; justify-content: space-between; align-items: center;">
-                            <span><i class="fas fa-home" style="color: #8b5cf6; margin-right: 0.5rem;"></i> Rentas ({{ $listaRentas->count() }})</span>
-                            <span style="font-size: 1.125rem; font-weight: 700; color: #8b5cf6;">${{ number_format($rentasAdeudo, 2) }}</span>
-                        </summary>
-                        <div style="padding: 0 1rem 1rem 1rem;">
-                            @if($listaRentas->count() > 0)
-                                @foreach($listaRentas as $adeudo)
-                                <div style="padding: 0.75rem; margin-bottom: 0.5rem; background: rgba(255,255,255,0.05); border-radius: 0.375rem; display: flex; justify-content: space-between; align-items: center;">
-                                    <div>
-                                        <div style="font-size: 0.875rem; font-weight: 600; color: var(--text-primary);">{{ $adeudo->descripcion }}</div>
-                                        <div style="font-size: 0.75rem; color: var(--text-muted);">Vence: {{ $adeudo->fecha_vencimiento->format('d/m/Y') }} @if($adeudo->proveedor) - {{ $adeudo->proveedor }}@endif</div>
-                                    </div>
-                                    <div style="text-align: right;">
-                                        <div style="font-size: 1rem; font-weight: 700; color: var(--text-primary);">${{ number_format($adeudo->monto, 2) }}</div>
-                                        <span class="status-badge {{ $adeudo->estado == 'vencido' ? 'danger' : ($adeudo->estado == 'parcial' ? 'warning' : 'info') }}" style="font-size: 0.75rem;">{{ ucfirst($adeudo->estado) }}</span>
-                                    </div>
-                                </div>
-                                @endforeach
-                            @else
-                                <div style="text-align: center; padding: 1rem; color: var(--text-muted);">Sin adeudos de renta</div>
-                            @endif
-                        </div>
-                    </details>
-
-                    <!-- Agua -->
-                    <details style="margin-bottom: 1rem; background: rgba(6, 182, 212, 0.05); border-radius: 0.5rem; border-left: 4px solid #06b6d4; overflow: hidden;">
-                        <summary style="padding: 1rem; cursor: pointer; font-weight: 600; color: var(--text-primary); user-select: none; display: flex; justify-content: space-between; align-items: center;">
-                            <span><i class="fas fa-tint" style="color: #06b6d4; margin-right: 0.5rem;"></i> Agua ({{ $listaAgua->count() }})</span>
-                            <span style="font-size: 1.125rem; font-weight: 700; color: #06b6d4;">${{ number_format($aguaAdeudo, 2) }}</span>
-                        </summary>
-                        <div style="padding: 0 1rem 1rem 1rem;">
-                            @if($listaAgua->count() > 0)
-                                @foreach($listaAgua as $adeudo)
-                                <div style="padding: 0.75rem; margin-bottom: 0.5rem; background: rgba(255,255,255,0.05); border-radius: 0.375rem; display: flex; justify-content: space-between; align-items: center;">
-                                    <div>
-                                        <div style="font-size: 0.875rem; font-weight: 600; color: var(--text-primary);">{{ $adeudo->descripcion }}</div>
-                                        <div style="font-size: 0.75rem; color: var(--text-muted);">Vence: {{ $adeudo->fecha_vencimiento->format('d/m/Y') }} @if($adeudo->proveedor) - {{ $adeudo->proveedor }}@endif</div>
-                                    </div>
-                                    <div style="text-align: right;">
-                                        <div style="font-size: 1rem; font-weight: 700; color: var(--text-primary);">${{ number_format($adeudo->monto, 2) }}</div>
-                                        <span class="status-badge {{ $adeudo->estado == 'vencido' ? 'danger' : ($adeudo->estado == 'parcial' ? 'warning' : 'info') }}" style="font-size: 0.75rem;">{{ ucfirst($adeudo->estado) }}</span>
-                                    </div>
-                                </div>
-                                @endforeach
-                            @else
-                                <div style="text-align: center; padding: 1rem; color: var(--text-muted);">Sin adeudos de agua</div>
-                            @endif
-                        </div>
-                    </details>
-
-                    <!-- Luz -->
-                    <details style="margin-bottom: 1rem; background: rgba(245, 158, 11, 0.05); border-radius: 0.5rem; border-left: 4px solid #f59e0b; overflow: hidden;">
-                        <summary style="padding: 1rem; cursor: pointer; font-weight: 600; color: var(--text-primary); user-select: none; display: flex; justify-content: space-between; align-items: center;">
-                            <span><i class="fas fa-bolt" style="color: #f59e0b; margin-right: 0.5rem;"></i> Luz/Electricidad ({{ $listaLuz->count() }})</span>
-                            <span style="font-size: 1.125rem; font-weight: 700; color: #f59e0b;">${{ number_format($luzAdeudo, 2) }}</span>
-                        </summary>
-                        <div style="padding: 0 1rem 1rem 1rem;">
-                            @if($listaLuz->count() > 0)
-                                @foreach($listaLuz as $adeudo)
-                                <div style="padding: 0.75rem; margin-bottom: 0.5rem; background: rgba(255,255,255,0.05); border-radius: 0.375rem; display: flex; justify-content: space-between; align-items: center;">
-                                    <div>
-                                        <div style="font-size: 0.875rem; font-weight: 600; color: var(--text-primary);">{{ $adeudo->descripcion }}</div>
-                                        <div style="font-size: 0.75rem; color: var(--text-muted);">Vence: {{ $adeudo->fecha_vencimiento->format('d/m/Y') }} @if($adeudo->proveedor) - {{ $adeudo->proveedor }}@endif</div>
-                                    </div>
-                                    <div style="text-align: right;">
-                                        <div style="font-size: 1rem; font-weight: 700; color: var(--text-primary);">${{ number_format($adeudo->monto, 2) }}</div>
-                                        <span class="status-badge {{ $adeudo->estado == 'vencido' ? 'danger' : ($adeudo->estado == 'parcial' ? 'warning' : 'info') }}" style="font-size: 0.75rem;">{{ ucfirst($adeudo->estado) }}</span>
-                                    </div>
-                                </div>
-                                @endforeach
-                            @else
-                                <div style="text-align: center; padding: 1rem; color: var(--text-muted);">Sin adeudos de luz</div>
-                            @endif
-                        </div>
-                    </details>
-
-                    <!-- Seguros -->
-                    <details style="margin-bottom: 1rem; background: rgba(16, 185, 129, 0.05); border-radius: 0.5rem; border-left: 4px solid #10b981; overflow: hidden;">
-                        <summary style="padding: 1rem; cursor: pointer; font-weight: 600; color: var(--text-primary); user-select: none; display: flex; justify-content: space-between; align-items: center;">
-                            <span><i class="fas fa-shield-alt" style="color: #10b981; margin-right: 0.5rem;"></i> Seguros ({{ $listaSeguros->count() }})</span>
-                            <span style="font-size: 1.125rem; font-weight: 700; color: #10b981;">${{ number_format($segurosAdeudo, 2) }}</span>
-                        </summary>
-                        <div style="padding: 0 1rem 1rem 1rem;">
-                            @if($listaSeguros->count() > 0)
-                                @foreach($listaSeguros as $adeudo)
-                                <div style="padding: 0.75rem; margin-bottom: 0.5rem; background: rgba(255,255,255,0.05); border-radius: 0.375rem; display: flex; justify-content: space-between; align-items: center;">
-                                    <div>
-                                        <div style="font-size: 0.875rem; font-weight: 600; color: var(--text-primary);">{{ $adeudo->descripcion }}</div>
-                                        <div style="font-size: 0.75rem; color: var(--text-muted);">Vence: {{ $adeudo->fecha_vencimiento->format('d/m/Y') }} @if($adeudo->proveedor) - {{ $adeudo->proveedor }}@endif</div>
-                                    </div>
-                                    <div style="text-align: right;">
-                                        <div style="font-size: 1rem; font-weight: 700; color: var(--text-primary);">${{ number_format($adeudo->monto, 2) }}</div>
-                                        <span class="status-badge {{ $adeudo->estado == 'vencido' ? 'danger' : ($adeudo->estado == 'parcial' ? 'warning' : 'info') }}" style="font-size: 0.75rem;">{{ ucfirst($adeudo->estado) }}</span>
-                                    </div>
-                                </div>
-                                @endforeach
-                            @else
-                                <div style="text-align: center; padding: 1rem; color: var(--text-muted);">Sin adeudos de seguros</div>
-                            @endif
-                        </div>
-                    </details>
-
-                    <!-- Otros Adeudos -->
-                    @if($listaOtrosAdeudos->count() > 0)
-                    <details style="margin-bottom: 1rem; background: rgba(107, 114, 128, 0.05); border-radius: 0.5rem; border-left: 4px solid #6b7280; overflow: hidden;">
-                        <summary style="padding: 1rem; cursor: pointer; font-weight: 600; color: var(--text-primary); user-select: none; display: flex; justify-content: space-between; align-items: center;">
-                            <span><i class="fas fa-ellipsis-h" style="color: #6b7280; margin-right: 0.5rem;"></i> Otros Adeudos ({{ $listaOtrosAdeudos->count() }})</span>
-                            <span style="font-size: 1.125rem; font-weight: 700; color: #6b7280;">${{ number_format($listaOtrosAdeudos->sum('monto'), 2) }}</span>
-                        </summary>
-                        <div style="padding: 0 1rem 1rem 1rem;">
-                            @foreach($listaOtrosAdeudos as $adeudo)
-                            <div style="padding: 0.75rem; margin-bottom: 0.5rem; background: rgba(255,255,255,0.05); border-radius: 0.375rem; display: flex; justify-content: space-between; align-items: center;">
-                                <div>
-                                    <div style="font-size: 0.875rem; font-weight: 600; color: var(--text-primary);">{{ $adeudo->tipo }} - {{ $adeudo->descripcion }}</div>
-                                    <div style="font-size: 0.75rem; color: var(--text-muted);">Vence: {{ $adeudo->fecha_vencimiento->format('d/m/Y') }} @if($adeudo->proveedor) - {{ $adeudo->proveedor }}@endif</div>
-                                </div>
-                                <div style="text-align: right;">
-                                    <div style="font-size: 1rem; font-weight: 700; color: var(--text-primary);">${{ number_format($adeudo->monto, 2) }}</div>
-                                    <span class="status-badge {{ $adeudo->estado == 'vencido' ? 'danger' : ($adeudo->estado == 'parcial' ? 'warning' : 'info') }}" style="font-size: 0.75rem;">{{ ucfirst($adeudo->estado) }}</span>
-                                </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                        @if($rentasAdeudo > 0)
+                        <div style="padding: 1rem; background: rgba(139, 92, 246, 0.1); border-radius: 0.5rem; border-left: 3px solid #8b5cf6;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <span style="font-weight: 600;"><i class="fas fa-home" style="color: #8b5cf6;"></i> Rentas</span>
+                                <span style="font-size: 1.25rem; font-weight: 700; color: #8b5cf6;">${{ number_format($rentasAdeudo, 2) }}</span>
                             </div>
-                            @endforeach
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">{{ $listaRentas->count() }} adeudo(s) pendiente(s)</div>
                         </div>
-                    </details>
-                    @endif
+                        @endif
+
+                        @if($aguaAdeudo > 0)
+                        <div style="padding: 1rem; background: rgba(6, 182, 212, 0.1); border-radius: 0.5rem; border-left: 3px solid #06b6d4;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <span style="font-weight: 600;"><i class="fas fa-tint" style="color: #06b6d4;"></i> Agua</span>
+                                <span style="font-size: 1.25rem; font-weight: 700; color: #06b6d4;">${{ number_format($aguaAdeudo, 2) }}</span>
+                            </div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">{{ $listaAgua->count() }} adeudo(s) pendiente(s)</div>
+                        </div>
+                        @endif
+
+                        @if($luzAdeudo > 0)
+                        <div style="padding: 1rem; background: rgba(245, 158, 11, 0.1); border-radius: 0.5rem; border-left: 3px solid #f59e0b;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <span style="font-weight: 600;"><i class="fas fa-bolt" style="color: #f59e0b;"></i> Luz</span>
+                                <span style="font-size: 1.25rem; font-weight: 700; color: #f59e0b;">${{ number_format($luzAdeudo, 2) }}</span>
+                            </div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">{{ $listaLuz->count() }} adeudo(s) pendiente(s)</div>
+                        </div>
+                        @endif
+
+                        @if($segurosAdeudo > 0)
+                        <div style="padding: 1rem; background: rgba(16, 185, 129, 0.1); border-radius: 0.5rem; border-left: 3px solid #10b981;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <span style="font-weight: 600;"><i class="fas fa-shield-alt" style="color: #10b981;"></i> Seguros</span>
+                                <span style="font-size: 1.25rem; font-weight: 700; color: #10b981;">${{ number_format($segurosAdeudo, 2) }}</span>
+                            </div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">{{ $listaSeguros->count() }} adeudo(s) pendiente(s)</div>
+                        </div>
+                        @endif
+                    </div>
                 </div>
 
                 <!-- Charts Section -->

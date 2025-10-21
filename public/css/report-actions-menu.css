@@ -1,0 +1,493 @@
+/**
+ * Estilos para el Menú de Acciones de Reportes - Estilo iPhone
+ */
+
+.report-actions-menu {
+    position: fixed;
+    z-index: 9999;
+}
+
+.report-actions-menu.top-right {
+    top: 20px;
+    right: 20px;
+}
+
+.report-actions-menu.top-left {
+    top: 20px;
+    left: 20px;
+}
+
+.report-actions-menu.bottom-right {
+    bottom: 20px;
+    right: 20px;
+}
+
+.report-actions-menu.bottom-left {
+    bottom: 20px;
+    left: 20px;
+}
+
+/* Botón principal */
+.report-actions-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: #f3f4f6;
+    color: #6b7280;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.report-actions-button:hover {
+    background: #e5e7eb;
+    color: #374151;
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.report-actions-button:active {
+    transform: scale(0.98);
+}
+
+/* Dropdown del menú */
+.report-actions-dropdown {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 280px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+    animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.report-actions-menu.top-left .report-actions-dropdown,
+.report-actions-menu.bottom-left .report-actions-dropdown {
+    right: auto;
+    left: 0;
+}
+
+.report-actions-menu.bottom-right .report-actions-dropdown,
+.report-actions-menu.bottom-left .report-actions-dropdown {
+    top: auto;
+    bottom: 50px;
+}
+
+/* Header del menú */
+.report-actions-header {
+    padding: 0.875rem 1rem;
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+    color: #374151;
+}
+
+.report-actions-header h4 {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #374151;
+}
+
+/* Contenido del menú */
+.report-actions-content {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+/* Secciones */
+.report-actions-section {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.report-actions-section:last-child {
+    border-bottom: none;
+}
+
+.report-actions-section-title {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Items de acción */
+.report-action-item {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    background: white;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.875rem;
+    color: #1e293b;
+    font-weight: 500;
+}
+
+.report-action-item:hover {
+    background: #f8fafc;
+    padding-left: 1.25rem;
+}
+
+.report-action-item:active {
+    background: #f1f5f9;
+}
+
+.report-action-item i {
+    width: 20px;
+    text-align: center;
+    font-size: 1rem;
+    color: #64748b;
+}
+
+.report-action-item:hover i {
+    color: #3b82f6;
+}
+
+/* Modal de servicios en la nube */
+.cloud-options-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.cloud-options-content {
+    background: white;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: scaleIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.cloud-options-header {
+    padding: 1.25rem;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+    border-radius: 16px 16px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cloud-options-header h4 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cloud-close-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.cloud-close-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.cloud-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 1.5rem;
+}
+
+.cloud-service-btn {
+    padding: 1.5rem 1rem;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.2s;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #1e293b;
+}
+
+.cloud-service-btn:hover {
+    background: white;
+    border-color: #3b82f6;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+.cloud-service-btn:active {
+    transform: translateY(0);
+}
+
+.cloud-service-btn i {
+    font-size: 2rem;
+    color: #3b82f6;
+}
+
+/* Scrollbar personalizada para el dropdown */
+.report-actions-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.report-actions-content::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.report-actions-content::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.report-actions-content::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .report-actions-dropdown {
+        width: 260px;
+    }
+
+    .report-actions-button {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+    }
+
+    .cloud-options-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Estilos de impresión mejorados */
+@media print {
+    /* Ocultar elementos de navegación */
+    .report-actions-menu,
+    .btn-back,
+    .sidebar,
+    nav,
+    .filter-row,
+    .column-filter,
+    .btn-delete-selected,
+    .btn-delete-duplicates,
+    .btn-accion,
+    button {
+        display: none !important;
+    }
+
+    /* Ajustar página */
+    @page {
+        size: auto;
+        margin: 1.5cm;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: white !important;
+    }
+
+    /* Contenedores principales */
+    .container-custom {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Headers y títulos sin fondos oscuros */
+    .header-section {
+        border-bottom: 2px solid #333 !important;
+        background: white !important;
+        page-break-after: avoid;
+    }
+
+    .header-section h1,
+    .header-section h2,
+    .header-section h3 {
+        color: #000 !important;
+        background: transparent !important;
+    }
+
+    /* Stat cards sin gradientes */
+    .stat-card,
+    .stat-card-compact,
+    .stat-card-enhanced {
+        background: white !important;
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+        padding: 0.5rem !important;
+    }
+
+    .stat-card *,
+    .stat-card-compact *,
+    .stat-card-enhanced * {
+        color: #000 !important;
+        background: transparent !important;
+    }
+
+    /* Tablas optimizadas */
+    table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        page-break-inside: auto;
+        font-size: 0.75rem !important;
+    }
+
+    thead {
+        display: table-header-group;
+        background: #f5f5f5 !important;
+    }
+
+    thead th {
+        background: #f5f5f5 !important;
+        color: #000 !important;
+        border: 1px solid #999 !important;
+        padding: 0.4rem !important;
+        font-weight: 600 !important;
+    }
+
+    tbody tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+        background: white !important;
+    }
+
+    tbody tr:nth-child(even) {
+        background: #fafafa !important;
+    }
+
+    tbody td {
+        border: 1px solid #ddd !important;
+        padding: 0.3rem !important;
+        color: #000 !important;
+        background: transparent !important;
+    }
+
+    /* Cards y modales */
+    .card-modern,
+    .card {
+        background: white !important;
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+    }
+
+    /* Remover fondos oscuros de badges y elementos */
+    .badge,
+    .badge-estado,
+    .badge-pendiente,
+    .badge-pagado {
+        border: 1px solid #666 !important;
+        background: white !important;
+        color: #000 !important;
+    }
+
+    /* Filtros y controles */
+    .filtros-panel,
+    .filters-grid,
+    .card-controles-tabla {
+        display: none !important;
+    }
+
+    /* Modal headers sin gradientes */
+    .modal-header {
+        background: #f5f5f5 !important;
+        color: #000 !important;
+        border-bottom: 2px solid #333 !important;
+    }
+
+    /* Checkboxes fuera de vista */
+    #checkboxColumn,
+    .checkbox-renta {
+        display: none !important;
+    }
+
+    /* Asegurar texto legible */
+    * {
+        color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
+
+/* Clase para remover backgrounds antes de imprimir */
+.print-no-bg,
+.print-no-bg * {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+}

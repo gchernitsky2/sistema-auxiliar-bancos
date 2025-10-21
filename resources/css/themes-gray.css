@@ -376,6 +376,7 @@
   background: var(--bg-sidebar);
   color: var(--text-sidebar);
   overflow-y: auto;
+  overflow-x: hidden;
   z-index: 1000;
   box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
 }
@@ -387,6 +388,7 @@
   min-height: 100vh;
   background: var(--bg-primary);
   position: relative;
+  padding: 0;
 }
 
 /* Sidebar Brand/Logo */
@@ -414,6 +416,10 @@
   border-left: 3px solid transparent;
   font-size: 0.925rem;
   position: relative;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
 }
 
 .sidebar-nav-item:hover {
@@ -451,20 +457,23 @@
 /* Content Header */
 .content-header {
   background: var(--bg-card);
-  padding: 1.5rem 2rem;
+  padding: 0.25rem 0;
   border-bottom: 1px solid var(--border-primary);
   box-shadow: var(--shadow-sm);
 }
 
 .content-header h1 {
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   color: var(--text-primary);
   margin: 0;
 }
 
 /* Content Body */
 .content-body {
-  padding: 2rem;
+  padding: 0;
+  margin: 0;
+  max-width: 100%;
+  width: 100%;
 }
 
 /* Mobile Responsive */
@@ -507,10 +516,10 @@
 .gray-card {
   background: var(--bg-card);
   border-radius: 8px;
-  padding: 1.5rem;
+  padding: 0.25rem;
   box-shadow: var(--shadow-md);
   border: 1px solid var(--border-primary);
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.25rem;
 }
 
 .gray-card:hover {
@@ -530,15 +539,17 @@
   background: var(--bg-secondary);
   color: var(--text-primary);
   font-weight: 600;
-  padding: 1rem;
+  padding: 0.25rem 0.35rem;
   text-align: left;
   border-bottom: 2px solid var(--border-primary);
+  font-size: 0.8rem;
 }
 
 .gray-table td {
-  padding: 0.875rem 1rem;
+  padding: 0.25rem 0.35rem;
   border-bottom: 1px solid var(--border-primary);
   color: var(--text-secondary);
+  font-size: 0.85rem;
 }
 
 .gray-table tr:hover {
@@ -604,4 +615,132 @@
   border-radius: 4px;
   font-size: 0.875rem;
   font-weight: 500;
+}
+
+/* ============================================
+   RESPONSIVE TABLE AND LAYOUT SYSTEM
+   ============================================ */
+
+/* Prevent horizontal scroll on body and html */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* Main app container responsive */
+.app-container {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* Content area responsive */
+.app-content {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.content-body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Table container with horizontal scroll */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 1rem;
+}
+
+/* Ensure tables don't force width */
+.gray-table {
+  min-width: 100%;
+  width: max-content;
+  max-width: none;
+}
+
+/* Make table cells wrap text if needed */
+.gray-table td,
+.gray-table th {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Responsive inputs in tables */
+.gray-table input,
+.gray-table select,
+.gray-table textarea {
+  min-width: 80px;
+  max-width: 100%;
+}
+
+/* Cards should fit within viewport */
+.gray-card {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Scrollbar styling for better UX */
+.table-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-light);
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .content-body {
+    padding: 0;
+    margin: 0;
+  }
+
+  .gray-card {
+    padding: 0.25rem;
+  }
+
+  /* Reduce font sizes on mobile for better fit */
+  .gray-table th,
+  .gray-table td {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.4rem;
+  }
+
+  /* Stack buttons vertically on mobile */
+  .gray-card button,
+  .btn-gray {
+    width: 100%;
+    margin-bottom: 0.25rem;
+  }
+}
+
+/* Tablet responsive */
+@media (max-width: 1024px) {
+  .content-body {
+    padding: 0;
+    margin: 0;
+  }
+}
+
+/* Large screens - use full width */
+@media (min-width: 1920px) {
+  .content-body {
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
 }

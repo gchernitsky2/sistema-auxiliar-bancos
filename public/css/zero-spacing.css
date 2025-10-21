@@ -1,0 +1,129 @@
+/* ULTRA AGGRESSIVE ZERO SPACING - FORZAR ELIMINACIÓN TOTAL */
+
+/* MÁXIMA PRIORIDAD - ELIMINAR TODO EL ESPACIO (excepto app-content y sidebar) */
+*:not(.app-content):not(.app-sidebar) {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Exception solo para el sidebar */
+.app-sidebar,
+.app-sidebar * {
+  margin-left: initial !important;
+  margin-right: initial !important;
+}
+
+/* EXCEPTION CRÍTICA - app-content DEBE tener margin-left de 5px */
+.app-content {
+  padding: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  margin-right: 0 !important;
+  margin-left: 5px !important;
+}
+
+/* Content body - PEGADO AL 100% */
+.content-body {
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* TODOS los contenedores - SIN ESPACIOS */
+.container-custom,
+[class*="container"] {
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* ELIMINAR padding/margin LATERAL de contenedores principales */
+.app-content > *,
+.app-content > * > *,
+.content-body,
+.content-body > * {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Cards - espacio interno restaurado */
+.gray-card,
+.card-modern {
+  padding: 1rem !important;
+  margin: 0.5rem 0 !important;
+}
+
+/* Headers - espacio interno */
+.content-header,
+.header-section {
+  padding: 0.75rem 0 !important;
+  margin: 0 !important;
+}
+
+/* Tablas - padding normal */
+.gray-table th,
+.modern-table th,
+table th {
+  padding: 0.75rem !important;
+  font-size: 0.875rem !important;
+}
+
+.gray-table td,
+.modern-table td,
+table td {
+  padding: 0.75rem !important;
+  font-size: 0.875rem !important;
+}
+
+/* Eliminar TODOS los márgenes de Tailwind/Bootstrap */
+.mb-1, .mb-2, .mb-3, .mb-4, .mb-5, .mb-6,
+.mt-1, .mt-2, .mt-3, .mt-4, .mt-5, .mt-6,
+.m-1, .m-2, .m-3, .m-4, .m-5, .m-6 {
+  margin: 0.15rem 0 !important;
+}
+
+/* Padding utilities */
+.p-1, .p-2, .p-3, .p-4, .p-5, .p-6 {
+  padding: 0.15rem !important;
+}
+
+/* ===== ESTILOS ANTI-ENCIMAMIENTO GLOBALES ===== */
+/* Prevenir que textos se encimen en tablas */
+table td,
+table th {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 200px !important;
+}
+
+/* Reducir tamaños de fuente para evitar encimamiento */
+table td {
+  font-size: 0.7rem !important;
+  padding: 0.4rem 0.3rem !important;
+}
+
+table th {
+  font-size: 0.7rem !important;
+  padding: 0.4rem 0.3rem !important;
+}
+
+/* Inputs y selects en tablas más compactos */
+table input,
+table select {
+  font-size: 0.65rem !important;
+  padding: 0.2rem 0.3rem !important;
+  max-height: 26px !important;
+}
+
+/* Badges y etiquetas más pequeñas */
+.badge-estado,
+span[class*="badge"] {
+  font-size: 0.6rem !important;
+  padding: 0.1rem 0.4rem !important;
+  white-space: nowrap !important;
+}

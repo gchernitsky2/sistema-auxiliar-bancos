@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Models\User;
 
 class Movimiento extends Model
 {
+    use SoftDeletes;
     protected $fillable = [
         'cuenta_bancaria_id',
         'tipo_movimiento_id',
@@ -25,6 +27,8 @@ class Movimiento extends Model
         'observaciones',
         'es_www',
         'es_prestamo_socio',
+        'es_renta',
+        'es_agua',
         'tiene_iva',
         'monto_neto',
         'monto_iva',
@@ -33,7 +37,13 @@ class Movimiento extends Model
         'categoria',
         'cliente',
         'inmueble',
-        'metodo_pago'
+        'oficina_local',
+        'metodo_pago',
+        'mes_renta',
+        'ano_renta',
+        'tipo_pago_renta',
+        'traspaso_direccion',
+        'documento_url'
     ];
 
     protected $casts = [
@@ -43,10 +53,14 @@ class Movimiento extends Model
         'saldo_despues' => 'decimal:2',
         'es_www' => 'boolean',
         'es_prestamo_socio' => 'boolean',
+        'es_renta' => 'boolean',
+        'es_agua' => 'boolean',
         'tiene_iva' => 'boolean',
         'monto_neto' => 'decimal:2',
         'monto_iva' => 'decimal:2',
-        'porcentaje_iva' => 'decimal:2'
+        'porcentaje_iva' => 'decimal:2',
+        'mes_renta' => 'integer',
+        'ano_renta' => 'integer'
     ];
 
     public function cuentaBancaria()
@@ -67,6 +81,11 @@ class Movimiento extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function documentos()
+    {
+        return $this->hasMany(MovimientoDocumento::class);
     }
 
     public function scopePendientes($query)
